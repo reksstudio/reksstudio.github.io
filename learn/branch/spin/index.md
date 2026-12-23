@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/learn/branch/spin/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -20,7 +20,7 @@ Every manifold of the catalog from one set of SA orbitals: [Spin manifold and ru
 
 Input: [`reks44_h4_singlet_triplet.py`](https://reksstudio.github.io/inputs/reks44_h4_singlet_triplet.py.txt); charge 0, multiplicity 1; new file
 
-Active space: catalog `reks44` = REKS(4,4); units `[2, 2]`: 2 × electron geminal (FON n); 2S = 0 (18 configurations), 2 (11 configurations), 4 (1 configuration)
+Active space: catalog `reks44` = REKS(4,4); 2 pairs; 2S = 0 (18 configurations), 2 (11 configurations), 4 (1 configuration)
 
 SA: [`sa_reks_extra`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_extra) `[[1, 1, 1, 1, 0, 0, 0, 0]]`
 
@@ -56,20 +56,31 @@ psi4.set_options({
 
 e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True)
 print(f"E(SA) = {e_sa:.10f}")
-print("S states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])
-print("T states:", wfn.array_variable("REKS SECTOR 1 SSR ENERGIES K=1").np.ravel()[:3])
-print("J [Eh]  :", wfn.array_variable("REKS HEISENBERG J").np.ravel())
+print("S states:", wfn.array_variable("SSR TOTAL ENERGIES (IN CASSETTE 0)").np.ravel()[:3])
+print("T states:", wfn.array_variable("SSR TOTAL ENERGIES (IN CASSETTE 1)").np.ravel()[:3])
+print("J [Eh]  :", wfn.array_variable("SSR HEISENBERG J").np.ravel())
 ```
 
 Look at: the two `Adiabatic states` blocks and `Spin-state energetics` ([Spin-state gaps and Heisenberg J](https://reksstudio.github.io/learn/reference/properties/index.md#spin-state-energetics))
 
-Output: to be computed
-
-Orbitals: orbitals will be shown
+Output: S0 -2.100629996034 E<sub>h</sub>; T1 -2.049090635182 E<sub>h</sub>; J = -5655.79 cm<sup>−1</sup>
 
 Check: cassette 0 on 2S = 0, cassette 1 on 2S = 2, both from one SCF
 
-Try: replace [`si_reks_configs`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_configs) by [`"si_reks_2spin": [2]`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_2spin): triplet states only; replace the three prints by `print("T states:", wfn.array_variable("REKS SECTOR 1 SSR ENERGIES K=0").np.ravel()[:3])`, since J needs both manifolds ([Input patterns](https://reksstudio.github.io/learn/reference/index.md#input-patterns))
+Try: replace [`si_reks_configs`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_configs) by [`"si_reks_2spin": [2]`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_2spin): triplet states only; replace the three prints by `print("T states:", wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()[:3])`: the triplet cassette is now cassette 0, and J needs both manifolds ([Input patterns](https://reksstudio.github.io/learn/reference/index.md#input-patterns))
+
+```log
+==> Spin-state energetics <==
+
+    Spins  Low-spin state   High-spin state    E(low spin) [Eh]   E(high spin) [Eh]    Gap [eV]        J [Eh]   J [cm^-1]  Lowering(lo) [eV]  Lowering(hi) [eV]
+    -----------------------------------------------------------------------------------------------------------------------------------------------------------
+    S/T    S0 (cassette 0)  T1 (cassette 1)     -2.100629996034     -2.049090635182       1.402     -0.025770    -5655.79              0.902              1.113
+    -----------------------------------------------------------------------------------------------------------------------------------------------------------
+    Spins = the two spin multiplicities compared (S, D, T, Qa, Q, Sx, Sp by 2S = 0..6). Low-/high-spin state = lowest state of each multiplicity over all cassettes.
+    Gap = E(high spin) - E(low spin). Lowering(lo/hi) = SI lowering of that state, min_i H_ii - E.
+    J = -Gap/(2 S_high), for H = -2J S_A.S_B. J is a spin-coupling constant only if
+    the two states have the same open-shell orbitals and similar SI lowering.
+```
 
 Why
 
@@ -83,7 +94,7 @@ Branches from here: [Singlets, triplets and the quintet of linear H₄](#case-h4
 
 Input: [`reks44_h4_heisenberg.dat`](https://reksstudio.github.io/inputs/reks44_h4_heisenberg.dat.txt); charge 0, multiplicity 1; new file
 
-Active space: catalog `reks44` = REKS(4,4); units `[2, 2]`: 2 × electron geminal (FON n); 2S = 0 (18 configurations), 2 (11 configurations), 4 (1 configuration)
+Active space: catalog `reks44` = REKS(4,4); 2 pairs; 2S = 0 (18 configurations), 2 (11 configurations), 4 (1 configuration)
 
 SA: [`sa_reks_extra`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_extra) `[[1, 1, 1, 1, 0, 0, 0, 0]]`
 
@@ -121,11 +132,20 @@ energy('bhhlyp')
 
 Look at: `Spin-state energetics` ([Spin-state gaps and Heisenberg J](https://reksstudio.github.io/learn/reference/properties/index.md#spin-state-energetics))
 
-Output: to be computed
-
-Orbitals: orbitals will be shown
+Output: S0 -2.100621767999 E<sub>h</sub>; T1 -2.049091246110 E<sub>h</sub>; Q1 -1.889644028732 E<sub>h</sub>; J(T/Q) / J(S/T) = 1.55
 
 Check: three cassettes; the quintet cassette holds one configuration, TT_SPS_0 ([Input patterns](https://reksstudio.github.io/learn/reference/index.md#input-patterns))
+
+```log
+==> Spin-state energetics <==
+
+    Spins  Low-spin state   High-spin state    E(low spin) [Eh]   E(high spin) [Eh]    Gap [eV]        J [Eh]   J [cm^-1]  Lowering(lo) [eV]  Lowering(hi) [eV]
+    -----------------------------------------------------------------------------------------------------------------------------------------------------------
+    S/T    S0 (cassette 0)  T1 (cassette 1)     -2.100621767999     -2.049091246110       1.402     -0.025765    -5654.82              0.903              1.113
+    T/Q    T1 (cassette 1)  Q1 (cassette 2)     -2.049091246110     -1.889644028732       4.339     -0.039862    -8748.65              1.113              0.000
+    -----------------------------------------------------------------------------------------------------------------------------------------------------------
+    J(T/Q) / J(S/T) = 1.55: ratio 1 = one J for all spin pairs (Lande interval rule).
+```
 
 Why
 
@@ -137,7 +157,7 @@ J is a coupling constant only for two states with the same open-shell orbitals (
 
 Input: [`first_hexatriene.py`](https://reksstudio.github.io/inputs/first_hexatriene.py.txt), stage `reks`; charge 0, multiplicity 1
 
-Active space: catalog `reks66` = REKS(6,6); units `[2, 2, 2]`: 3 × electron geminal (FON n); 2S = 0 (161 configurations), 2 (153 configurations), 4 (41 configurations), 6 (1 configuration)
+Active space: catalog `reks66` = REKS(6,6); 3 pairs; 2S = 0 (161 configurations), 2 (153 configurations), 4 (41 configurations), 6 (1 configuration)
 
 SA: [`sa_reks_extra`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_extra) `[[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]]`
 
@@ -149,6 +169,7 @@ quintet and septet states from one SCF.  # changed
 python first_hexatriene.py rks   -> RKS orbitals: first_hexatriene_rks.wfn.npy + Molden file to inspect
 python first_hexatriene.py reks  -> REKS(6,6) with pairs (pi1, pi6) (pi2, pi5) (pi3, pi4); LUMO+2 is sigma*"""  # changed
 import sys
+
 import psi4
 
 stage = sys.argv[1]
@@ -188,6 +209,7 @@ else:
         "sa_reks_extra": [[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]],     # all-alpha determinant in SA  # changed
         "si_reks_configs": [[["full"]], [["full"]], [["full"]], [["full"]]],  # changed
         "si_reks_2spin": [0, 2, 4, 6],  # changed
+        "si_reks_analysis": ["MULLIKEN_SPINS", "LOWDIN_SPINS"],      # + TRANSITION_DIPOLE, NO_OCCUPATIONS (always on)  # changed
     })
     e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True, restart_file="first_hexatriene_rks.wfn.npy")
     print(f"E(SA) = {e_sa:.10f}")
@@ -214,20 +236,70 @@ H 4 1.08 3 121.0 2 180.0
         "sa_reks_extra": [[1, 1, 1, 1, 0, 0, 0, 0]],                 # all-alpha determinant in SA, for SCF stability
         "si_reks_configs": [[["full"]], [["full"]], [["full"]]],
         "si_reks_2spin": [0, 2, 4],
-    print("S states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])
-    print("T states:", wfn.array_variable("REKS SECTOR 1 SSR ENERGIES K=1").np.ravel()[:3])
-    print("Q states:", wfn.array_variable("REKS SECTOR 2 SSR ENERGIES K=2").np.ravel()[:3])
+    print("S states:", wfn.array_variable("SSR TOTAL ENERGIES (IN CASSETTE 0)").np.ravel()[:3])
+    print("T states:", wfn.array_variable("SSR TOTAL ENERGIES (IN CASSETTE 1)").np.ravel()[:3])
+    print("Q states:", wfn.array_variable("SSR TOTAL ENERGIES (IN CASSETTE 2)").np.ravel()[:3])
 ```
 
 Look at: the `swaps` of the window, `State summary` and `Spin-state energetics`
 
-Output: to be computed
-
-Orbitals: orbitals will be shown
+Output: S0 -233.257194648118 E<sub>h</sub>; T1 -233.156667447891 E<sub>h</sub>; Q1 -232.953781053770 E<sub>h</sub>; Sp1 -232.680858028321 E<sub>h</sub>
 
 Check: the window swaps LUMO+3 (π₆<sup>\*</sup>) into the active space; four cassettes, 2S = 0, 2, 4, 6
 
 Try: `LUMO+2` in place of `LUMO+3`: the SCF converges as well, with a σ orbital in the active space ([Inspect the orbitals](https://reksstudio.github.io/learn/procedure/index.md#inspect-orbitals))
+
+```log
+GUESS READ: active window ['HOMO-2', 'HOMO-1', 'HOMO', 'LUMO', 'LUMO+1', 'LUMO+3'] -> MO columns [19, 20, 21, 22, 23, 24] (swaps [(24, 25)])
+[...]
+      Pairing scheme 0: (a,f) & (b,e) & (c,d) = (20A,25A) & (21A,24A) & (22A,23A)
+
+      20A     -0.395991  (a)    n0_a =  1.999999    m0_a =  1.999999
+      21A     -0.336589  (b)    n0_b =  1.999998    m0_b =  1.999997
+      22A     -0.253880  (c)    n0_c =  1.999583    m0_c =  1.999498
+      23A     -0.136213  (d)    n0_d =  0.000417    m0_d =  0.000502
+      24A     -0.049277  (e)    n0_e =  0.000002    m0_e =  0.000003
+      25A     -0.009472  (f)    n0_f =  0.000001    m0_f =  0.000001
+```
+
+```log
+==> State summary [SUMMARY] <==
+
+    State             E [Eh]  E-E(S0) [eV]  E-E(S0) [kcal/mol]  lambda [nm]    f_len   Main configurations (w_j in %)
+    ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    S0     -233.257194648118         0.000                0.00            -        -   PPS1(16.0); PPS3(16.0); PPS2(15.9)
+    T1     -233.156667447891         2.735               63.08            -        -   T_PPS3(42.0) 22A(c)->23A(d); T_PPS9(42.0) 22A(c)->23A(d); T_PPS2(4.7) 21A(b)->24A(e)
+    T2     -233.108446955203         4.048               93.34            -        -   T_PPS5(26.2) 21A(b)->23A(d); T_PPS11(26.2) 21A(b)->23A(d); T_PPS6(20.6) 22A(c)->24A(e); T_PPS15(20.6) 22A(c)->24A(e)
+    T3     -233.064381494834         5.247              120.99            -        -   T_PPS16(18.9) 20A(a)->23A(d); T_PPS13(18.9) 20A(a)->23A(d); T_PPS12(16.5) 22A(c)->25A(f)
+    S1     -233.060479107503         5.353              123.44        231.6  1.54267   OSS3(47.8) 22A(c)->23A(d); OSS9(47.8) 22A(c)->23A(d); OSS12(1.0) 22A(c)->25A(f)
+    S2     -233.051858873082         5.587              128.85        221.9  0.00000   DES3(17.5) 22A(c),22A(c)->23A(d),23A(d); DES9(17.5) 22A(c),22A(c)->23A(d),23A(d); OSS11(12.5) 21A(b)->23A(d)
+    T4     -232.986282637365         7.372              170.00            -        -   T_PPS6(24.8) 22A(c)->24A(e); T_PPS15(24.8) 22A(c)->24A(e); T_PPS5(19.9) 21A(b)->23A(d)
+    S3     -232.972262641086         7.753              178.80        159.9  0.00000   OSS6(24.6) 22A(c)->24A(e); OSS15(24.5) 22A(c)->24A(e); OSS5(23.1) 21A(b)->23A(d); OSS11(23.0) 21A(b)->23A(d)
+    Q1     -232.953781053770         8.256              190.39            -        -   TT_PPS1(44.2) 21A(b)->24A(e), 22A(c)->23A(d); TT_PPS4(44.2) 21A(b)->23A(d), 22A(c)->24A(e); TT_PPS2(3.9) 20A(a)->25A(f), 22A(c)->23A(d)
+[...]
+    Sp1    -232.680858028321        15.683              361.66            -        -   TTT_SPS_0(100.0) 20A(a)->25A(f), 21A(b)->24A(e), 22A(c)->23A(d)
+    ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    Printed states of the first cassette of each spin multiplicity, ordered by energy.
+    lambda, f_len: - for a spin multiplicity other than S0's (no spin-orbit coupling).
+    Main configurations: the 3 largest |w_j| >= 0.01 %, then every further |w_j| > 20 %.
+```
+
+```log
+==> Spin-state energetics <==
+
+    Spins  Low-spin state    High-spin state     E(low spin) [Eh]   E(high spin) [Eh]    Gap [eV]        J [Eh]   J [cm^-1]  Lowering(lo) [eV]  Lowering(hi) [eV]
+    -------------------------------------------------------------------------------------------------------------------------------------------------------------
+    S/T    S0 (cassette 0)   T1 (cassette 1)    -233.257194648118   -233.156667447891       2.735     -0.050264   -11031.59              0.522              1.116
+    T/Q    T1 (cassette 1)   Q1 (cassette 2)    -233.156667447891   -232.953781053770       5.521     -0.050722   -11132.10              1.116              0.586
+    Q/Sp   Q1 (cassette 2)   Sp1 (cassette 3)   -232.953781053770   -232.680858028321       7.427     -0.045487    -9983.28              0.586              0.000
+    -------------------------------------------------------------------------------------------------------------------------------------------------------------
+    J(T/Q) / J(S/T) = 1.01, J(Q/Sp) / J(S/T) = 0.90: ratio 1 = one J for all spin pairs (Lande interval rule).
+
+    Spins = the two spin multiplicities compared (S, D, T, Qa, Q, Sx, Sp by 2S = 0..6). Low-/high-spin state = lowest state of each multiplicity over all cassettes.
+    Gap = E(high spin) - E(low spin). Lowering(lo/hi) = SI lowering of that state, min_i H_ii - E.
+    J = -Gap/(2 S_high), for H = -2J S_A.S_B. J is a spin-coupling constant only if
+    the two states have the same open-shell orbitals and similar SI lowering.
+```
 
 Why
 
@@ -241,7 +313,7 @@ Branches from here: [A triplet configuration in the SA ensemble](#case-hexatrien
 
 Input: [`first_hexatriene_sa_t1.py`](https://reksstudio.github.io/inputs/first_hexatriene_sa_t1.py.txt), stage `reks`; charge 0, multiplicity 1
 
-Active space: catalog `reks66` = REKS(6,6); units `[2, 2, 2]`: 3 × electron geminal (FON n); 2S = 0 (161 configurations), 2 (153 configurations), 4 (41 configurations), 6 (1 configuration)
+Active space: catalog `reks66` = REKS(6,6); 3 pairs; 2S = 0 (161 configurations), 2 (153 configurations), 4 (41 configurations), 6 (1 configuration)
 
 SA: [`sa_reks_configs`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_configs) `[["PPS1", "OSS1", "OSS2", "OSS3"], ["T_PPS3"]]`; [`sa_reks_2spin`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_2spin) `[0, 2]`; [`sa_reks_extra`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_extra) `[[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]]`
 
@@ -305,19 +377,49 @@ Highlighted: changed from [Spin ladder of hexatriene, 2S = 0 to 6](#case-hexatri
 ```python
 """SI-SA-REKS(6,6) of all-trans-hexatriene, BH&HLYP/6-31G(d), pi window from RKS orbitals; singlet, triplet,
 quintet and septet states from one SCF.
+        "si_reks_analysis": ["MULLIKEN_SPINS", "LOWDIN_SPINS"],      # + TRANSITION_DIPOLE, NO_OCCUPATIONS (always on)
 ```
 
 Look at: `SA pool` in the setup, then T1 and S0 in `State summary`
 
-Output: to be computed
-
-Orbitals: orbitals will be shown
+Output: S0 -233.256868143386 E<sub>h</sub>; T1 -233.160823026235 E<sub>h</sub>
 
 Check: SA blocks on 2S = 0 and 2S = 2 in `SA pool`
 
+```log
+=> SA pool <=
+
+    Cat  Config       SA weight  Definition
+   -----------------------------------------------------------------------------
+      0  PPS1          0.166667  A[(core) Phi_0(a,f) * Phi_0(b,e) * Phi_0(c,d)]
+      6  OSS1          0.166667  A[(core) Phi_1(a,f) * Phi_0(b,e) * Phi_0(c,d)]
+      7  OSS2          0.166667  A[(core) Phi_0(a,f) * Phi_1(b,e) * Phi_0(c,d)]
+      8  OSS3          0.166667  A[(core) Phi_0(a,f) * Phi_0(b,e) * Phi_1(c,d)]
+    163  T_PPS3        0.166667  A[(core) Phi_0(a,f) * Phi_0(b,e) * Phi_To(c,d)]
+         Extra1        0.166667  A[(core) |a,b,c,d,e,f|]
+   -----------------------------------------------------------------------------
+                 sum = 1.000000
+```
+
+```log
+==> State summary [SUMMARY] <==
+
+    State             E [Eh]  E-E(S0) [eV]  E-E(S0) [kcal/mol]  lambda [nm]    f_len     Main configurations (w_j in %)
+    -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    S0     -233.256868143386         0.000                0.00            -        -     PPS1(16.2); PPS3(16.1); PPS6(15.9)
+    T1     -233.160823026235         2.614               60.27            -        -     T_PPS3(44.0) 22A(c)->23A(d); T_PPS9(44.0) 22A(c)->23A(d); T_PPS2(3.8) 21A(b)->24A(e)
+[...]
+    S1     -233.062151668759         5.299              122.19        234.0  1.45493     OSS3(48.5) 22A(c)->23A(d); OSS9(48.5) 22A(c)->23A(d); OSS2(0.5) 21A(b)->24A(e)
+[...]
+    -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    Printed states of the first cassette of each spin multiplicity, ordered by energy.
+    lambda, f_len: - for a spin multiplicity other than S0's (no spin-orbit coupling).
+    Main configurations: the 3 largest |w_j| >= 0.01 %, then every further |w_j| > 20 %.
+```
+
 Why
 
-A configuration added to the SA ensemble enters the orbital optimization ([SA-REKS ensemble and weights](https://reksstudio.github.io/learn/concepts/index.md#sa-ensemble)); T_PPS3 is the main configuration of T1.
+A configuration added to the SA ensemble enters the orbital optimization ([SA-REKS ensemble and weights](https://reksstudio.github.io/learn/concepts/index.md#sa-ensemble)); T_PPS3, with T_PPS9 of another pairing scheme, leads T1.
 
 ## Linked files
 

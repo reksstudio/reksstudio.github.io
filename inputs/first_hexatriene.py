@@ -3,6 +3,7 @@ quintet and septet states from one SCF.
 python first_hexatriene.py rks   -> RKS orbitals: first_hexatriene_rks.wfn.npy + Molden file to inspect
 python first_hexatriene.py reks  -> REKS(6,6) with pairs (pi1, pi6) (pi2, pi5) (pi3, pi4); LUMO+2 is sigma*"""
 import sys
+
 import psi4
 
 stage = sys.argv[1]
@@ -42,6 +43,7 @@ else:
         "sa_reks_extra": [[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]],     # all-alpha determinant in SA
         "si_reks_configs": [[["full"]], [["full"]], [["full"]], [["full"]]],
         "si_reks_2spin": [0, 2, 4, 6],
+        "si_reks_analysis": ["MULLIKEN_SPINS", "LOWDIN_SPINS"],      # + TRANSITION_DIPOLE, NO_OCCUPATIONS (always on)
     })
     e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True, restart_file="first_hexatriene_rks.wfn.npy")
     print(f"E(SA) = {e_sa:.10f}")

@@ -21,15 +21,27 @@ Strong correlation at the cost of ordinary DFT: [against ORCA and Q-Chem](https:
 If you use REKS Studio, please cite:
 
 K. Komarov, M. Filatov, S. K. Min. Automated Symbolic Derivation Enables Scalable Ensemble DFT for Strongly Correlated
-Molecules and Materials. *ChemRxiv* **2026**. https://doi.org/10.26434/chemrxiv.15008475/v1
+Molecules and Materials. *ChemRxiv* **2026**. https://doi.org/10.26434/chemrxiv.15008475/v2
+
+K. Komarov, M. Filatov, S. K. Min. REKS Studio: A Unified Framework for Ground and Excited States of Strongly Correlated
+Systems Enabled by Automated Symbolic Derivation of Ensemble DFT (REKS/SSR) Methods. *ChemRxiv* **2026**.
+https://doi.org/10.26434/chemrxiv.15013232/v1
 
 ```bibtex
-@article{komarov2026-reks-studio,
+@article{2026_komarov_automated,
   author  = {Komarov, Konstantin and Filatov, Michael and Min, Seung Kyu},
   title   = {{Automated Symbolic Derivation Enables Scalable Ensemble DFT for Strongly Correlated Molecules and Materials}},
   journal = {ChemRxiv},
   year    = {2026},
-  doi     = {10.26434/chemrxiv.15008475/v1}
+  doi     = {10.26434/chemrxiv.15008475/v2}
+}
+
+@article{2026_komarov_reks-studio,
+  author  = {Komarov, Konstantin and Filatov, Michael and Min, Seung Kyu},
+  title   = {{REKS Studio: A Unified Framework for Ground and Excited States of Strongly Correlated Systems Enabled by Automated Symbolic Derivation of Ensemble DFT (REKS/SSR) Methods}},
+  journal = {ChemRxiv},
+  year    = {2026},
+  doi     = {10.26434/chemrxiv.15013232/v1}
 }
 ```
 

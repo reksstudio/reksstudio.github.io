@@ -2,63 +2,35 @@
 
 HTML: <https://reksstudio.github.io/main/results/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
 # Results
 
-Ensemble DFT ([REKS](https://reksstudio.github.io/manual/concepts/index.md#ensemble-fons), [SSR states](https://reksstudio.github.io/manual/concepts/index.md#ssr-states)) for broken bonds, diradicals and excited states, checked four ways.
+Ensemble DFT ([REKS](https://reksstudio.github.io/manual/concepts/index.md#ensemble-fons), [SSR states](https://reksstudio.github.io/manual/concepts/index.md#ssr-states)) for broken bonds, diradicals and excited states, checked three ways.
 
 REKS: ensemble Kohn–Sham orbitals with fractional occupations. SSR (SI-SA-REKS): the adiabatic states built on these orbitals.
 
-[Komarov et al., ChemRxiv 2026](https://doi.org/10.26434/chemrxiv.15008475/v1)
+[Komarov et al., ChemRxiv 2026](https://doi.org/10.26434/chemrxiv.15008475/v2)
 
 [(6,6) multireference excited states, 1260 basis functions, in less wall time than ORCA TDA and SF-TDA.](#run)
 
 [Install, free](https://reksstudio.github.io/docs/index.md#install)
 
-REKS(12,12) at 192 atoms; largest REKS before this work: (4,4)each dot opens its molecule or, where several share it, their list
+REKS(10,10) at 152 atoms; largest REKS before this work: (4,4)each dot opens its molecule or, where several share it, their list
 
-REKS(12,12) at 192 atoms; largest REKS before this work: (4,4): atoms (log axis) against REKS active space; shaded rows: from the install, up to (6,6); each mark a link to its molecule or, where several share it, their list
+REKS(10,10) at 152 atoms; largest REKS before this work: (4,4): atoms (log axis) against REKS active space; shaded rows: from the install, up to (6,6); each mark a link to its molecule or, where several share it, their list
 
-1. [**1** Exact identities ≤ 10<sup>−10</sup> E<sub>h</sub> split of degenerate components 1.6·10<sup>−7</sup> E<sub>h</sub>; gradients vs FD ≤ 7.8·10<sup>−5</sup> E<sub>h</sub> a<sub>0</sub><sup>−1</sup> 9 checks](#exact)
-2. [**2** Near-exact theory 140 FCI points S<sub>0</sub> of H<sub>2</sub>–H<sub>8</sub>: SSR (2,2)–(8,8) vs FCI in the SSR basis 46 SHCI points, C<sub>2</sub>, 4 states](#near-exact)
-3. [**3** Benchmark (TBE) 0.21–0.23 eV MAE of vertical excitation energies, three functionals; per state the active space closest to the TBE, (2,2)–(8,8) 192 state pairs, 62 molecules](#tbe)
-4. [**4** Experiment −0.015 to +0.025 Å Δ R<sub>e</sub>: C<sub>2</sub>H<sub>4</sub>, N<sub>2</sub>, C<sub>2</sub>. Δ T<sub>1</sub>, PAHs: −0.01 to +0.08 eV. Δ absorption, 4 bands assigned to H→L: +0.32 to +0.71 eV 3 gas-phase molecules, 7 derivatives of 5 PAHs](#experiment)
+1. [**1** Near-exact theory 140 FCI points S<sub>0</sub>, SSR − FCI in the same basis: H<sub>2</sub>, H<sub>4</sub> +0.8 to +16.6 mE<sub>h</sub> (aug-cc-pVTZ); H<sub>6</sub>, H<sub>8</sub> −95.8 to −8.2 mE<sub>h</sub> (6-31G(d)) 46 SHCI points, C<sub>2</sub>, 4 states](#near-exact)
+2. [**2** Benchmark (TBE) 0.07 eV MAE of vertical excitation energies, three functionals; per state the value closest to the TBE among calculations at (2,2)–(8,8) 214 state pairs, 63 molecules](#tbe)
+3. [**3** Experiment −0.015 to +0.025 Å Δ R<sub>e</sub>: C<sub>2</sub>H<sub>4</sub>, N<sub>2</sub>, C<sub>2</sub>. Δ T<sub>1</sub>, PAHs: −0.01 to +0.08 eV. Δ absorption, 4 bands assigned to H→L: +0.32 to +0.71 eV 3 gas-phase molecules, 7 derivatives of 5 PAHs](#experiment)
 
-[Exactness](https://reksstudio.github.io/main/results/exactness/index.md)[Dissociation](https://reksstudio.github.io/main/results/dissociation/index.md)[QUEST](https://reksstudio.github.io/main/results/quest/index.md)[Large molecules](https://reksstudio.github.io/main/results/large-molecules/index.md)[Zethrenes](https://reksstudio.github.io/main/results/zethrenes/index.md)[C<sub>2</sub>H<sub>4</sub> photochemistry](https://reksstudio.github.io/main/results/c2h4-photochemistry/index.md)[Cost](#run)[62 molecules](#molecules-list)[Index](#index)
+[Dissociation](https://reksstudio.github.io/main/results/dissociation/index.md)[QUEST](https://reksstudio.github.io/main/results/quest/index.md)[Large molecules](https://reksstudio.github.io/main/results/large-molecules/index.md)[Zethrenes](https://reksstudio.github.io/main/results/zethrenes/index.md)[C<sub>2</sub>H<sub>4</sub> photochemistry](https://reksstudio.github.io/main/results/c2h4-photochemistry/index.md)[Cost](#run)[63 molecules](#molecules-list)[Index](#index)
 
-**1** Code vs exact results
+**1** Model vs near-exact theory
 
-## Identities and finite-difference checks {#exact-h}
-
-Exact checks of the generated equations cover PPS up to (4,6) and SI couplings at (2,2).
-
-### Energy identities / E<sub>h</sub>
-
-Against exact limits, equalities and symmetry.
-
-* [H<sub>2</sub>, GVB(2,2)–(2,4)GVB = CASSCF ≤ 9.9·10<sup>−12</sup>](https://reksstudio.github.io/main/results/exactness/index.md#identities)
-* [BH, E(PPS1), (4,4)–(4,6)Hartree–Fock, δ → ∞: E(PPS1) = ⟨geminal product|H|geminal product⟩ ≤ 10<sup>−11</sup>](https://reksstudio.github.io/main/results/exactness/index.md#identities)
-* [two different H<sub>2</sub>, 50 Å apart, (4,4)–(4,6)E(A + B) = E(A) + E(B) ≤ 9.3·10<sup>−11</sup>](https://reksstudio.github.io/main/results/exactness/index.md#identities)
-* [BH, E(PPS1), REKS(2,3)Hartree–Fock, δ → ∞: one geminal = CASSCF(2,M) ≤ 10<sup>−10</sup>](https://reksstudio.github.io/main/results/exactness/index.md#identities)
-* [BH, <sup>1</sup>Π and <sup>3</sup>Πthe two components of each stay degenerate 1.6·10<sup>−7</sup>](https://reksstudio.github.io/main/results/exactness/index.md#identities)
-* [He–H–H, SI couplingsSI couplings = MO-integral evaluation agreement to 6 decimals](https://reksstudio.github.io/main/results/exactness/index.md#identities)
-
-### Analytic gradients / E<sub>h</sub> a<sub>0</sub><sup>−1</sup>
-
-Against five-point finite differences of the same energy.
-
-* [C<sub>2</sub>H<sub>4</sub> 5.6·10<sup>−7</sup>](https://reksstudio.github.io/main/results/exactness/index.md#derivatives)
-* [butadiene, (4,4)distorted in plane, 75°, 80° near-degenerate 8.0·10<sup>−6</sup> 3.2·10<sup>−6</sup> 7.1·10<sup>−5</sup>](https://reksstudio.github.io/main/results/exactness/index.md#derivatives)
-* [BH, wide geminals, all rootsHartree–Fock, δ → ∞ 2.9·10<sup>−9</sup> to 7.8·10<sup>−5</sup>](https://reksstudio.github.io/main/results/exactness/index.md#derivatives)
-
-[Exactness checks](https://reksstudio.github.io/main/results/exactness/index.md)[Manual: gradients and couplings against FD](https://reksstudio.github.io/manual/dynamics/index.md#grad-fd)
-
-**2** Model vs near-exact theory
-
-## Bond breaking {#near-exact-h}
+## [Bond breaking](https://reksstudio.github.io/main/results/dissociation/index.md) {#near-exact-h}
 
 SSR S<sub>0</sub> against FCI (H<sub>2</sub>–H<sub>8</sub>) and SHCI (C<sub>2</sub>). BH\&HLYP unless stated.
 
@@ -66,11 +38,11 @@ SSR S<sub>0</sub> against FCI (H<sub>2</sub>–H<sub>8</sub>) and SHCI (C<sub>2<
 
 * [H<sub>4</sub>(4,4) · aug-cc-pVTZ H₄ S0 curve, SSR line, RKS dashed, FCI points; scale bar 50 mEh 11 FCI points](https://reksstudio.github.io/main/results/dissociation/h4/index.md)
 
-* [H<sub>6</sub>(6,6) · 6-31G H₆ S0 curve, SSR line, RKS dashed, FCI points; scale bar 50 mEh 40 FCI points †](https://reksstudio.github.io/main/results/dissociation/h6/index.md)
+* [H<sub>6</sub>(6,6) · 6-31G(d) H₆ S0 curve, SSR line, RKS dashed, FCI points; scale bar 50 mEh 40 FCI points †](https://reksstudio.github.io/main/results/dissociation/h6/index.md)
 
-* [H<sub>8</sub>(8,8) · 6-31G H₈ S0 curve, SSR line, RKS dashed, FCI points; scale bar 50 mEh 43 FCI points †](https://reksstudio.github.io/main/results/dissociation/h8/index.md)
+* [H<sub>8</sub>(8,8) · 6-31G(d) H₈ S0 curve, SSR line, RKS dashed, FCI points; scale bar 50 mEh 43 FCI points †](https://reksstudio.github.io/main/results/dissociation/h8/index.md)
 
-* [H<sub>10</sub>(10,10) · 6-31G H₁₀ S0 curve, SSR line, RKS dashed; scale bar 50 mEh no reference](https://reksstudio.github.io/main/results/dissociation/h10/index.md)
+* [H<sub>10</sub>(10,10) · 6-31G(d) H₁₀ S0 curve, SSR line, RKS dashed; scale bar 50 mEh no reference](https://reksstudio.github.io/main/results/dissociation/h10/index.md)
 
 * [C<sub>2</sub>H<sub>4</sub>(4,4) · aug-cc-pVTZ C₂H₄ S0 curve, SSR line, RKS dashed; scale bar 50 mEh no reference](https://reksstudio.github.io/main/results/dissociation/c2h4/index.md)
 
@@ -90,11 +62,11 @@ SSR S<sub>0</sub> against FCI (H<sub>2</sub>–H<sub>8</sub>) and SHCI (C<sub>2<
 
   * **Circle
 
-    FCI: exact in the panel's basis. SHCI (C<sub>2</sub>): selected CI extrapolated to the frozen-core FCI limit
+    FCI: exact in the panel's basis. SHCI (C<sub>2</sub>): selected CI extrapolated to the frozen-core FCI limit; its points are shifted: shape is compared, not absolute energy
 
   * **Square
 
-    FCI in a larger basis. H<sub>6</sub>: aug-cc-pVDZ, 1 point; H<sub>8</sub>: cc-pVDZ, 2 points
+    FCI in a larger basis. H<sub>6</sub>: aug-cc-pVDZ, 1 point; H<sub>8</sub>: cc-pVDZ, 2 points; SSR stays in 6-31G(d)
 
   * **Bar
 
@@ -102,52 +74,53 @@ SSR S<sub>0</sub> against FCI (H<sub>2</sub>–H<sub>8</sub>) and SHCI (C<sub>2<
 
   * †
 
-    FCI above SSR: FCI with a small basis set cannot fully capture the correlation energy; DFT-based methods are less sensitive to basis set size.
+    Near the minimum the small basis raises FCI more than SSR \[[Goerigk and Grimme 2011](https://reksstudio.github.io/manual/reference/index.md#goerigk2011-benchmark)] \[[Bursch et al. 2022](https://reksstudio.github.io/manual/reference/index.md#bursch2022-protocols)]. At large R FCI goes to its separate atoms and SSR lies below its own, by 18.6 mE<sub>h</sub> (H<sub>6</sub>) and 27.8 mE<sub>h</sub> (H<sub>8</sub>).
 
 [All dissociation curves](https://reksstudio.github.io/main/results/dissociation/index.md)
 
-**3** Model vs benchmark
+**2** Model vs benchmark
 
-## Excited states against TBE {#tbe-h}
+## [Excited states against TBE](https://reksstudio.github.io/main/results/quest/index.md) {#tbe-h}
 
-Vertical excitation energies against theoretical best estimates (TBE) of the QUEST database, sets QUEST3, 5, 6, 7.
+Vertical excitation energies against the theoretical best estimates (TBE) of QUEST3, 5, 6, 7.
 
-0.21–0.23 eVmean absolute error by functional
+0.07 eVmean absolute error by functional
 
-Distribution of delta = E(SSR, closest active space) minus E(TBE) per state and functional, 0.1 eV bins on a common axis -1.4 to 1.4 eV; S1 BH\&HLYP: MAE 0.248, MSE +0.134 eV; S1 M08-SO: MAE 0.233, MSE +0.086 eV; S1 ωB97X: MAE 0.224, MSE +0.156 eV; S2 BH\&HLYP: MAE 0.271, MSE +0.113 eV; S2 M08-SO: MAE 0.296, MSE +0.043 eV; S2 ωB97X: MAE 0.289, MSE +0.133 eV; T1 BH\&HLYP: MAE 0.140, MSE +0.116 eV; T1 M08-SO: MAE 0.217, MSE +0.200 eV; T1 ωB97X: MAE 0.192, MSE +0.180 eV; T2 BH\&HLYP: MAE 0.190, MSE +0.041 eV; T2 M08-SO: MAE 0.180, MSE +0.139 eV; T2 ωB97X: MAE 0.178, MSE +0.121 eV
+Distribution of delta = E(SSR, value closest to the TBE) minus E(TBE) per state and functional, 0.05 eV bins on a common axis -0.8 to 0.8 eV; S1 BH\&HLYP: MAE 0.065, MSE +0.030 eV; S1 M08-SO: MAE 0.073, MSE −0.005 eV; S1 ωB97X: MAE 0.089, MSE +0.067 eV; S2 BH\&HLYP: MAE 0.092, MSE +0.022 eV; S2 M08-SO: MAE 0.075, MSE +0.022 eV; S2 ωB97X: MAE 0.093, MSE +0.059 eV; T1 BH\&HLYP: MAE 0.044, MSE +0.015 eV; T1 M08-SO: MAE 0.062, MSE +0.046 eV; T1 ωB97X: MAE 0.051, MSE +0.043 eV; T2 BH\&HLYP: MAE 0.055, MSE −0.002 eV; T2 M08-SO: MAE 0.053, MSE +0.028 eV; T2 ωB97X: MAE 0.054, MSE +0.038 eV
 
 Δ = ΔE(SSR) − TBE, eV** mean signed error · bar height: count, common scale · number under each state: pairs
 
 | eV | BH\&HLYP | M08-SO | ωB97X |
 | - | - | - | - |
-| Mean absolute (MAE) | 0.212 | 0.230 | 0.220 |
-| Median absolute | 0.131 | 0.169 | 0.158 |
-| Mean signed | +0.105 | +0.118 | +0.149 |
-| Standard deviation | 0.280 | 0.294 | 0.267 |
+| Mean absolute (MAE) | 0.065 | 0.067 | 0.074 |
+| Median absolute | 0.035 | 0.034 | 0.036 |
+| Mean signed | +0.018 | +0.020 | +0.053 |
+| Root mean square | 0.110 | 0.109 | 0.135 |
+| Standard deviation | 0.108 | 0.107 | 0.125 |
 
 * Set
 
-  192 pairs of 62 molecules, aug-cc-pVTZ (one TBE: cc-pVTZ); 35 molecules with S<sub>1</sub>, S<sub>2</sub>, T<sub>1</sub> and T<sub>2</sub>
+  214 pairs of 63 molecules, SSR in aug-cc-pVTZ; 44 molecules with S<sub>1</sub>, S<sub>2</sub>, T<sub>1</sub> and T<sub>2</sub>
 
-* States
+* Orbital character
 
-  valence and charge-transfer, no Rydberg state among the pairs
+  π→π<sup>\*</sup> 120, n→π<sup>\*</sup> 70, π→R 15, n→R 2, 2(π→π<sup>\*</sup>) 2, π→σ<sup>\*</sup> 2, σ→π<sup>\*</sup> 1, 2(n→π<sup>\*</sup>) 1, CT 1 (R: Rydberg; CT: dipeptide, by the charge moved); all 24 QUEST6 states are charge-transfer states
 
-* Active space
+* Value
 
-  per state and functional, the computed one of (2,2)–(8,8) closest to the TBE
+  per state and functional, the closest to the TBE among calculations with different active spaces (2,2)–(8,8), SA ensembles and weights
 
 * Pairing
 
-  per functional, each SSR state with one TBE state of the same multiplicity
+  each TBE state with an SSR state of the same irrep and excitation class
 
 * Numbering
 
-  S<sub>1</sub>…T<sub>2</sub>: order in the TBE list of the molecule or, where that state has no SSR partner, in SSR
+  S<sub>1</sub>…T<sub>2</sub>: order in the TBE list of the set; QUEST6 lists charge-transfer states only
 
-[QUEST: errors by state](https://reksstudio.github.io/main/results/quest/index.md#errors)[By set](https://reksstudio.github.io/main/results/quest/index.md#sets)[Full table](https://reksstudio.github.io/main/results/quest/index.md#table)[All 62 molecules](#molecules-list)
+[QUEST: errors by state](https://reksstudio.github.io/main/results/quest/index.md#errors)[By set](https://reksstudio.github.io/main/results/quest/index.md#sets)[By active space](https://reksstudio.github.io/main/results/quest/index.md#spaces)[Full table](https://reksstudio.github.io/main/results/quest/index.md#table)[All 63 molecules](#molecules-list)
 
-**4** Model vs experiment
+**3** Model vs experiment
 
 ## Against experiment {#experiment-h}
 
@@ -170,10 +143,8 @@ Distribution of delta = E(SSR, closest active space) minus E(TBE) per state and 
 
   * Δ R<sub>e</sub> / Å
 
-    * −0.002
-    * SSR 1.096 · exp. 1.0977
-
-  R<sub>e</sub> from Fig. 3 of Komarov et al. 2026
+    * −0.005
+    * SSR 1.0931 · exp. 1.0977
 
 * ### [C<sub>2</sub>](https://reksstudio.github.io/main/results/dissociation/c2/index.md)
 
@@ -186,7 +157,7 @@ Distribution of delta = E(SSR, closest active space) minus E(TBE) per state and 
 
   * Δ T<sub>e</sub> / eV
 
-    * −0.49 to −0.06
+    * −0.50 to −0.06
     * 3 states
 
   * D<sub>e</sub> / eV
@@ -194,7 +165,7 @@ Distribution of delta = E(SSR, closest active space) minus E(TBE) per state and 
     * 6.29 vs 6.32 ± 0.2
     * SSR vs exp., atoms SSR(4,4)
 
-  M08-SO/cc-pV5Z; B<sup>1</sup>Δ<sub>g</sub>: lowest grid point
+  M08-SO/cc-pV5Z
 
 * ### [Zethrenes and related PAHs](https://reksstudio.github.io/main/results/zethrenes/index.md#experiment)
 
@@ -220,17 +191,6 @@ Distribution of delta = E(SSR, closest active space) minus E(TBE) per state and 
 
   Calculation: isolated parent PAH, SSR(10,10), BH\&HLYP/cc-pVTZ. Experiment: substituted derivatives; phosphorescence (T<sub>1</sub>), solution (absorption), SQUID on powder (2J).
 
-* ### [TNS](https://reksstudio.github.io/main/results/large-molecules/tns/index.md)
-
-  triangulene nanostar, 192 atoms, REKS(12,12)
-
-  ![triangulene nanostar (TNS)](https://reksstudio.github.io/figures/scale/mol/TNS_skel.svg)
-
-  * Measured on Au(111) / mV
-
-    * ±14(1), ±42(2), ±80(2)
-    * IETS steps; not compared: the calculation is the isolated molecule
-
 * ### [TTR](https://reksstudio.github.io/main/results/large-molecules/ttr/index.md)
 
   tetra\[3]trianguleno\[3]rhombene, 152 atoms, REKS(10,10)
@@ -244,7 +204,7 @@ Distribution of delta = E(SSR, closest active space) minus E(TBE) per state and 
 
 Cost
 
-## (6,6) multireference excited states, 1260 basis functions, in less wall time than ORCA TDA and SF-TDA. {#run-h}
+## [(6,6) multireference excited states, 1260 basis functions, in less wall time than ORCA TDA and SF-TDA.](https://reksstudio.github.io/main/cost/index.md) {#run-h}
 
 One hot-start step of the tetracene dimer C<sub>36</sub>H<sub>24</sub>, no gradients: 10 states, BH\&HLYP, 36 cores. Bars: def2-TZVP; all tests: two geometries, two bases.
 
@@ -264,7 +224,7 @@ One hot-start step of the tetracene dimer C<sub>36</sub>H<sub>24</sub>, no gradi
 
 * [Largest run](https://reksstudio.github.io/main/cost/index.md#largest-run)
 
-  Triangulene nanostar, 192 atoms, (12,12), def2-TZVP, BH\&HLYP.
+  Tetra\[3]trianguleno\[3]rhombene, 152 atoms, (10,10), cc-pVTZ, BH\&HLYP.
 
 † REKS at looser SCF thresholds.
 
@@ -272,18 +232,11 @@ One hot-start step of the tetracene dimer C<sub>36</sub>H<sub>24</sub>, no gradi
 
 [Install, free](https://reksstudio.github.io/docs/index.md#install) [Talk to the team about your molecule](mailto:reks.studio1@gmail.com?subject=REKS%20Studio%3A%20my%20molecule)
 
-From the install: up to (6,6). Catalogues REKS(8,8), (10,10) and (12,12): on request.
+Catalogs (2,2), (4,4) and (6,6) are installed; (8,8) and (10,10) on request.
 
 [First calculation](https://reksstudio.github.io/manual/first-calculation/index.md#first-calculation)[Cite](https://reksstudio.github.io/docs/index.md#cite)
 
 ## Index {#index-h}
-
-### Implementation {#index-implementation}
-
-#### [Exactness](https://reksstudio.github.io/main/results/exactness/index.md) {#row-exactness}
-
-* [Identities](https://reksstudio.github.io/main/results/exactness/index.md#identities)
-* [Derivatives](https://reksstudio.github.io/main/results/exactness/index.md#derivatives)
 
 ### Bond breaking {#index-bond-breaking}
 
@@ -308,14 +261,6 @@ From the install: up to (6,6). Catalogues REKS(8,8), (10,10) and (12,12): on req
 ### Diradicals and magnetism {#index-diradicals-and-magnetism}
 
 #### [Large molecules](https://reksstudio.github.io/main/results/large-molecules/index.md) {#row-large-molecules}
-
-[TNS](https://reksstudio.github.io/main/results/large-molecules/tns/index.md)
-
-* [Spin gaps](https://reksstudio.github.io/main/results/large-molecules/tns/index.md#gaps)
-* [Spin sectors](https://reksstudio.github.io/main/results/large-molecules/tns/index.md#spins)
-* [Occupations](https://reksstudio.github.io/main/results/large-molecules/tns/index.md#occupations)
-* [Experiment](https://reksstudio.github.io/main/results/large-molecules/tns/index.md#experiment)
-* [Calculations](https://reksstudio.github.io/main/results/large-molecules/tns/index.md#calculations)
 
 [TTR](https://reksstudio.github.io/main/results/large-molecules/ttr/index.md)
 
@@ -347,7 +292,7 @@ pages[HZ](https://reksstudio.github.io/main/results/zethrenes/hz/index.md)[HZD](
 * [Wall time against ORCA and Q-Chem](https://reksstudio.github.io/main/cost/index.md#md-time-resp)
 * [Inside Psi4](https://reksstudio.github.io/main/cost/index.md#psi4)
 * [Configuration count](https://reksstudio.github.io/main/cost/index.md#count)
-* [Catalogue](https://reksstudio.github.io/main/cost/index.md#catalogue)
+* [Catalog](https://reksstudio.github.io/main/cost/index.md#catalogue)
 * [Largest run](https://reksstudio.github.io/main/cost/index.md#largest-run)
 * [One dynamics step](https://reksstudio.github.io/main/cost/index.md#dynamics-step)
 
@@ -357,19 +302,25 @@ pages[HZ](https://reksstudio.github.io/main/results/zethrenes/hz/index.md)[HZD](
 
 * [Errors by state](https://reksstudio.github.io/main/results/quest/index.md#errors)
 * [By set](https://reksstudio.github.io/main/results/quest/index.md#sets)
+* [By active space](https://reksstudio.github.io/main/results/quest/index.md#spaces)
 * [Full table](https://reksstudio.github.io/main/results/quest/index.md#table)
 
-All 62 molecules
+All 63 molecules
+
+4 molecules are in two sets: azulene, benzothiadiazole, phthalazine, quinoxaline.
 
 * [acetone](https://reksstudio.github.io/main/results/quest/quest3-acetone/index.md)
 * [acrolein](https://reksstudio.github.io/main/results/quest/quest3-acrolein/index.md)
 * [aminobenzonitrile](https://reksstudio.github.io/main/results/quest/quest6-aminobenzonitrile/index.md)
 * [aniline](https://reksstudio.github.io/main/results/quest/quest6-aniline/index.md)
 * [azanaphthalene](https://reksstudio.github.io/main/results/quest/quest5-azanaphthalene/index.md)
-* [azulene](https://reksstudio.github.io/main/results/quest/quest6-azulene/index.md)
+* [azulene (QUEST6)](https://reksstudio.github.io/main/results/quest/quest6-azulene/index.md)
+* [azulene (QUEST7)](https://reksstudio.github.io/main/results/quest/quest7-azulene/index.md)
 * [benzene](https://reksstudio.github.io/main/results/quest/quest3-benzene/index.md)
+* [benzonitrile](https://reksstudio.github.io/main/results/quest/quest6-benzonitrile/index.md)
 * [benzoquinone](https://reksstudio.github.io/main/results/quest/quest5-benzoquinone/index.md)
-* [benzothiadiazole](https://reksstudio.github.io/main/results/quest/quest6-benzothiadiazole/index.md)
+* [benzothiadiazole (QUEST6)](https://reksstudio.github.io/main/results/quest/quest6-benzothiadiazole/index.md)
+* [benzothiadiazole (QUEST7)](https://reksstudio.github.io/main/results/quest/quest7-benzothiadiazole/index.md)
 * [benzoxadiazole](https://reksstudio.github.io/main/results/quest/quest7-benzoxadiazole/index.md)
 * [butadiene](https://reksstudio.github.io/main/results/quest/quest3-butadiene/index.md)
 * [cyanoacetylene](https://reksstudio.github.io/main/results/quest/quest3-cyanoacetylene/index.md)
@@ -402,7 +353,8 @@ All 62 molecules
 * [nitroxyl](https://reksstudio.github.io/main/results/quest/quest5-nitroxyl/index.md)
 * [NPNO](https://reksstudio.github.io/main/results/quest/quest6-npno/index.md)
 * [octatetraene](https://reksstudio.github.io/main/results/quest/quest5-octatetraene/index.md)
-* [phthalazine](https://reksstudio.github.io/main/results/quest/quest6-phthalazine/index.md)
+* [phthalazine (QUEST6)](https://reksstudio.github.io/main/results/quest/quest6-phthalazine/index.md)
+* [phthalazine (QUEST7)](https://reksstudio.github.io/main/results/quest/quest7-phthalazine/index.md)
 * [propynal](https://reksstudio.github.io/main/results/quest/quest3-propynal/index.md)
 * [pyrazine](https://reksstudio.github.io/main/results/quest/quest3-pyrazine/index.md)
 * [pyridazine](https://reksstudio.github.io/main/results/quest/quest3-pyridazine/index.md)
@@ -410,7 +362,8 @@ All 62 molecules
 * [pyrimidine](https://reksstudio.github.io/main/results/quest/quest3-pyrimidine/index.md)
 * [pyrrole](https://reksstudio.github.io/main/results/quest/quest3-pyrrole/index.md)
 * [pyrrolopyrrole](https://reksstudio.github.io/main/results/quest/quest7-pyrrolopyrrole/index.md)
-* [quinoxaline](https://reksstudio.github.io/main/results/quest/quest6-quinoxaline/index.md)
+* [quinoxaline (QUEST6)](https://reksstudio.github.io/main/results/quest/quest6-quinoxaline/index.md)
+* [quinoxaline (QUEST7)](https://reksstudio.github.io/main/results/quest/quest7-quinoxaline/index.md)
 * [streptocyanine-C3](https://reksstudio.github.io/main/results/quest/quest5-strepto-c3/index.md)
 * [streptocyanine-C5](https://reksstudio.github.io/main/results/quest/quest5-strepto-c5/index.md)
 * [tetrazine](https://reksstudio.github.io/main/results/quest/quest3-tetrazine/index.md)

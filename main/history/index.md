@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/main/history/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -14,7 +14,7 @@ REKS: spin-restricted ensemble-referenced Kohn–Sham. SSR, the curve here, is i
 
 [Manual: start](https://reksstudio.github.io/manual/index.md) [Theory](https://reksstudio.github.io/manual/concepts/index.md#concepts) [Install, free](https://reksstudio.github.io/docs/index.md#install)
 
-[The ROKS objection](#roks) · [Equations](#reach) · [86 papers](#papers) · [Results](https://reksstudio.github.io/main/results/index.md) · [Cost](https://reksstudio.github.io/main/cost/index.md)
+[The ROKS objection](#roks) · [Equations](#reach) · [87 papers](#papers) · [Results](https://reksstudio.github.io/main/results/index.md) · [Cost](https://reksstudio.github.io/main/cost/index.md)
 
 H2 energy against H–H distance, 0.5 to 5 Å: ordinary DFT (RKS) rises to −0.8590 Eh at 5 Å, exact FCI and SSR(2,2) level off near −0.9997 and −0.9921 Eh. H2 dissociation: SSR(2,2) and RKS, BH\&HLYP; FCI; all aug-cc-pVTZ.
 
@@ -110,16 +110,16 @@ The authors’ reason: the Kohn–Sham determinant is not the wave function, so 
 | - | - | - |
 | ROKS determinant | 0 | +0.008 |
 | REKS(2,2) triplet | 0 | +0.011 |
-| SSR(4,4) | −1 to −20 | −0.006 to −0.072 |
-| SSR(6,6) | −36 | −0.086 |
+| SSR(4,4) | −0.6 to −20.3 | −0.006 to −0.072 |
+| SSR(6,6) | −36.7 | −0.086 |
 | CASCI(6,6), same orbitals | — | −0.133 |
-| UKS | −60 | −0.418 |
-| FCI, cc-pVDZ | −64 | — |
-| Experiment | −66 | — |
+| UKS | −59.8 | −0.418 |
+| FCI, cc-pVDZ | −63.7 | — |
+| Experiment | −66.2 | — |
 
-BH\&HLYP, M<sub>S</sub> = S, Psi4 a5ccb08fa. The REKS(2,2) triplet is the ROKS determinant in ensemble orbitals. SSR(M,M) has M electrons in M active orbitals, the orbitals whose occupation differs between configurations.
+BH\&HLYP, M<sub>S</sub> = S; Psi4 d651cd634 (NH), a5ccb08fa (m-xylylene). The REKS(2,2) triplet is the ROKS determinant in ensemble orbitals. SSR(M,M) has M electrons in M active orbitals, the orbitals whose occupation differs between configurations.
 
-NH X <sup>3</sup>Σ<sup>−</sup>, cc-pVTZ. SSR(4,4): three choices of σ pair. SSR(6,6), all valence electrons active: −44 in cc-pVDZ, −23 in aug-cc-pVTZ, where the active orbitals change character. Orbitals optimized for the triplet alone give −46 to −48 at (4,4) and −37 at (6,6).
+NH X <sup>3</sup>Σ<sup>−</sup>, cc-pVTZ. SSR(4,4): three choices of σ pair. SSR(6,6), all valence electrons active: −46.9 in cc-pVDZ, −23.5 in aug-cc-pVTZ, where the active orbitals change character. Orbitals optimized for the triplet alone give −51.1 to −51.7 at (4,4) and −37.7 at (6,6).
 
 m-xylylene, 6-31G(d). Mulliken population; C1 is a Hückel node of both open orbitals. SSR(4,4): two choices of π pair. UKS includes σ polarization; its π part is −0.249.
 
@@ -128,9 +128,9 @@ NH experiment: [Engels and Peyerimhoff 1989](https://doi.org/10.1080/00268978900
 ### Where it stands
 
 * The objection holds in full for the REKS(2,2) triplet, which has the energy of one high-spin determinant.
-* Spin reaches only active orbitals: a proton in the nodal plane of a π active space gets none at the nucleus. In NH, SSR(6,6) has all valence electrons active and gives 54% of the experimental value, UKS 90%.
+* Spin reaches only active orbitals: a proton in the nodal plane of a π active space gets none at the nucleus. In NH, SSR(6,6) has all valence electrons active and gives 55% of the experimental value, UKS 90%.
 * In 2002 REKS with BLYP put the open-shell singlet of α,3-didehydrotoluene 0.9 kcal/mol above the triplet and unrestricted BLYP 0.5 below it; experiment places it up to 5 kcal/mol below. The authors conclude that REKS fails here because it “cannot describe spin-polarization correctly”.
-* REKS Studio runs even electron numbers only, so doublet radicals stay outside it; REKS(3,3) treated them in 2000.
+* REKS(3,3) treated doublet radicals in 2000.
 * Strictly, negative weights are not allowed in ensemble Kohn–Sham; Filatov and Shaik keep the energy finite by building all determinants from one orbital set.
 
 [Gräfenstein et al. 2002](https://doi.org/10.3390/i3040360); [Filatov and Shaik 2000](https://doi.org/10.1016/S0009-2614\(00\)01257-4); [Filatov and Shaik 1999](https://doi.org/10.1016/S0009-2614\(99\)00336-X)
@@ -167,29 +167,29 @@ NH experiment: [Engels and Peyerimhoff 1989](https://doi.org/10.1080/00268978900
 
     Working equations outgrow hand derivation; (4,4) was the largest reported. REKS Studio generates them and runs them in Psi4.
 
-    [Komarov et al. 2026](https://doi.org/10.26434/chemrxiv.15008475/v1)
+    [Komarov et al. 2026](https://doi.org/10.26434/chemrxiv.15008475/v2)
 
 One equation: one nonzero Hamiltonian matrix element between configurations K and K′ of one spin sector (each pair once), an algebraic expression the engine writes.
 
 | REKS | Equations, all spin sectors |
 | - | - |
 | (2,2) | 6 |
-| (4,4) [largest REKS before this work](https://reksstudio.github.io/main/history/index.md) | 234 |
+| (4,4) [largest REKS before this work](#filatov2016) | 234 |
 | (6,6) [in your install](https://reksstudio.github.io/docs/index.md#install) | 23 962 |
 | (8,8) | 4 266 350 |
 | (10,10) [applied, TTR](https://reksstudio.github.io/main/results/large-molecules/index.md) | 1 007 587 692 |
 | (12,12) [counted](https://reksstudio.github.io/main/cost/index.md#count) | 293 819 094 700 |
 | (14,14) [counted](https://reksstudio.github.io/main/cost/index.md#count) | 103 564 870 568 976 |
 
-The hand-derived (4,4) method spans 9 of the 18 singlet configurations of the full catalogue.
+The hand-derived (4,4) method spans 9 of the 18 singlet configurations of the full catalog.
 
-## 86 papers, 1999–2026
+## 87 papers, 1999–2026
 
 Working on a multireference problem, or want to connect a method to REKS? We welcome collaborations: [reks.studio1@gmail.com](mailto:reks.studio1@gmail.com).
 
 Topic
 
-\[x] All 86 \[ ] Method and software 30 \[ ] Diradicals and radicals 9 \[ ] Magnetic coupling 5 \[ ] Motors and switches 20 \[ ] Retinal and rhodopsins 12 \[ ] Photochemistry 14 \[ ] Charge transfer and excitons 6 \[ ] Machine learning 3
+\[x] All 87 \[ ] Method and software 31 \[ ] Diradicals and radicals 9 \[ ] Magnetic coupling 5 \[ ] Motors and switches 20 \[ ] Retinal and rhodopsins 12 \[ ] Photochemistry 14 \[ ] Charge transfer and excitons 6 \[ ] Machine learning 3
 
 13 papers sit under two topics.
 
@@ -277,7 +277,8 @@ Topic
 | 2025 | method | Onsite correction and (4,4) in DFTB+ | DFTB/SSR(4,4) · DFTB+ | [Hourahine et al., J. Phys. Chem. A 129, 5373](https://doi.org/10.1021/acs.jpca.5c01146) |
 | 2025 | fluorene motor in a cavity | Rotation slowed by cavity coupling | DFTB/SSR(2,2) · DFTB+ | [Lee et al., Nat. Commun. 16, 4554](https://doi.org/10.1038/s41467-025-59607-3) |
 | 2026 | review | REKS with exact-factorization dynamics | REKS | [Kim et al., Bull. Korean Chem. Soc. 2026](https://doi.org/10.1002/bkcs.70222) |
-| 2026 | method | Automated equations; active spaces to (10,10) | REKS, SSR · Psi4 | [Komarov et al., ChemRxiv 2026](https://doi.org/10.26434/chemrxiv.15008475/v1) |
+| 2026 | method | Automated equations; active spaces to (10,10) | REKS, SSR · Psi4 | [Komarov et al., ChemRxiv 2026](https://doi.org/10.26434/chemrxiv.15008475/v2) |
+| 2026 | QUEST set, tetracene dimer, zethrenes | Equations as binary catalogs, one kernel set | REKS, SSR · Psi4 | [Komarov et al., ChemRxiv 2026](https://doi.org/10.26434/chemrxiv.15013232/v1) |
 | 2026 | azobenzene | TDDFT/SSR hybrid: isomerization yields | TDDFT/SSR | [Filatov Gulak et al., J. Chem. Theory Comput. 22, 4641](https://doi.org/10.1021/acs.jctc.6c00330) |
 | 2026 | fluorinated motor 2-F | Simulated unidirectional rotation, quantum efficiency about 50 % | SSR · GAMESS-US | [Filatov Gulak et al., Nat. Commun. 17, 6008](https://doi.org/10.1038/s41467-026-72484-8) |
 | 2026 | PSB3 | Equivariant potential trained on SSR data | SSR(2,2) | [Willow et al., npj Comput. Mater. 2026](https://doi.org/10.1038/s41524-026-02258-9) |

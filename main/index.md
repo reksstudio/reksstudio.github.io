@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/main/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -16,7 +16,7 @@ H2 dissociation energy against H–H distance, 0.5 to 3.5 Å: ordinary DFT (RKS)
 
 Ensemble DFT (REKS/SSR) in Psi4 for breaking bonds, diradicals, magnetic molecules and excited states. Its equations are generated, not derived by hand; (2,2)–(6,6) run from the install.
 
-[Free and open source](https://reksstudio.github.io/docs/index.md#licence) · [ChemRxiv 2026](https://doi.org/10.26434/chemrxiv.15008475/v1) · UNIST · IBS
+[Free and open source](https://reksstudio.github.io/docs/index.md#licence) · [ChemRxiv 2026](https://doi.org/10.26434/chemrxiv.15008475/v2) · UNIST · IBS
 
 [Beyond H<sub>2</sub> ↓](#evidence)
 
@@ -26,19 +26,19 @@ Against exact theory and experiment [Bonds broken, single to quadruple](https://
 
 Potential energy curves of H2, H4, H6, H8, H10, C2H4, N2, C2H2, C2: SSR; FCI for H2–H8
 
-6.29 eV vs experiment, C<sub>2</sub> D<sub>e</sub> 6.32 ± 0.2 eV H<sub>2</sub>–H<sub>8</sub> vs FCI in the same basis; the others to their fragments · SSR(2,2)–(10,10) 9 molecules →
+6.29 eV vs experiment, C<sub>2</sub> D<sub>e</sub> 6.32 ± 0.2 eV H<sub>2</sub>–H<sub>8</sub> vs FCI in the same basis, C<sub>2</sub> vs SHCI; H<sub>10</sub>, C<sub>2</sub>H<sub>4</sub>, N<sub>2</sub>, C<sub>2</sub>H<sub>2</sub> to their fragments · SSR(2,2)–(10,10) 9 molecules →
 
-Against a benchmark [Excited states of 62 molecules](https://reksstudio.github.io/main/results/quest/index.md)
+Against a benchmark [Excited states of 63 molecules](https://reksstudio.github.io/main/results/quest/index.md)
 
-Histogram of SSR minus TBE for 192 state pairs, BH\&HLYP; MAE 0.212 / 0.230 / 0.220 eV for BH\&HLYP / M08-SO / ωB97X
+Histogram of SSR minus TBE for 214 state pairs, BH\&HLYP; MAE 0.065 / 0.067 / 0.074 eV for BH\&HLYP / M08-SO / ωB97X
 
-0.21–0.23 eV MAE vs theoretical best estimates (TBE), QUEST S<sub>1</sub> S<sub>2</sub> T<sub>1</sub> T<sub>2</sub> · BH\&HLYP / M08-SO / ωB97X · per state the active space (2,2)–(8,8) closest to the TBE 192 state pairs →
+0.07 eV MAE vs theoretical best estimates (TBE), QUEST S<sub>1</sub> S<sub>2</sub> T<sub>1</sub> T<sub>2</sub> · BH\&HLYP / M08-SO / ωB97X · per state the value closest to the TBE among calculations at (2,2)–(8,8) 214 state pairs →
 
-At scale [Active spaces up to REKS(12,12) on large molecules](https://reksstudio.github.io/main/results/large-molecules/index.md)
+At scale [Active spaces up to REKS(10,10) on large molecules](https://reksstudio.github.io/main/results/large-molecules/index.md)
 
-Atoms against active space for every published REKS Studio run, coloured by dataset; largest: 192 atoms, REKS(12,12); largest REKS before this work: (4,4)
+Atoms against active space for every published REKS Studio run, coloured by dataset; largest: 152 atoms, REKS(10,10); largest REKS before this work: (4,4)
 
-192 atoms REKS(12,12) · def2-TZVP, 4452 basis functions Triangulene nanostar C<sub>132</sub>H<sub>60</sub>, TTR C<sub>118</sub>H<sub>34</sub>; 7 zethrenes up to 70 atoms 9 molecules →
+152 atoms REKS(10,10) · cc-pVTZ, 4016 basis functions TTR C<sub>118</sub>H<sub>34</sub>; 7 zethrenes up to 70 atoms 8 molecules →
 
 [All results →](https://reksstudio.github.io/main/results/index.md)
 
@@ -54,7 +54,7 @@ From the install: up to (6,6). (T): triplet reference. Fastest converged of 3 re
 
 [Install, free](https://reksstudio.github.io/docs/index.md#install) [Talk to the team about your molecule](mailto:reks.studio1@gmail.com)
 
-[Full cost data](https://reksstudio.github.io/main/cost/index.md#md) · [Measurement notes](https://reksstudio.github.io/main/cost/index.md#md-notes) · [Read the paper](https://doi.org/10.26434/chemrxiv.15008475/v1)
+[Full cost data](https://reksstudio.github.io/main/cost/index.md#md) · [Measurement notes](https://reksstudio.github.io/main/cost/index.md#md-notes) · [Read the paper](https://doi.org/10.26434/chemrxiv.15008475/v2)
 
 Free and open source. No licence fee, no seat count, runs on your cluster.
 
@@ -85,9 +85,10 @@ You get
 State           E [Eh]  E-E(S0) [eV]
 S0     -1.159238310496         0.000
 S1     -0.681521680456        12.999
+S2     -0.057888691382        29.969
 ```
 
-Change `[2, 2]` to `[4, 4]` and the molecule; that is all.
+For another molecule change the geometry and `[N, M]`, and start from [checked seed orbitals](https://reksstudio.github.io/manual/first-calculation/index.md#first-calculation).
 
 Install from source ([build guide](https://reksstudio.github.io/docs/index.md#install)):
 
@@ -136,14 +137,14 @@ $$
 | REKS | Equations, all spin sectors |
 | - | - |
 | (2,2) | 6 |
-| (4,4) [largest REKS before this work](https://reksstudio.github.io/main/history/index.md) | 234 |
+| (4,4) [largest REKS before this work](https://reksstudio.github.io/main/history/index.md#filatov2016) | 234 |
 | (6,6) [in your install](https://reksstudio.github.io/docs/index.md#install) | 23 962 |
 | (8,8) | 4 266 350 |
 | (10,10) [applied, TTR](https://reksstudio.github.io/main/results/large-molecules/index.md) | 1 007 587 692 |
 | (12,12) [counted](https://reksstudio.github.io/main/cost/index.md#count) | 293 819 094 700 |
 | (14,14) [counted](https://reksstudio.github.io/main/cost/index.md#count) | 103 564 870 568 976 |
 
-Exact limits reproduced to 10<sup>−10</sup> E<sub>h</sub>: H<sub>2</sub> and BH against CASSCF, (2,2)–(2,4); against the geminal product, (4,4)–(4,6).
+Exact limits reproduced to 10<sup>−10</sup> E<sub>h</sub> with Hartree–Fock: H<sub>2</sub> against CASSCF, (2,2); two to four distant H<sub>2</sub> against the sum of separate runs, (4,4)–(8,8).
 
 Counts: (2,2)–(10,10) equal generator runs; larger spaces from exact counting rules that reproduce every run.
 
@@ -159,4 +160,4 @@ Counts: (2,2)–(10,10) equal generator runs; larger spaces from exact counting 
 
 Gradients, couplings, MECI and dynamics in one code.
 
-Preprint: [ChemRxiv v1, 8 Sep 2026, preprint, doi:10.26434/chemrxiv.15008475/v1](https://doi.org/10.26434/chemrxiv.15008475/v1) · [Komarov, Filatov, Min](https://reksstudio.github.io/team/index.md); UNIST; IBS Center for Multidimensional Carbon Materials · [Licence](https://reksstudio.github.io/docs/index.md#licence) · Psi4 [`e95c2d234`](https://reksstudio.github.io/docs/index.md#changes), 2026-10-19
+Preprint: [ChemRxiv v2, 6 Dec 2026, preprint, doi:10.26434/chemrxiv.15008475/v2](https://doi.org/10.26434/chemrxiv.15008475/v2) · [Komarov, Filatov, Min](https://reksstudio.github.io/team/index.md); UNIST; IBS Center for Multidimensional Carbon Materials · [Licence](https://reksstudio.github.io/docs/index.md#licence) · Psi4 [`d651cd634`](https://reksstudio.github.io/docs/index.md#changes), 2026-12-22

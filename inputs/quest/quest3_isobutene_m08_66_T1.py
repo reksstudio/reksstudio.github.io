@@ -1,0 +1,59 @@
+import os
+
+import psi4
+
+psi4.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "8")))
+psi4.set_memory(os.environ.get("PSI4_MEMORY", "10 GB"))
+psi4.core.set_output_file("66_T18_reks66.out", False)
+psi4.geometry("""
+0 1
+C 0.00000000 0.00000000 1.43296298
+C 0.00000000 0.00000000 0.09753414
+C 0.00000000 1.26946740 -0.70106844
+C 0.00000000 -1.26946740 -0.70106844
+H 0.00000000 0.92525791 1.99336457
+H 0.00000000 -0.92525791 1.99336457
+H 0.00000000 2.14791527 -0.05599757
+H 0.00000000 -2.14791527 -0.05599757
+H 0.87857701 1.31414761 -1.34985792
+H -0.87857701 1.31414761 -1.34985792
+H 0.87857701 -1.31414761 -1.34985792
+H -0.87857701 -1.31414761 -1.34985792
+units angstrom
+symmetry c1
+no_reorient
+no_com
+""")
+psi4.set_options({'basis': 'aug-cc-pvtz',
+ 'scf_type': 'mem_df',
+ 'scf_subtype': 'auto',
+ 'df_scf_guess': False,
+ 'maxiter': 150,
+ 'e_convergence': 7,
+ 'd_convergence': 5,
+ 'level_shift': 0.5,
+ 'level_shift_cutoff': 0.0,
+ 'level_shift_adapt': True,
+ 'dft_grid_name': 'SG1',
+ 'guess': 'read',
+ 'diis': False,
+ 'soscf': False,
+ 'reks_gvb_diis': True,
+ 'reks_diis_formulation': 'ORBITAL',
+ 'reks_use_trah': False,
+ 'fail_on_maxiter': False,
+ 'molden_write': True,
+ 'reks_molden_for': [],
+ 'reference': 'reks',
+ 'reks_report_level': 3,
+ 'reks': [6, 6],
+ 'sa_reks_configs': [['PPS1', 'OSS1', 'OSS16', 'OSS2', 'OSS5', 'OSS18', 'OSS6', 'OSS3'], ['T_PPS18'], [], []],
+ 'sa_reks_extra': [[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]],
+ 'sa_reks_weights': [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+ 'sa_reks_2spin': [0, 2, 4, 6],
+ 'si_reks_configs': [[['full']], [['full']], [['full']], [['full']]],
+ 'si_reks_2spin': [0, 2, 4, 6],
+ 'si_reks_store_states': [20, 20, 20, 1],
+ 'si_reks_report_states': 20})
+E, wfn = psi4.energy("m08so", restart_file="isobutene_reks66.wfn.npy", return_wfn=True)
+wfn.to_file("66_T18_reks66.wfn")

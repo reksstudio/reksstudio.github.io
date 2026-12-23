@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/learn/procedure/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -27,6 +27,9 @@ Each pair of REKS(M,M) ([Pairing scheme](https://reksstudio.github.io/learn/conc
 | C₂H₄, 90° twist | (2,2) | (π, π\*): in-phase and out-of-phase combination of the two C 2p orbitals of the twisted bond |
 | s-trans-butadiene | (4,4) | (π₁, π₄\*) & (π₂, π₃\*) |
 | all-trans-hexatriene | (6,6) | (π₁, π₆\*) & (π₂, π₅\*) & (π₃, π₄\*) |
+| 1-azabutadiene, n→π\* states | (4,4) | (n, π\*) & (π, π\*), n the lone pair of N |
+
+S1, T1, … are the lowest states within the chosen pairs. For n→π\* states (carbonyls, imines) the lone pair and a π\* orbital are a pair of the active space: S1 of 1-azabutadiene, BH\&HLYP/6-31G(d), lies at 6.53 eV (π→π\*, f<sub>len</sub> 0.911) with the two π pairs and at 5.29 eV (n→π\*, f<sub>len</sub> 0.008) with n in place of the lower π orbital.
 
 Scheme 0 ([Pairing scheme](https://reksstudio.github.io/learn/concepts/index.md#pairing-scheme)) sets the token order of a window: the bonding orbitals first, their partners in reverse order:
 
@@ -38,32 +41,7 @@ REKS(4,4) of butadiene: tokens HOMO-1, HOMO, LUMO, LUMO+1 fill slots a, b, c, d;
 
 Butadiene REKS(4,4): token k fills slot k; scheme 0 pairs (a,d) and (b,c).
 
-### Slots of each unit kind {#unit-slots}
-
-Token k of [`GUESS_ACTIVE_WINDOW`](https://reksstudio.github.io/learn/reference/run-control/index.md#guess_active_window) fills slot k ([Start REKS](#start-reks)); the window lists the orbitals in slot order a, b, c, …, not unit by unit. Units: [Unit](https://reksstudio.github.io/learn/concepts/index.md#unit).
-
-| Unit | Token | Slot that fixes the unit | Default signs | First case |
-| - | - | - | - | - |
-| Electron geminal | `2` | anchor: first slot | (+, −) | [One electron pair: H₂, REKS(2,2)](https://reksstudio.github.io/learn/path/p1/index.md#case-h2-pair) |
-| Wide electron geminal | `K`, K ≥ 3 | anchor: first slot | (+, −, …, −) | [Lone pair over three orbitals: BH, REKS(2,3) 3](https://reksstudio.github.io/learn/branch/units/index.md#case-wide-bh-23) |
-| Hole geminal | `"hK"`, K ≥ 3 | anchor: last slot | (−, …, −, +) | [Hole geminal: REKS(4,3) h3](https://reksstudio.github.io/learn/branch/units/index.md#case-hole-43) |
-| Electron doublet | `"dK"`, K ≥ 1 | aufbau: first slot | — | [Electron doublet over two orbitals: REKS(3,4) 2 d2](https://reksstudio.github.io/learn/branch/units/index.md#case-doublet-34) |
-| Hole doublet | `"hdK"`, K ≥ 2 | aufbau: last slot | — | [Hole doublet: REKS(5,4) 2 hd2](https://reksstudio.github.io/learn/branch/units/index.md#case-hole-doublet-54) |
-| Implicit SOMO | `d1`, not written | its one slot | — | [Implicit SOMO: REKS(3,3) 2 d1](https://reksstudio.github.io/learn/branch/units/index.md#case-odd-33) |
-
-The units of every catalog: [Active space and catalog](https://reksstudio.github.io/learn/reference/index.md#catalog). The anchor of an electron geminal holds a doubly occupied orbital in a seed. Geminals of scheme 0 of the wide and odd-N catalogs, as `Pairing scheme 0` prints them in `Post-Iterations`:
-
-| `reks` | [`reks_geminal_widths`](https://reksstudio.github.io/learn/reference/options/index.md#row-reks_geminal_widths) | Geminals of scheme 0 |
-| - | - | - |
-| `[2, 3]` | `[3]` | (a,b,c) |
-| `[2, 4]` | `[4]` | (a,b,c,d) |
-| `[4, 5]` | `[2, 3]` | (a,c,d) & (b,e) |
-| `[4, 6]` | `[3, 3]` | (a,d,f) & (b,c,e) |
-| `[3, 3]` | — | (a,c) & (b) |
-| `[5, 5]` | — | (a,e) & (b,d) & (c) |
-| `[3, 4]` | `[3]` | (a,c,d) & (b) |
-
-For odd N the implicit SOMO slot sits between the bonding orbitals and their partners, in energy order.
+Token k of [`GUESS_ACTIVE_WINDOW`](https://reksstudio.github.io/learn/reference/run-control/index.md#guess_active_window) fills slot k ([Start REKS](#start-reks)); the window lists the orbitals in slot order a, b, c, …, not pair by pair. The first slot of each pair holds the bonding orbital, doubly occupied in the seed.
 
 ### Seed orbitals {#seed-orbitals}
 
@@ -86,18 +64,19 @@ print([q[[mu for mu in range(bs.nbf()) if bs.function_to_center(mu) == A]].sum()
 
 Measured seeds of 90° C₂H₄, localized and spread: [Seeds and cold start, measured](https://reksstudio.github.io/learn/path/p3/index.md#seeds-measured).
 
-The recipe above seeds electron geminals. Seed recipe of the other unit kinds ([Slots of each unit kind](#unit-slots)):
-
-| Unit | Seed recipe |
-| - | - |
-| Hole geminal `"hK"` | to be added |
-| Electron doublet `"dK"` | to be added |
-| Hole doublet `"hdK"` | to be added |
-| Implicit SOMO `d1` (odd N) | to be added |
-
 ### Inspect the orbitals {#inspect-orbitals}
 
-Open the RKS Molden file in a viewer, name the M orbitals by character and note their 0-based columns: MO `kA` is column k − 1. Without a viewer, the population snippet above with the sum over the AO functions of one type (e.g. the p functions normal to a molecular plane for π) separates σ from π.
+Open the RKS Molden file in a viewer, name the M orbitals by character and note their 0-based columns: MO `kA` is column k − 1. Without a viewer, the population of the p functions normal to the molecular plane (a coordinate plane) separates π from σ; `C`, `S`, `bs` as in [Seed orbitals](#seed-orbitals):
+
+```python
+n = wfn.molecule().geometry().np.std(axis=0).argmin()  # axis normal to the plane: 0 x, 1 y, 2 z
+k = (n + 1) % 3 if bs.has_puream() else n              # p functions: z, x, y (spherical) or x, y, z (Cartesian)
+p = [bs.shell(s).function_index + k for s in range(bs.nshell()) if bs.shell(s).am == 1]
+for i in range(wfn.nalpha() - 4, wfn.nalpha() + 4):    # HOMO-3 ... LUMO+3
+    print(f"{i + 1}A", (C[:, i] * (S @ C[:, i]))[p].sum().round(3))
+```
+
+s-trans-Butadiene: 14A–17A 0.985–0.995, the other four 0.000 in 6-31G(d) (Cartesian); in cc-pVDZ (spherical) the π orbitals are 14A, 15A, 16A and 19A (0.974–0.990).
 
 (a, d)
 
@@ -115,7 +94,7 @@ s-trans-butadiene, RKS BH\&HLYP/6-31G(d), slice 0.6 Å above the molecular plane
 
 Diffuse basis: the valence antibonding orbital can lie far above the LUMO; give its column as an integer token. Butadiene, aug-cc-pVDZ: LUMO is π₃\*; LUMO+1 … LUMO+5 are σ, the largest π₄\* component is LUMO+6 (column 21); `["HOMO-1", "HOMO", "LUMO", 21]` prints `swaps [(16, 21)]`.
 
-Degenerate orbitals: π of a linear molecule. The rotation within a degenerate RKS pair is arbitrary between runs, and the REKS result follows it. N₂ 1.60 Å, REKS(6,6), one window `['HOMO-2', 'HOMO-1', 'HOMO', 'LUMO+1', 'LUMO', 'LUMO+2']`, RKS seeds on 3, 1 and 4 threads: π FON 1.651544, 1.703717, 1.999994.
+Degenerate orbitals: π of a linear molecule. The rotation within a degenerate RKS pair is arbitrary between runs; at the first SCF iteration from a non-REKS guess REKS rotates the degenerate antibonding orbitals to the largest exchange integral with their partners, so that the result does not follow it. N₂ 1.60 Å, REKS(6,6), one window `['HOMO-2', 'HOMO-1', 'HOMO', 'LUMO+1', 'LUMO', 'LUMO+2']`, RKS seeds on 1, 3 and 4 threads: π FON 1.651573 in all three.
 
 ### Start REKS {#start-reks}
 
@@ -127,9 +106,9 @@ psi4.set_options({"basis": "6-31g(d)", "scf_type": "pk",      # as in the seed r
 e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True, restart_file="first_butadiene_rks.wfn.npy")
 ```
 
-The seed run above, for butadiene, writes `first_butadiene_rks.wfn` ([`first_butadiene.py`](https://reksstudio.github.io/inputs/first_butadiene.py.txt)).
+The seed run above, for butadiene, writes `first_butadiene_rks.wfn`. This call gives E<sub>SA</sub> = −155.632884 E<sub>h</sub> ([Two pairs: butadiene, REKS(4,4)](https://reksstudio.github.io/learn/path/p4/index.md#case-butadiene-44)); [`first_butadiene.py`](https://reksstudio.github.io/inputs/first_butadiene.py.txt), the same without the [`sa_reks_extra`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_extra) line, gives −155.670331 E<sub>h</sub>, the value in [Check the solution](#check-solution).
 
-Seed: `restart_file` sets `GUESS READ` ([Restart mechanism](https://reksstudio.github.io/learn/reference/run-control/index.md#restart)); an RKS restart file is reported as `SCF Guess: REKS orbitals restored from previous computation (REKS::guess override).`
+Seed: `restart_file` sets `GUESS READ` ([Restart mechanism](https://reksstudio.github.io/learn/reference/run-control/index.md#restart)); an RKS restart file is reported as `SCF Guess: REKS orbitals restored from previous computation.`
 
 Slots: token k = 0 … M−1 fills slot k, MO column N<sub>core</sub> + k (0-based, [Inspect the orbitals](#inspect-orbitals)); token order sets the pairs ([Choose the pairs](#choose-pairs)). Without a window, the slots are the read columns N<sub>core</sub> … N<sub>core</sub>+M−1 (C₂H₄ above: HOMO, LUMO).
 
@@ -143,7 +122,7 @@ Convergence: `Energy and wave function converged.` is necessary only: every wron
 
 Active set: every index of `Pairing scheme 0` in `Post-Iterations` ([Fractional occupation numbers of the SA-REKS ensemble](https://reksstudio.github.io/learn/reference/properties/index.md#sa-fons)) belongs to the inspected set, compared as a set: setup `8A(a), 9A(b)`, pair printed `(9A,8A)` (`Active MO indices` gives columns, `Pairing scheme` energy ranks). Otherwise [SCF converges instantly to a wrong energy after a restart](https://reksstudio.github.io/learn/diagnose/index.md#diag-wrong-window).
 
-Symmetry: S0 has equal charges on symmetry-equivalent atoms ([Atomic charges of the states (unrelaxed)](https://reksstudio.github.io/learn/reference/properties/index.md#atomic-charges)) and a dipole allowed by the point group ([Permanent and difference dipole moments (unrelaxed)](https://reksstudio.github.io/learn/reference/properties/index.md#permanent-dipole)). Otherwise [FON 2.000000 / 0.000000 where 1 / 1 is expected, pinned at a bound](https://reksstudio.github.io/learn/diagnose/index.md#diag-fon-pinned).
+Symmetry: S0 has equal charges on symmetry-equivalent atoms ([Atomic charges of the states (unrelaxed)](https://reksstudio.github.io/learn/reference/properties/index.md#atomic-charges)) and a dipole allowed by the point group ([Permanent and difference dipole moments (unrelaxed)](https://reksstudio.github.io/learn/reference/properties/index.md#permanent-dipole)); request them by [`"si_reks_analysis": ["MULLIKEN_CHARGES", "DIPOLE"]`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_analysis). Otherwise [FON 2.000000 / 0.000000 where 1 / 1 is expected, pinned at a bound](https://reksstudio.github.io/learn/diagnose/index.md#diag-fon-pinned).
 
 FONs: a pair at n ≈ 2/0 is not by itself an error: the outer π pair of butadiene has n<sub>a</sub> = 1.999999.
 
@@ -152,11 +131,11 @@ E<sub>SA</sub> of different starts is not a criterion:
 | Molecule | Intended solution | Other solution | E<sub>SA</sub>(intended) − E<sub>SA</sub>(other) |
 | - | - | - | - |
 | C₂H₄, 90° | RKS seed, n 1/1: −78.364394 | cold start, n 2/0: −78.353499 | −10.9 mE<sub>h</sub> |
-| s-trans-butadiene | π window: −155.670331 | cold start, 13A in the pair of 17A: −155.671558 | +1.2 mE<sub>h</sub> |
+| s-trans-butadiene, without [`sa_reks_extra`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_extra) | π window: −155.670331 | cold start, 13A in the pair of 17A: −155.671558 | +1.2 mE<sub>h</sub> |
 
 ### Scans {#first-scans}
 
-Anchor: converge and check one point ([Check the solution](#check-solution)); every further point reads the REKS wavefunction of the previous one ([Restart mechanism](https://reksstudio.github.io/learn/reference/run-control/index.md#restart)). 90° C₂H₄ seeded by RKS at 60°, then 60° → 75° → 90°: n<sub>a</sub> 1.942502, 1.637928, 1.000000. Optimizations and trajectories chain the points in the same way ([Optimization and dynamics](https://reksstudio.github.io/learn/branch/dynamics/index.md#opt-dynamics)).
+Anchor: converge and check one point ([Check the solution](#check-solution)); every further point reads the REKS wavefunction of the previous one ([Restart mechanism](https://reksstudio.github.io/learn/reference/run-control/index.md#restart)). 90° C₂H₄ seeded by RKS at 60°, then 60° → 75° → 90°: n<sub>a</sub> 1.942501, 1.637928, 1.000000. Optimizations and trajectories chain the points in the same way ([Optimization and dynamics](https://reksstudio.github.io/learn/branch/dynamics/index.md#opt-dynamics)).
 
 Basis: converge in the small basis, then read into the large one ([Small basis first: 6-31G(d) to cc-pVTZ](https://reksstudio.github.io/learn/branch/solvers/index.md#case-basis-c2h4)). `BASIS_GUESS` stops a REKS run: `BASIS_GUESS is not available with REKS. Converge REKS in the smaller basis and read its orbitals (GUESS READ / restart_file): they are projected onto the target basis pair by pair.` 90° C₂H₄, 6-31G(d) REKS file read into cc-pVTZ: `Computing basis projection from 6-31G(D) to CC-PVTZ`, n 1.000000 / 1.000000, E<sub>SA</sub> = −78.402409150180 E<sub>h</sub>.
 

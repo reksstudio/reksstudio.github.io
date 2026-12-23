@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/learn/branch/properties/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -12,7 +12,7 @@ Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksst
 
 ## State properties {#branch-properties}
 
-Unrelaxed properties of the SSR states, relaxed properties from CP-REKS, EKT. Every property entry: [Properties](https://reksstudio.github.io/learn/reference/properties/index.md#properties).
+Unrelaxed properties of the SSR states, relaxed properties from CP-REKS, ionization energies by the extended Koopmans' theorem (EKT). Every property entry: [Properties](https://reksstudio.github.io/learn/reference/properties/index.md#properties).
 
 ### Dipoles, charges, NTOs, relaxed properties and EKT {#case-props-c2h4}
 
@@ -20,7 +20,7 @@ Unrelaxed properties of the SSR states, relaxed properties from CP-REKS, EKT. Ev
 
 Input: [`first_c2h4_90_properties.py`](https://reksstudio.github.io/inputs/first_c2h4_90_properties.py.txt), stage `reks`; charge 0, multiplicity 1
 
-Active space: catalog `reks22` = REKS(2,2); units `[2]`: electron geminal (FON n); 2S = 0 (3 configurations), 2 (1 configuration)
+Active space: catalog `reks22` = REKS(2,2); 1 pair; 2S = 0 (3 configurations), 2 (1 configuration)
 
 SA, SI: defaults ([SA-REKS ensemble and weights](https://reksstudio.github.io/learn/concepts/index.md#sa-ensemble), [SI cassette](https://reksstudio.github.io/learn/concepts/index.md#si-cassette))
 
@@ -74,16 +74,42 @@ python first_c2h4_90_gradient.py reks  -> REKS(2,2) from them: gradient of S1, N
                       "si_reks_nac": [[[0, 1]]]})     # coupling of S0 and S1
     g, wfn = psi4.gradient("bhhlyp", return_wfn=True, restart_file="first_c2h4_90_gradient_rks.wfn.npy")
     print("S1 gradient:\n", g.np)
-    print("NAC S0/S1:\n", wfn.array_variable("SSR NAC 0 1 CASSETTE 0").np)
+    print("NAC S0/S1:\n", wfn.array_variable("SSR ROOT 0 -> ROOT 1 NONADIABATIC COUPLING").np)
 ```
 
 Look at: `State analysis` in the setup block ([`SI_REKS_ANALYSIS`](https://reksstudio.github.io/learn/reference/index.md#si_reks_analysis)), then the property blocks of the cassette ([Print order](https://reksstudio.github.io/learn/reference/output/index.md#print-order))
 
-Output: to be computed
-
-Orbitals: orbitals will be shown
+Output: Relaxed Mulliken charge of each C in S0: -0.330472 e; of C1 in S1: -0.386251 e
 
 Check: S0 has equal charges on the two carbons in `Atomic charges (relaxed density matrix P^r)` and a dipole allowed by the point group ([Relaxed dipole, quadrupole and atomic charges](https://reksstudio.github.io/learn/reference/properties/index.md#relaxed-properties), [Permanent and difference dipole moments (unrelaxed)](https://reksstudio.github.io/learn/reference/properties/index.md#permanent-dipole))
+
+```log
+==> Relaxed properties [SI_REKS_PROPERTY_FOR], cassette 0 <==
+
+ => Dipole moment (relaxed density matrix P^r) <=
+
+    State     mu_x [e a0]  mu_y [e a0]  mu_z [e a0]  |mu| [e a0]     |mu| [D]
+    -------------------------------------------------------------------------
+    S0           0.000000     0.000000     0.000000     0.000000     0.000000
+    S1           0.000000     0.000000     0.000004     0.000004     0.000011
+    -------------------------------------------------------------------------
+    Dipole moment of each state with orbital relaxation, mu = -dE/d(field).
+```
+
+```log
+=> Atomic charges (relaxed density matrix P^r) <=
+
+   Mulliken
+   Atom                S0          S1
+   ----------------------------------
+   C1           -0.330472   -0.386251
+   C2           -0.330472   -0.386255
+   H3            0.165236    0.193126
+   H4            0.165236    0.193126
+   H5            0.165236    0.193126
+   H6            0.165236    0.193126
+   ----------------------------------
+```
 
 Why
 
@@ -97,7 +123,7 @@ Branches from here: [Fragment couplings](https://reksstudio.github.io/learn/bran
 
 Input: [`reks22_h2_triplet_gradient.dat`](https://reksstudio.github.io/inputs/reks22_h2_triplet_gradient.dat.txt); charge 0, multiplicity 1; new file
 
-Active space: catalog `reks22` = REKS(2,2); units `[2]`: electron geminal (FON n); 2S = 0 (3 configurations), 2 (1 configuration)
+Active space: catalog `reks22` = REKS(2,2); 1 pair; 2S = 0 (3 configurations), 2 (1 configuration)
 
 SA: [`sa_reks_configs`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_configs) `[[0, 1], [0]]`; [`sa_reks_weights`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_weights) `[0.3333333333333333, 0.3333333333333333, 0.3333333333333334]`
 
@@ -135,11 +161,43 @@ grad, wfn = gradient('bhhlyp', return_wfn=True)
 
 Look at: `Gradient request` and `Relaxed properties` ([Relaxed dipole, quadrupole and atomic charges](https://reksstudio.github.io/learn/reference/properties/index.md#relaxed-properties))
 
-Output: to be computed
-
-Orbitals: orbitals will be shown
+Output: dE/dz of H1 in T1 = 0.041765470832 E<sub>h</sub> a<sub>0</sub><sup>−1</sup>
 
 Check: `T1 *` in `Gradient request`
+
+```log
+=> Gradient request <=
+
+   Cassette  States
+   ----------------
+          1  T1 *
+   ----------------
+   States = SI states whose nuclear gradient is computed. * = followed state, returned by gradient().
+```
+
+```log
+==> Relaxed properties [SI_REKS_PROPERTY_FOR], cassette 1 <==
+
+ => Dipole moment (relaxed density matrix P^r), cassette 1 <=
+
+    State     mu_x [e a0]  mu_y [e a0]  mu_z [e a0]  |mu| [e a0]     |mu| [D]
+    -------------------------------------------------------------------------
+    T1           0.000000     0.000000     0.000000     0.000000     0.000000
+    -------------------------------------------------------------------------
+    Dipole moment of each state with orbital relaxation, mu = -dE/d(field).
+```
+
+```log
+==> Returned gradient <==
+
+-Total Gradient:
+   Atom            X                  Y                   Z
+  ------   -----------------  -----------------  -----------------
+     1       -0.000000000000     0.000000000000     0.041765470832
+     2       -0.000000000000     0.000000000000    -0.041765470832
+
+    Returned gradient of T1 (cassette 1).
+```
 
 Why
 

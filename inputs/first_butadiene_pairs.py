@@ -39,4 +39,4 @@ else:
     })
     e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True, restart_file="first_butadiene_pairs_rks.wfn.npy")
     print(f"E(SA) = {e_sa:.10f}")
-    print("S states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])
+    print("S states:", wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()[:3])

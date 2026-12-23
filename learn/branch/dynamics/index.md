@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/learn/branch/dynamics/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -18,7 +18,7 @@ After the solution check ([Check the solution](https://reksstudio.github.io/lear
 
 | Package | Install | Used by |
 | - | - | - |
-| DL-FIND (`libdlfind` 0.0.3) | `pip install libdlfind` (builds with gfortran) | [`reks_dlfind.py`](https://reksstudio.github.io/inputs/reks_dlfind.py.txt): `optimize(method, molecule, restart_file, tolerance=4.5e-4, maxcycle=100)`, L-BFGS in delocalized internal coordinates on the target root; `tolerance`: largest gradient component, a.u.; [`reks_meci.py`](https://reksstudio.github.io/inputs/reks_meci.py.txt): `meci(method, molecule, restart_file, states=(0, 1), tolerance=4.5e-4, maxstep=0.15, maxcycle=150)`, gradient projection with the coupling vector |
+| DL-FIND (`libdlfind` 0.0.3) | `pip install libdlfind` (builds with gfortran) | [`reks_dlfind.py`](https://reksstudio.github.io/inputs/reks_dlfind.py.txt): `optimize(method, molecule, restart_file, tolerance=4.5e-4, maxcycle=100, **options)`, L-BFGS in delocalized internal coordinates on the target root; `tolerance`: largest gradient component, a.u.; `options`: other DL-FIND parameters (`iopt`, `icoord`, …); [`reks_meci.py`](https://reksstudio.github.io/inputs/reks_meci.py.txt): `meci(method, molecule, restart_file, states=(0, 1), tolerance=4.5e-4, maxstep=0.15, maxcycle=150)`, gradient projection with the coupling vector |
 | PyUNIxMD (commit 47cd61a) | `git clone https://github.com/skmin-lab/unixmd`, Cython libraries built as in its README; `export PYTHONPATH=<unixmd>/src:<unixmd>:$PYTHONPATH` | [`reks_unixmd.py`](https://reksstudio.github.io/inputs/reks_unixmd.py.txt): `molecule(xyz_file, nstates, temperature, charge=0, seed=1)`, `REKS(molecule, method, restart_file)`, roots of cassette 0 |
 
 The scripts of the cases run in one directory with `reks_dlfind.py`, `reks_meci.py` and `reks_unixmd.py` (imported, not run). `no_com`, `no_reorient`: DL-FIND and PyUNIxMD move the atoms in the input frame.
@@ -33,7 +33,7 @@ The scripts of the cases run in one directory with `reks_dlfind.py`, `reks_meci.
 
 Input: [`opt_c2h4.py`](https://reksstudio.github.io/inputs/opt_c2h4.py.txt); charge 0, multiplicity 1; new file
 
-Active space: catalog `reks22` = REKS(2,2); units `[2]`: electron geminal (FON n); 2S = 0 (3 configurations), 2 (1 configuration)
+Active space: catalog `reks22` = REKS(2,2); 1 pair; 2S = 0 (3 configurations), 2 (1 configuration)
 
 SA, SI: defaults ([SA-REKS ensemble and weights](https://reksstudio.github.io/learn/concepts/index.md#sa-ensemble), [SI cassette](https://reksstudio.github.io/learn/concepts/index.md#si-cassette))
 
@@ -76,11 +76,38 @@ wfn.to_file("opt_c2h4_reks.wfn")
 
 Look at: the last DL-FIND cycle in the terminal and the last point of `opt_c2h4.out`
 
-Output: to be computed
+Output: E(S0) = -78.5286304226 E<sub>h</sub>; n<sub>a</sub> = 1.997742
 
-Orbitals: orbitals will be shown
+Check: all five criteria `yes` in the last cycle and `Optimisation converged`; `S0 *` in every `Gradient request`; n<sub>a</sub> without a jump between points ([Check the optimization](#check-optimization))
 
-Check: all five criteria `yes` in the last cycle and `Optimisation converged`; `S0 *` in every `Gradient request`; no `[GRAD-FON] … pinned` line ([Check the optimization](#check-optimization))
+```log
+Testing convergence  in cycle    8
+    Energy  2.6939E-07 Target: 1.0000E-06 converged?  yes
+  Max step  1.2441E-03 Target: 1.8000E-03 converged?  yes component     7
+  RMS step  4.8905E-04 Target: 1.2000E-03 converged?  yes
+  Max grad  9.0958E-06 Target: 4.5000E-04 converged?  yes component    12
+  RMS grad  3.4729E-06 Target: 3.0000E-04 converged?  yes
+Convergence reached
+
+ Optimisation converged
+ ----------------------
+ Final converged energy:     -78.528630422648
+[...]
+E(S0) = -78.5286304226
+```
+
+```log
+gradient: seeding orbital guess from dlfind_orbitals.wfn.npy (GUESS set to READ).
+[...]
+ => Gradient request <=
+
+    Cassette  States
+    ----------------
+           0  S0 *
+[...]
+       8A     -0.299767  (a)    n0_a =  1.997742
+       9A     -0.018589  (b)    n0_b =  0.002258
+```
 
 Why
 
@@ -94,7 +121,7 @@ Branches from here: [T1 minimum of hexatriene](#case-opt-hexatriene) · [Surface
 
 Input: [`opt_hexatriene.py`](https://reksstudio.github.io/inputs/opt_hexatriene.py.txt); charge 0, multiplicity 1; new file
 
-Active space: catalog `reks66` = REKS(6,6); units `[2, 2, 2]`: 3 × electron geminal (FON n); 2S = 0 (161 configurations), 2 (153 configurations), 4 (41 configurations), 6 (1 configuration)
+Active space: catalog `reks66` = REKS(6,6); 3 pairs; 2S = 0 (161 configurations), 2 (153 configurations), 4 (41 configurations), 6 (1 configuration)
 
 SA: [`sa_reks_extra`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_extra) `[[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]]`
 
@@ -169,7 +196,7 @@ Branches from here: [Surface hopping of hexatriene on T1](#case-md-hexatriene)
 
 Converged: all five criteria `yes` in the last cycle and `Optimisation converged`. Necessary, not sufficient: the endpoint is a stationary point, and the gradient criteria cannot distinguish a minimum from a saddle point.
 
-Solution: n<sub>a</sub> of the active pair at every point, `grep "n_a =" opt_c2h4.out`, and no `[GRAD-FON] … pinned` line ([FON 2.000000 / 0.000000 where 1 / 1 is expected, pinned at a bound](https://reksstudio.github.io/learn/diagnose/index.md#diag-fon-pinned)).
+Solution: n<sub>a</sub> of the active pair at every point, `grep "n0_a =" opt_c2h4.out`, without a jump between points and off the bounds 0 and 2 where a broken pair is expected ([FON 2.000000 / 0.000000 where 1 / 1 is expected, pinned at a bound](https://reksstudio.github.io/learn/diagnose/index.md#diag-fon-pinned)).
 
 Target root: `S0 *` (`T1 *` for hexatriene) in every `Gradient request`.
 
@@ -191,7 +218,7 @@ Errors: an SCF that fails prints `reks_dlfind: SCFConvergenceError; stopping DL-
 
 Input: [`md_c2h4.py`](https://reksstudio.github.io/inputs/md_c2h4.py.txt); new file
 
-Active space: catalog `reks22` = REKS(2,2); units `[2]`: electron geminal (FON n); 2S = 0 (3 configurations), 2 (1 configuration)
+Active space: catalog `reks22` = REKS(2,2); 1 pair; 2S = 0 (3 configurations), 2 (1 configuration)
 
 SA, SI: defaults ([SA-REKS ensemble and weights](https://reksstudio.github.io/learn/concepts/index.md#sa-ensemble), [SI cassette](https://reksstudio.github.io/learn/concepts/index.md#si-cassette))
 
@@ -216,13 +243,35 @@ md = mqc.SH(molecule=mol, istate=1, dt=0.25, nsteps=400, unit_dt="fs")
 md.run(qm=qm)
 ```
 
-Look at: the column Total of `md/MDENERGY`, the running state in `md/SHSTATE`, `grep "n_a =" md_c2h4.out`
+Look at: the column Total of `md/MDENERGY`, the running state in `md/SHSTATE`, `grep "n0_a =" md_c2h4.out`
 
-Output: to be computed
-
-Orbitals: orbitals will be shown
+Output: E<sub>tot</sub>, step 0 = -78.22050762 E<sub>h</sub>; E<sub>tot</sub>, step 400 = -78.22071156 E<sub>h</sub>
 
 Check: no jump of the total energy together with a jump of n<sub>a</sub> between two steps ([Check the trajectory](#check-trajectory))
+
+```log
+gradient: seeding orbital guess from .../opt_c2h4_reks.wfn.npy (GUESS set to READ).
+[...]
+    Cassette  States  NAC pairs
+    -------------------------------------
+           0  S1 *    S0/S1, S0/S2, S1/S2
+[...]
+    Equations             6: 3 states + 3 for NAC S0/S1 (cassette 0), S0/S2 (cassette 0), S1/S2 (cassette 0)
+```
+
+```log
+#INFO    STEP  State    Kinetic(H)   Potential(H)     Total(H)   Temperature(K)   Norm.
+INFO        0    1      0.00177932   -78.22228694   -78.22050762    93.643953    1.00000
+INFO        1    1      0.00185966   -78.22236670   -78.22050704    97.872225    1.00000
+INFO        2    1      0.00224594   -78.22275321   -78.22050727   118.201999    1.00000
+[...]
+INFO      399    1      0.05534507   -78.27607921   -78.22073415  2912.761511    1.00000
+INFO      400    1      0.05326362   -78.27397518   -78.22071156  2803.216934    1.00000
+```
+
+Why
+
+Step 0 of `md_c2h4.out`: S1 is the running state, the three NAC pairs bring the gradients of S0 and S2. The terminal lines are the 400-step run, psi4 `b0c2d45a7`: 400 × 0.25 fs, hops S1 → S2 at 37.75 and 80.25 fs, back at 39.25 and 87.25 fs.
 
 ### Surface hopping of hexatriene on T1 {#case-md-hexatriene}
 
@@ -230,7 +279,7 @@ Check: no jump of the total energy together with a jump of n<sub>a</sub> between
 
 Input: [`md_hexatriene.py`](https://reksstudio.github.io/inputs/md_hexatriene.py.txt); new file
 
-Active space: catalog `reks66` = REKS(6,6); units `[2, 2, 2]`: 3 × electron geminal (FON n); 2S = 0 (161 configurations), 2 (153 configurations), 4 (41 configurations), 6 (1 configuration)
+Active space: catalog `reks66` = REKS(6,6); 3 pairs; 2S = 0 (161 configurations), 2 (153 configurations), 4 (41 configurations), 6 (1 configuration)
 
 SA: [`sa_reks_extra`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_extra) `[[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]]`
 
@@ -276,7 +325,7 @@ With [`si_reks_2spin`](https://reksstudio.github.io/learn/reference/options/inde
 
 Energy: the total energy, column Total of `md/MDENERGY`; rerun with `dt` halved: the Total column of both runs must agree.
 
-Solution: n<sub>a</sub> of the active pair per step, `grep "n_a =" md_c2h4.out`. A pair keeps its orbitals in their slots, so n<sub>a</sub> may fall below 1 ([Fractional occupation numbers (FONs)](https://reksstudio.github.io/learn/reference/run-control/index.md#fons)). If n<sub>a</sub> and the Total column jump together between two steps, the solution has changed. Steps with an unconverged SCF: [SCF hits MAXITER or continues unconverged](https://reksstudio.github.io/learn/diagnose/index.md#diag-maxiter).
+Solution: n<sub>a</sub> of the active pair per step, `grep "n0_a =" md_c2h4.out`. A pair keeps its orbitals in their slots, so n<sub>a</sub> may fall below 1 ([Fractional occupation numbers (FONs)](https://reksstudio.github.io/learn/reference/run-control/index.md#fons)). If n<sub>a</sub> and the Total column jump together between two steps, the solution has changed. Steps with an unconverged SCF: [SCF hits MAXITER or continues unconverged](https://reksstudio.github.io/learn/diagnose/index.md#diag-maxiter).
 
 State: `md/SHSTATE`. The target root is an energy index, not a state character ([Quasi-degenerate roots](https://reksstudio.github.io/learn/diagnose/index.md#diag-quasi-degenerate)).
 
@@ -288,7 +337,7 @@ State: `md/SHSTATE`. The target root is an energy index, not a state character (
 
 Input: [`meci_c2h4.py`](https://reksstudio.github.io/inputs/meci_c2h4.py.txt); charge 0, multiplicity 1
 
-Active space: catalog `reks22` = REKS(2,2); units `[2]`: electron geminal (FON n); 2S = 0 (3 configurations), 2 (1 configuration)
+Active space: catalog `reks22` = REKS(2,2); 1 pair; 2S = 0 (3 configurations), 2 (1 configuration)
 
 SA, SI: defaults ([SA-REKS ensemble and weights](https://reksstudio.github.io/learn/concepts/index.md#sa-ensemble), [SI cassette](https://reksstudio.github.io/learn/concepts/index.md#si-cassette))
 
@@ -349,13 +398,41 @@ print(f"E(S0) = {e:.10f}")
 
 Look at: the last DL-FIND cycle in the terminal, the S0–S1 gap printed at the end and n<sub>a</sub> at every point of `meci_c2h4.out`
 
-Output: to be computed
+Output: E(S0) = -78.347894816663 E<sub>h</sub>; E(S1) − E(S0) = 1.152e-05 E<sub>h</sub>; n<sub>a</sub> = 1.000051
 
-Orbitals: orbitals will be shown
-
-Check: `Optimisation converged`; `S1 *` in every `Gradient request`; no `[GRAD-FON] … pinned` line ([Check the optimization](#check-optimization))
+Check: `Optimisation converged`; `S1 *` in every `Gradient request`; n<sub>a</sub> without a jump between points ([Check the optimization](#check-optimization))
 
 Figure: the computed [S0/S1 MECI](https://reksstudio.github.io/main/results/c2h4-photochemistry/index.md#meci) of ethylene
+
+```log
+Testing convergence  in cycle   23
+    Energy  0.0000E+00 Target: 1.0000E-06 converged?  yes
+  Max step  8.9416E-04 Target: 1.8000E-03 converged?  yes component     6
+  RMS step  4.5298E-04 Target: 1.2000E-03 converged?  yes
+  Max grad  2.4595E-05 Target: 4.5000E-04 converged?  yes component     3
+  RMS grad  1.0247E-05 Target: 3.0000E-04 converged?  yes
+Convergence reached
+
+ Optimisation converged
+ ----------------------
+ Final lower state energy:     -78.347894816663
+ Final upper state energy:     -78.347883295000
+ Final energy difference:        0.000011521663
+```
+
+```log
+ => Gradient request <=
+
+    Cassette  States    NAC pairs
+    -----------------------------
+           0  S1 *, S0  S0/S1
+    -----------------------------
+[...]
+       8A     -0.227236  (a)    n0_a =  1.000051
+       9A     -0.227233  (b)    n0_b =  0.999949
+[...]
+==> Conical-intersection (CI) topography S0/S1 (cassette 0), E(S1) - E(S0) = 1.152e-05 Eh <==
+```
 
 Why
 

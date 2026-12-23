@@ -27,6 +27,6 @@ psi4.set_options({
 
 e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True)
 print(f"E(SA) = {e_sa:.10f}")
-print("S states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])
-print("T states:", wfn.array_variable("REKS SECTOR 1 SSR ENERGIES K=1").np.ravel()[:3])
-print("J [Eh]  :", wfn.array_variable("REKS HEISENBERG J").np.ravel())
+print("S states:", wfn.array_variable("SSR TOTAL ENERGIES (IN CASSETTE 0)").np.ravel()[:3])
+print("T states:", wfn.array_variable("SSR TOTAL ENERGIES (IN CASSETTE 1)").np.ravel()[:3])
+print("J [Eh]  :", wfn.array_variable("SSR HEISENBERG J").np.ravel())

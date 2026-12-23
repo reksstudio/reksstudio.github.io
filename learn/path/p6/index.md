@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/learn/path/p6/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -57,7 +57,7 @@ else:
                       "si_reks_nac": [[[0, 1]]]})     # coupling of S0 and S1  # changed
     g, wfn = psi4.gradient("bhhlyp", return_wfn=True, restart_file="first_c2h4_90_gradient_rks.wfn.npy")  # changed
     print("S1 gradient:\n", g.np)  # changed
-    print("NAC S0/S1:\n", wfn.array_variable("SSR NAC 0 1 CASSETTE 0").np)  # changed
+    print("NAC S0/S1:\n", wfn.array_variable("SSR ROOT 0 -> ROOT 1 NONADIABATIC COUPLING").np)  # changed
 ```
 
 Highlighted: changed from [Twisted ethylene, REKS(2,2)](https://reksstudio.github.io/learn/path/p2/index.md#case-c2h4-90); removed:
@@ -70,24 +70,55 @@ python first_c2h4_90.py reks  -> REKS(2,2) from them: first_c2h4_90_reks.wfn.npy
     e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True, restart_file="first_c2h4_90_rks.wfn.npy")
     wfn.to_file("first_c2h4_90_reks.wfn")
     print(f"E(SA) = {e_sa:.10f}")
-    print("SSR states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])
+    print("SSR states:", wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()[:3])
 ```
 
 Run settings
 
-Active space: catalog `reks22` = REKS(2,2); units `[2]`: electron geminal (FON n); 2S = 0 (3 configurations), 2 (1 configuration)
+Active space: catalog `reks22` = REKS(2,2); 1 pair; 2S = 0 (3 configurations), 2 (1 configuration)
 
 SA, SI: defaults ([SA-REKS ensemble and weights](https://reksstudio.github.io/learn/concepts/index.md#sa-ensemble), [SI cassette](https://reksstudio.github.io/learn/concepts/index.md#si-cassette))
 
 Look at: `Gradient request` and the CP-REKS block ([`REKS_CPREKS_CONV`](https://reksstudio.github.io/learn/reference/index.md#reks_cpreks_conv)), then `Gradient of` and `NAC` ([Nuclear gradients of SSR states](https://reksstudio.github.io/learn/reference/properties/index.md#state-gradient), [Nonadiabatic coupling vectors](https://reksstudio.github.io/learn/reference/properties/index.md#nac))
 
-Output: to be computed
+Output: E(S1) − E(S0) = 2.483 eV; |d<sub>01</sub>| = 2.075e-01 a<sub>0</sub><sup>−1</sup>
 
-Orbitals: orbitals will be shown
-
-Check: `S1 *` in `Gradient request`; `SSR ROOT 1 GRADIENT CASSETTE 0` and `SSR NAC 0 1 CASSETTE 0` on the wavefunction
+Check: `S1 *` in `Gradient request`; `SSR ROOT 1 TOTAL GRADIENT` and `SSR ROOT 0 -> ROOT 1 NONADIABATIC COUPLING` on the wavefunction
 
 Try: set [`si_reks_grad`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_grad) to `[[0]]`: the returned gradient becomes that of S0; the coupling stays the same up to its sign ([Rules for all entries](https://reksstudio.github.io/learn/reference/properties/index.md#property-rules)). In both runs the other root of the NAC pair is a gradient target as well, as the partner ([`SI_REKS_GRAD`](https://reksstudio.github.io/learn/reference/index.md#si_reks_grad))
+
+```log
+=> Gradient request <=
+
+   Cassette  States  NAC pairs
+   ---------------------------
+          0  S1 *    S0/S1
+   ---------------------------
+   States = SI states whose nuclear gradient is computed. * = followed state, returned by gradient().
+   S0 (cassette 0) added to the gradient targets (NAC partner).
+[...]
+   Returned gradient of S1 (cassette 0).
+```
+
+```log
+==> NAC S0/S1, cassette 0 <==
+
+    E(S1) - E(S0) = 0.091243859555 Eh = 2.483 eV
+
+    Nonadiabatic coupling d_01 = <S0|d/dR S1> [1/a0]
+    Atom                  X                  Y                  Z
+    -------------------------------------------------------------
+    C1       0.000000000000     0.000000000000     0.000000028772
+    C2       0.000000000000     0.000000000000    -0.000000031593
+    H3       0.103754208909    -0.000000000317    -0.000000001516
+    H4      -0.103754208909     0.000000000317    -0.000000001516
+    H5      -0.000000002361    -0.103756763346     0.000000003243
+    H6       0.000000002361     0.103756763346     0.000000003243
+    -------------------------------------------------------------
+    |d_01| = 2.075e-01 1/a0   |E(S1) - E(S0)| |d_01| = 1.893e-02 Eh/a0
+[...]
+    -p from the velocity moments = ( 9.988e-16, -4.594e-15,  6.322e-10) 1/a0   consistent (deviation 1.1e-15)
+```
 
 Why
 

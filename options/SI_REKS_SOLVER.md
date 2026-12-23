@@ -2,9 +2,9 @@
 
 HTML: <https://reksstudio.github.io/manual/setup/#si_reks_solver>
 
-Chapter: [8. SA Pool and SI Cassettes](https://reksstudio.github.io/manual/setup/index.md#selecting)
+Chapter: [7. SA Pool and SI Cassettes](https://reksstudio.github.io/manual/setup/index.md#selecting)
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -26,7 +26,7 @@ Default: `AUTO`
 
     Iter      Mean |R|       Max |R|   Remain   Applications   Time [s]
     -------------------------------------------------------------------
-       1     7.779e-16     1.021e-15        0              8       0.00
+       1     8.721e-16     1.177e-15        0              8       0.01
     -------------------------------------------------------------------
     7 roots converged in 1 iterations, 22 operator applications.
 [...]
@@ -34,4 +34,4 @@ Default: `AUTO`
 ```
 
 * `DIRECT`: every root, LAPACK on the dense Hamiltonian of the cassette. `DAVIDSON`: the lowest roots, block Davidson on the sparse Hamiltonian; how many: [SI eigensolver](https://reksstudio.github.io/manual/concepts/index.md#si-solver). `AUTO`: per cassette, `DIRECT` up to 4000 configurations, `DAVIDSON` above; the catalogs shipped with Psi4 stay below.
-* On a Davidson cassette `SSR ENERGIES K=e` holds the computed roots, and a count `-1` in `SI_REKS_PRINT_STATES`, `SI_REKS_STORE_STATES`, `SI_REKS_GRAD` or `SI_REKS_PROPERTY_FOR` stands for the 50 lowest roots.
+* On a Davidson cassette `SSR TOTAL ENERGIES (IN CASSETTE e)` holds the computed roots, and a count `-1` in `SI_REKS_REPORT_STATES`, `SI_REKS_STORE_STATES`, `SI_REKS_GRAD` or `SI_REKS_PROPERTY_FOR` stands for the 50 lowest roots.

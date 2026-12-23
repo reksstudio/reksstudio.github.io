@@ -111,6 +111,6 @@ psi4.set_options({'basis': 'cc-pvtz',
  'si_reks_configs': [[['full']], [['full']], [['full']]],
  'si_reks_2spin': [0, 2, 4],
  'si_reks_store_states': [18, 11, 1],
- 'si_reks_print_states': 20})
-E, wfn = psi4.energy("bhhlyp", restart_file="/home/kkomarov/workspace/runs/psi4-reks/2026-10-12_zeth_ladder_v42/v22p631/HZD_T/HZD_T_rule_reks44.wfn.npy", return_wfn=True)
+ 'si_reks_report_states': 20})
+E, wfn = psi4.energy("bhhlyp", restart_file="HZD_T_rule_reks44.wfn.npy", return_wfn=True)
 wfn.to_file("HZD_T_rule_reks44.wfn")

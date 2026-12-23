@@ -27,7 +27,7 @@ R<sub>cs</sub> geometry, 16 px/Å: explicit hydrogens, no bond orders.
 
 Same geometry, same active space; S0, T1, Q1 = lowest state with 2S = 0, 2, 4; positive: T1 (Q1) above S0. Spin gaps and ΔE<sub>geom</sub> in kcal mol⁻¹ (1 decimal, with sign); SI state energies E − E(S0) in eV.
 
-R<sub>cs</sub>, R<sub>os</sub>, R<sub>T</sub>: optima of the closed-shell singlet, the broken-symmetry open-shell singlet and the triplet (SI appendix blocks “Singlet Closed Shell”, “Singlet Biradical Open Shell”, “Triplet”; UCAM-B3LYP/6-31G\*, Hu et al. 2016, SI p. S16).
+R<sub>cs</sub>, R<sub>os</sub>, R<sub>T</sub>: optima of the closed-shell singlet, the broken-symmetry open-shell singlet and the triplet (SI appendix blocks “Singlet Closed Shell”, “Singlet Biradical Open Shell”, “Triplet”; UCAM-B3LYP/6-31G(d), Hu et al. 2016, SI p. S16).
 
 ΔE<sub>ST</sub> / kcal mol<sup>−1</sup>
 
@@ -241,17 +241,17 @@ T1 = E(T1) at R<sub>T</sub> − E(S0) at R<sub>os</sub>: Δ +0.08 eV, 1 molecule
 * (10,10)
 * Δ = REKS(10,10) − experiment / eV
 
-E(T1) − E(S0) / eV, experiment and REKS(10,10): 1 molecules; values in Table 1 of the details
+E(T1) − E(S0) / eV, experiment and REKS(10,10): 1 molecule; values in Table 1 of the details
 
 S0 → Sn vertical at R<sub>os</sub>, Sn the H→L-led singlet of largest f; experiment E = 1239.84 / λ(nm)
 
-Absorption maximum / eV, experiment and REKS(10,10): 1 molecules; values in Table 2 of the details
+Absorption maximum / eV, experiment and REKS(10,10): 1 molecule; values in Table 2 of the details
 
 (8,8) → (10,10): T1 +0.10 eV (PF), absorption +0.04 eV; every active space in the details.
 
 Experiment. T1: Pt-porphyrin-sensitized phosphorescence (Lukman et al. 2017). Absorption: band maximum in solution (Hu et al. 2016). Substituents: mesityl (M), pentafluorophenyl (F).
 
-REKS. Parent hydrocarbon without substituents, isolated molecule (gas phase); SI-SA-REKS(10,10)/BH\&HLYP/cc-pVTZ at the UCAM-B3LYP/6-31G\* geometries of Hu et al. (2016), not reoptimized; electronic energies without zero-point energy; absorption as a vertical energy.
+REKS. Parent hydrocarbon without substituents, isolated molecule (gas phase); SI-SA-REKS(10,10)/BH\&HLYP/cc-pVTZ at the UCAM-B3LYP/6-31G(d) geometries of Hu et al. (2016), not reoptimized; electronic energies without zero-point energy; absorption as a vertical energy.
 
 Tables, definitions and every active space · further measurements: E(S1) absorption (Lukman et al. 2017), PF-F 627 nm, PF-M 436 nm
 
@@ -269,7 +269,7 @@ E(T1) − E(S0) / eV; REKS at (10,10)
 
 Exp.: Lukman et al. (2017), Table 1, Pt-porphyrin-sensitized phosphorescence after triplet energy transfer from Pt-octaethylporphyrin (PtOEP). PS: column “sol”, read as the polystyrene sample of the Methods (molecule:PtOEP:polystyrene 1:5:94 wt %, drop-cast, for isolated chromophores); derived from the Methods, not stated by the authors. Film: column “film”, molecule:PtOEP 95:5 to 98:2 wt %. Vert.: REKS vertical emission.
 
-E(T1) at R<sub>T</sub> − E(S0) at R<sub>os</sub> corresponds to the 0-0 band without zero-point energy, the vertical emission to the band maximum; Lukman et al. (2017) do not state which one Table 1 gives (Supplementary Fig. 1, not archived).
+E(T1) at R<sub>T</sub> − E(S0) at R<sub>os</sub> corresponds to the 0-0 band without zero-point energy, the vertical emission to the band maximum; Table 1 of Lukman et al. (2017) does not state which one it gives.
 
 Absorption maximum / eV; REKS at (10,10)
 
@@ -281,7 +281,7 @@ Solvent: CH<sub>2</sub>Cl<sub>2</sub>: PF-M.
 
 Hu et al. 2016, p. 1068, on the one-photon spectra: “Their one-photon absorption spectra (OPA) in dichloromethane (DCM) are shown in Figure 2d and Figure S12”; the SI Fig. S12 caption names toluene.
 
-The authors' TD-DFT (B3LYP/6-31G\*) assigns the band to HOMO→LUMO for PF-M.
+The authors' TD-DFT (B3LYP/6-31G(d)) assigns the band to HOMO→LUMO for PF-M.
 
 REKS along the active-space ladder / eV
 
@@ -324,7 +324,7 @@ Sources: Lukman et al. 2017, Table 1 (PF-M), [doi:10.1021/jacs.7b10762](https://
 
 ## Calculations
 
-One entry per geometry and active space; the summary gives ΔE<sub>ST</sub>, ΔE<sub>SQ</sub> / kcal mol⁻¹ to 1 decimal. Inside: the run line, the SI states (f (length) of S0 → Sn; leading excitation patterns as a share of the listed configurations, given where these carry at least half of the state, else the listed share; ΔD entries with |ΔD| ≥ 0.15, as in the hover of the SI-state chart), the SA-REKS active orbitals and the input. Inputs as run; starting orbitals read from a seed file (RKS or ROHF orbitals; for HZ and HZD the orbitals of an earlier REKS(2,2) run), active pairs set per rung. Machines: PC-2 = 2 × 18-core Intel Xeon Gold 6240 (Cascade Lake), 36 cores, 754 GB; PC-3 = 2 × 18-core Intel Xeon Gold 6240 (Cascade Lake), 36 cores, 376 GB.
+One entry per geometry and active space; the summary gives ΔE<sub>ST</sub>, ΔE<sub>SQ</sub> / kcal mol⁻¹ to 1 decimal. Inside: the run line, the SI states (f (length) of S0 → Sn; leading excitation patterns as a share of the listed configurations, given where these carry at least half of the state, else the listed share; ΔD entries with |ΔD| ≥ 0.15, as in the hover of the SI-state chart), the SA-REKS active orbitals and the input. Inputs of the runs, option names updated; starting orbitals read from a seed file (RKS or ROHF orbitals; for HZ and HZD the orbitals of an earlier REKS(2,2) run), active pairs set per rung. Machines: PC-2 = 2 × 18-core Intel Xeon Gold 6240 (Cascade Lake), 36 cores, 754 GB; PC-3 = 2 × 18-core Intel Xeon Gold 6240 (Cascade Lake), 36 cores, 376 GB.
 
 Orbitals: one column per active pair as the code pairs them, frontier pair first, antibonding orbital above, bonding below. Contours ±0.01, ±0.02, ±0.04 a.u. in a plane 0.6 Å above the molecular plane; blue + / copper −.
 

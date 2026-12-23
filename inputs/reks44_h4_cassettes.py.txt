@@ -25,4 +25,4 @@ psi4.set_options({
 e_sa, wfn = psi4.energy("scf", return_wfn=True)
 print(f"E(SA) = {e_sa:.10f}")
 for k in range(4):
-    print(f"cassette {k}:", wfn.array_variable(f"SSR ENERGIES K={k}").np.ravel()[:3])
+    print(f"cassette {k}:", wfn.array_variable(f"SSR TOTAL ENERGIES (IN CASSETTE {k})").np.ravel()[:3])

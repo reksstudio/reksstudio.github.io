@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/manual/concepts/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -48,7 +48,7 @@ $$
 n_p + n_q = 2.
 $$
 
-There are six simplest geminals, three singlets and three triplets with $m = 0, \pm 1$:
+The pair has six geminals, three singlets and three triplets with $m = 0, \pm 1$:
 
 $$
 \begin{aligned} \Phi_0 &= \tfrac{1}{\sqrt2}\big(\sqrt{n_p}\,|p\bar p| - \sqrt{n_q}\,|q\bar q|\big) && \text{perfectly paired}\\ \Phi_2 &= \tfrac{1}{\sqrt2}\big(\sqrt{n_q}\,|p\bar p| + \sqrt{n_p}\,|q\bar q|\big) && \text{doubly excited}\\ \Phi_1 &= \tfrac{1}{\sqrt2}\big(|p\bar q| + |q\bar p|\big) && \text{open-shell singlet}\\ \Phi_{\mathrm{T0}} &= \tfrac{1}{\sqrt2}\big(|p\bar q| - |q\bar p|\big) && \text{triplet, } m = 0\\ \Phi_{\mathrm{T+}} &= |pq|, \quad \Phi_{\mathrm{T-}} = |\bar p\bar q| && \text{triplet, } m = \pm 1 \>. \end{aligned}
@@ -58,13 +58,13 @@ A configuration of REKS(M,M) is a product of these four $m = 0$ geminals; $\Phi_
 
 ### Pairing scheme {#pairing-scheme}
 
-A pairing scheme partitions the `M` active orbitals into $P = N/2$ geminals. With two-orbital geminals (REKS(M,M)) each geminal is a pair joining one orbital of the lower half with one of the upper half:
+A pairing scheme partitions the `M` active orbitals into $P$ geminals. In REKS(M,M) each geminal is a pair joining one orbital of the lower half with one of the upper half:
 
 $$
-P = M/2.
+P = N/2 = M/2.
 $$
 
-With [`REKS_GEMINAL_WIDTHS`](https://reksstudio.github.io/options/REKS_GEMINAL_WIDTHS.md) unit $i$ spans $w_i$ orbitals, $\sum_i w_i = M$: an electron geminal holds 2 electrons, a hole geminal $2w_i - 2$, a doublet unit 1 or $2w_i - 1$; for odd $N$ a SOMO is implicit unless a doublet unit is listed. `Pairing schemes` prints all orbitals of each unit.
+`Pairing schemes` prints the orbitals of each geminal.
 
 Scheme 0 pairs the active slots (active columns, from 0, labelled a, b, …) from the outside in: (2,2) (a,b); (4,4) (a,d) & (b,c); (6,6) (a,f) & (b,e) & (c,d):
 
@@ -72,7 +72,7 @@ $$
 (k,\; M-1-k), \qquad k = 0, \dots, P-1.
 $$
 
-REKS(M,M) with two-orbital geminals has $P!$ schemes, numbered from 0: one for (2,2), two for (4,4), six for (6,6) ([§6](https://reksstudio.github.io/manual/setup/index.md#catalog)).
+REKS(M,M) has $P!$ schemes, numbered from 0: one for (2,2), two for (4,4), six for (6,6) ([§5](https://reksstudio.github.io/manual/setup/index.md#catalog)).
 
 ### Configuration and its energy {#configuration-energy}
 
@@ -82,13 +82,13 @@ $$
 \Psi = \hat{A}\big[(\mathrm{core})\,\Phi_{t_1}(p_1, q_1)\cdots\Phi_{t_P}(p_P, q_P)\big].
 $$
 
-One scheme carries $3^P$ singlet configurations, named by type ([§6](https://reksstudio.github.io/manual/setup/index.md#catalog)). Its energy is a weighted sum of microstate energies, the coefficients being functions of the FONs ([Filatov et al., Phys. Chem. Chem. Phys. 2016, 18, 21040](https://reksstudio.github.io/manual/reference/index.md#filatov2016-gvb-ansatz)):
+One scheme carries $3^P$ singlet configurations, named by type ([§5](https://reksstudio.github.io/manual/setup/index.md#catalog)). Its energy is a weighted sum of microstate energies, the coefficients being functions of the FONs ([Filatov et al., Phys. Chem. Chem. Phys. 2016, 18, 21040](https://reksstudio.github.io/manual/reference/index.md#filatov2016-gvb-ansatz)):
 
 $$
-E^X = \sum_L C_L^X(\{n\})\,E_L, \qquad \sum_L C_L^X = S_{XX},
+E^X = \sum_L C_L^X(\{n\})\,E_L, \qquad \sum_L C_L^X = S_{XX} = 1,
 $$
 
-the FON normalizes the configuration to 1 for two-orbital geminals, and possibly below 1 for a configuration with wider geminals ([SI Hamiltonian and overlap](#si-hamiltonian)).
+$S_{XX}$ the diagonal element of the overlap ([SI Hamiltonian and overlap](#si-hamiltonian)): the FONs of each pair normalize its geminal.
 
 ### Coupling Δ and factor f {#coupling}
 
@@ -110,11 +110,13 @@ $$
 
 $E_{\mathrm{OSS}}$ and $E_{\mathrm{T}}$ carry no FON.
 
-As the closed-shell limit ($n_a \to 2$) is approached, the factor $f$ suppresses the $\Delta$ term, thereby avoiding the double-counting of correlation by both the formalism and the functional. At $n_a = n_b = 1$ it equals 1 ([Moreira et al., J. Chem. Theory Comput. 2007, 3, 764](https://reksstudio.github.io/manual/reference/index.md#moreira2007-interpolation)). $\delta$ is `REKS_FON_INTERP_DELTA` (default 0.4, [§12](https://reksstudio.github.io/manual/run-control/index.md#fons)).
+As the closed-shell limit ($n_a \to 2$) is approached, the factor $f$ suppresses the $\Delta$ term, thereby avoiding the double-counting of correlation by both the formalism and the functional. At $n_a = n_b = 1$ it equals 1 ([Moreira et al., J. Chem. Theory Comput. 2007, 3, 764](https://reksstudio.github.io/manual/reference/index.md#moreira2007-interpolation)). $\delta$ is `REKS_FON_INTERP_DELTA` (default 0.4, [§11](https://reksstudio.github.io/manual/run-control/index.md#fons)).
+
+With Hartree–Fock and $\delta \to \infty$ (`reks_fon_interp_delta` $10^{10}$), $f(x) = \sqrt{x}$ and $E_{\mathrm{PPS1}}$ equals $\langle\Psi|H|\Psi\rangle$ of the product $\Psi$ of the geminals $\Phi_0$ in the converged orbitals, $H$ the Hamiltonian of the active space with the core frozen. A product of geminals is GVB, not CAS: it has no correlation between the geminals, so CASCI in the same orbitals is lower for two or more geminals; for one geminal CASCI equals $E_{\mathrm{PPS1}}$.
 
 ### FON set and generation {#fon-generation}
 
-The **generation** of a configuration is its number of open pairs: $\Phi_1$, and a triplet of geminals ($\Phi_{\mathrm{T+}}$, $\Phi_{\mathrm{T0}}$, $\Phi_{\mathrm{T-}}$) in a sector of positive $2S$. A FON set keeps the FONs of one generation, pairing scheme, and run sector; all configurations of that set use the same FONs. $\Phi_0$ and $\Phi_2$ of one pair use the same FONs; $\Phi_1$ and $\Phi_{\mathrm{T0}}$ use none. FON-set labels: [FON sets](https://reksstudio.github.io/manual/setup/index.md#fon-sets).
+The **generation** of a configuration is its number of open pairs: $\Phi_1$, and a triplet of geminals ($\Phi_{\mathrm{T+}}$, $\Phi_{\mathrm{T0}}$, $\Phi_{\mathrm{T-}}$) in a sector of positive $2S$. A FON set keeps the FONs of one generation, pairing scheme, and run sector. Within a set, the configurations that differ only in $\Phi_0$ or $\Phi_2$ of their closed pairs form a **family**, named after its root, the member with $\Phi_0$ in every closed pair. A family uses one set of FONs and shares it with no other family: in REKS(6,6), `OSS1` and `OSS2` both have the closed pair (c,d), each with its own FON. $\Phi_0$ and $\Phi_2$ of one pair use the same FONs; $\Phi_1$ and $\Phi_{\mathrm{T0}}$ use none. FON-set labels: [FON sets](https://reksstudio.github.io/manual/setup/index.md#fon-sets).
 
 ### SA-REKS ensemble and weights {#sa-ensemble}
 
@@ -138,15 +140,15 @@ $$
 f_q \hat{F}_q \varphi_q = \sum_p \varphi_p \varepsilon_{pq}, \qquad f_q = n_q/2.
 $$
 
-At convergence, the Lagrangian $\varepsilon_{pq}$ is symmetric (generalized Brillouin condition) but not diagonal, so the orbitals are not canonical. The printed orbital energies are the diagonal of the SA-REKS coupling Fock matrix in the MO basis and carry no Koopmans meaning; ionization energies come from EKT ([`REKS_EKT`](https://reksstudio.github.io/options/REKS_EKT.md)). The SCF is converged when $E_{\mathrm{SA}}$ is stationary, and the orbital gradient vanishes (generalized Brillouin condition, [§13](https://reksstudio.github.io/manual/run-control/index.md#scf-engines)).
+At convergence, the Lagrangian $\varepsilon_{pq}$ is symmetric (generalized Brillouin condition) but not diagonal, so the orbitals are not canonical. The printed orbital energies are the diagonal of the SA-REKS coupling Fock matrix in the MO basis and carry no Koopmans meaning; ionization energies come from EKT ([`REKS_EKT`](https://reksstudio.github.io/options/REKS_EKT.md)). The SCF is converged when $E_{\mathrm{SA}}$ is stationary, and the orbital gradient vanishes (generalized Brillouin condition, [§12](https://reksstudio.github.io/manual/run-control/index.md#scf-engines)).
 
 ### Spin-polarized configurations {#sps-configurations}
 
-In REKS(4,4) the double open-shell singlet (DOSS) and the doubly spin-polarized state (DSPS) both arise from two simultaneous OSS-type one-electron transitions between the active orbitals: DOSS couples two open-shell singlet pairs to an overall singlet, DSPS can be viewed as two triplet excitations coupled to an overall singlet, and the two are orthogonalized ([Filatov et al., J. Chem. Phys. 2017, 147, 064104](https://reksstudio.github.io/manual/reference/index.md#filatov2017-extended-space)). Fully open configurations of different schemes overlap (overlap −½ for the two DOSS configurations of REKS(4,4)); the catalog replaces them by a set orthogonalized by sequential Gram–Schmidt procedure across schemes, the spin-polarized configurations (`SPS`) `DOSS_SPS_k`, `T_OSS_SPS_k`, …, in which each member $k$ after the first is orthogonal to the preceding members ([Komarov et al., ChemRxiv 2026](https://reksstudio.github.io/manual/reference/index.md#komarov2026-reks-studio)). They carry no FON.
+In REKS(4,4) the double open-shell singlet (DOSS) and the doubly spin-polarized state (DSPS) both arise from two simultaneous OSS-type one-electron transitions between the active orbitals: DOSS couples two open-shell singlet pairs to an overall singlet, DSPS can be viewed as two triplet excitations coupled to an overall singlet, and the two are orthogonalized ([Filatov et al., J. Chem. Phys. 2017, 147, 064104](https://reksstudio.github.io/manual/reference/index.md#filatov2017-extended-space)). Fully open configurations of different schemes overlap (overlap −½ for the two DOSS configurations of REKS(4,4)); the catalog replaces them by a set orthogonalized by sequential Gram–Schmidt procedure across schemes, the spin-polarized configurations (`SPS`) `DOSS_SPS_k`, `T_OSS_SPS_k`, …, in which each member $k$ after the first is orthogonal to the preceding members ([Komarov et al., ChemRxiv 2026](https://reksstudio.github.io/manual/reference/index.md#2026_komarov_automated)). They carry no FON.
 
 ### Spin manifold and run sector {#run-sector}
 
-A manifold is one total spin $2S$ of the catalog. The sectors of a run are the manifolds addressed by any SA block or SI group, in ascending $2S$, sector 0 being the lowest. Every configuration has the canonical total $M_S$ (0 for even `N`, 1/2 for odd `N`), so all sectors share one determinant space and one set of orbitals, and the molecular multiplicity remains canonical (1 for even `N`, 2 for odd `N`) ([Active space](https://reksstudio.github.io/manual/setup/index.md#active-space), [§9](https://reksstudio.github.io/manual/setup/index.md#spin-manifolds)).
+A manifold is one total spin $2S$ of the catalog. The sectors of a run are the manifolds addressed by any SA block or SI group, in ascending $2S$, sector 0 being the lowest. Every configuration has $M_S = 0$, so all sectors share one determinant space and one set of orbitals, and the molecular multiplicity of the input is 1 ([Active space](https://reksstudio.github.io/manual/setup/index.md#active-space), [§8](https://reksstudio.github.io/manual/setup/index.md#spin-manifolds)).
 
 A 2S = 2 configuration holds one $\Phi_{\mathrm{T0}}$. In 2S ≥ 4 (`TT_SPS_0`, `TTT_SPS_0`) the $n_T$ triplet geminals couple to $S = n_T$ through $\Phi_{\mathrm{T+}}$, $\Phi_{\mathrm{T0}}$, $\Phi_{\mathrm{T-}}$ with Clebsch–Gordan coefficients, e.g.
 
@@ -160,13 +162,13 @@ A cassette is a set of configurations of one manifold over which the SI Hamilton
 
 ### SI-only FONs {#si-only-fons}
 
-FONs that no SA configuration uses (higher generations, or schemes absent from the SA pool) are optimized once after the SCF, with the SA FONs held fixed. Each SI-only geminal belongs to its primary configuration $K$, the lowest-index configuration of the cassette among those that use it. Its FONs minimize, at the microstate energies $E_L$ of the converged SA orbitals,
+The FONs of a family ([FON set and generation](#fon-generation)) without a member in the SA pool are optimized once after the SCF. They minimize the energy of the root $K$ of the family at the microstate energies $E_L$ of the converged SA orbitals,
 
 $$
 E_K = \sum_L C_L^K(\{n\})\,E_L, \qquad m \le n_p \le 2 - m,
 $$
 
-for a two-orbital geminal; in a geminal of width $w$ each free FON is $\ge m$ and their sum $\le 2 - m$; $m$ = `SI_REKS_FON_BOUND_MARGIN` (default $10^{-8}$). A FON pushed past its bound stops on it and counts as converged there. `REKS_<L>_FON` does not apply. The geminals of one generation with the same $K$ are solved jointly; Gauss–Seidel sweeps over these groups repeat until no FON changes by more than $10^{-7}$. Output: [FONs of the SI-only geminals](https://reksstudio.github.io/manual/properties/index.md#si-fons).
+$n_p$ the free FON of the pair, $m$ = `REKS_FON_MIN` (default $10^{-8}$). The FONs of a family are solved jointly, from several starting points, the lowest $E_K$ kept; no family depends on another. A FON pushed past its bound stops on it and counts as converged there. `REKS_<L>_FON` does not apply. A family with members in the SA pool keeps its SCF FONs in every configuration. Output: [FONs of the SI-only geminals](https://reksstudio.github.io/manual/properties/index.md#si-fons).
 
 ### SI Hamiltonian and overlap {#si-hamiltonian}
 
@@ -180,7 +182,7 @@ $$
 F^{\sigma}_L(pq) = h_{pq} + \sum_{c\,\in\,\text{core}}\big[2(pq|cc) - (pc|cq)\big] + \sum_{r\,\in\,L}\big[(pq|rr) - \delta_{\sigma_r\sigma}\,(pr|rq)\big],
 $$
 
-shown for HF; using a DFT functional, the exchange terms carry the exact-exchange fraction (the long-range fraction for the long-range part of a range-separated functional), and the spin-polarized XC potential of the microstate density (core included) is added. A spin-difference term takes the same mean of $\pm(F^{\alpha} - F^{\beta})$ over two microstates. $\mathbf{S}$ depends on the FONs only. Between configurations of two-orbital geminals, it is diagonal within one scheme and non-diagonal across schemes; configurations of a wider geminal overlap within their scheme and can have $S_{XX} \ne 1$. Each cassette solves
+shown for HF; using a DFT functional, the exchange terms carry the exact-exchange fraction (the long-range fraction for the long-range part of a range-separated functional), and the spin-polarized XC potential of the microstate density (core included) is added. A spin-difference term takes the same mean of $\pm(F^{\alpha} - F^{\beta})$ over two microstates. $\mathbf{S}$ depends on the FONs only; it is diagonal within one scheme and non-diagonal across schemes. Each cassette solves
 
 $$
 \mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}.
@@ -216,13 +218,13 @@ In the basis left after the null modes (dimension $r$), each cassette solves the
 | `DAVIDSON` | the lowest $k$ roots, block Davidson on the sparse $\mathbf H$ | no dense $\mathbf H$; $\mathcal O\big((m + k)\,r\big)$ for the basis, its products and the work vectors, plus dense matrices of order $p$ ($m$, $p$ below); several $r \times r$ arrays when the whole space is solved |
 | `AUTO` (default) | `DIRECT` for $n \le 4000$, `DAVIDSON` above | |
 
-The catalogs shipped with Psi4 end at REKS(6,6) (161 singlet configurations), so `AUTO` runs `DIRECT` on them; a cassette above 4000 configurations, from a catalog in `PSI4_REKS_CATALOG` ([§6](https://reksstudio.github.io/manual/setup/index.md#catalog)), runs `DAVIDSON`. Davidson computes
+The catalogs shipped with Psi4 end at REKS(6,6) (161 singlet configurations), so `AUTO` runs `DIRECT` on them; a cassette above 4000 configurations, from a catalog in `PSI4_REKS_CATALOG` ([§5](https://reksstudio.github.io/manual/setup/index.md#catalog)), runs `DAVIDSON`. Davidson computes
 
 $$
-k = \min\big(r,\ n_{\mathrm{req}} + \max(4, \lceil n_{\mathrm{req}}/4 \rceil)\big), \qquad n_{\mathrm{req}} = \min\big(r,\ \max(1,\ n_{\mathrm{store}},\ n_{\mathrm{print}},\ 1 + r_{\max})\big),
+k = \min\big(r,\ n_{\mathrm{req}} + \max(4, \lceil n_{\mathrm{req}}/4 \rceil)\big), \qquad n_{\mathrm{req}} = \min\big(r,\ \max(1,\ n_{\mathrm{store}},\ n_{\mathrm{report}},\ 1 + r_{\max})\big),
 $$
 
-$n_{\mathrm{store}}$, $n_{\mathrm{print}}$ the counts of `SI_REKS_STORE_STATES` and `SI_REKS_PRINT_STATES`, $r_{\max}$ the highest root named in `SI_REKS_GRAD`, `SI_REKS_NAC` or `SI_REKS_PROPERTY_FOR`; a count of `-1` stands for the 50 lowest roots. The search space holds up to
+$n_{\mathrm{store}}$, $n_{\mathrm{report}}$ the counts of `SI_REKS_STORE_STATES` and `SI_REKS_REPORT_STATES`, $r_{\max}$ the highest root named in `SI_REKS_GRAD`, `SI_REKS_NAC` or `SI_REKS_PROPERTY_FOR`; a count of `-1` stands for the 50 lowest roots. The search space holds up to
 
 $$
 m = \min\big(r,\ \max(40,\ 16k)\big)
@@ -241,7 +243,7 @@ $$
 \lVert(\mathbf A - \theta)\,\mathbf x\rVert_2 \le \tau, \qquad \tau = \texttt{SI\_REKS\_DAVIDSON\_R\_CONVERGENCE} = 10^{-12}\ E_{\mathrm h};
 $$
 
-a root whose residual stalls at the rounding level of its product is accepted there, and that level is printed. When the last computed root lies within `REKS_GRAD_DEGEN_TOL` of the last requested one, $k$ grows by the margin and the iteration continues. Roots above $k$ are not computed: `SSR ENERGIES K=e` holds the $k$ roots ($r$ when the whole space is solved). Hexatriene REKS(6,6), singlet and triplet cassettes (r = 115, 117): with the default counts $m = r$; with 3 stored and printed states $k = 7$, $m = 112$, $p = r$, and one iteration converges. In both cases the printed roots of `DAVIDSON` differ from those of `DIRECT` by at most one unit of the twelfth decimal. Output: [SI Davidson solver](https://reksstudio.github.io/manual/properties/index.md#si-davidson).
+a root whose residual stalls at the rounding level of its product is accepted there, and that level is printed. When roots each within `REKS_GRAD_DEGEN_TOL` of the next connect the last requested root to the last computed one, $k$ grows by the margin and the iteration continues. Roots above $k$ are not computed: `SSR TOTAL ENERGIES (IN CASSETTE e)` holds the $k$ roots ($r$ when the whole space is solved). Hexatriene REKS(6,6), singlet and triplet cassettes (r = 115, 117): with the default counts $m = r$; with 3 stored and printed states $k = 7$, $m = 112$, $p = r$, and one iteration converges. In both cases the printed roots of `DAVIDSON` differ from those of `DIRECT` by at most one unit of the twelfth decimal. Output: [SI Davidson solver](https://reksstudio.github.io/manual/properties/index.md#si-davidson).
 
 ### Coupling damping below 100 % exact exchange {#coupling-damping}
 
@@ -261,7 +263,7 @@ $$
 \mathbf{H}\mathbf{c}_k = E_k\,\mathbf{S}\mathbf{c}_k.
 $$
 
-Roots are 0-based and sorted by energy; they are labeled by the spin letter (`S`, `D`, `T`, `Qa`, `Q`, `Sx`, `Sp`, `Oc`, `N`, `De`, `U`, `Du`, `Tr` for $2S$ = 0 … 12), counted from 0 on the lowest manifold (`S0`, `D0`) and from 1 on every other (`T1`, `Q1`) ([§9](https://reksstudio.github.io/manual/setup/index.md#spin-manifolds)). Physical roots exclude the overlap null modes and ghost roots more than 100 $E_{\mathrm{h}}$ above the lowest root ([Ghost states and a collapsed SI spectrum](https://reksstudio.github.io/manual/diagnose/index.md#diag-ghost-states)); `SSR ENERGIES K=e` holds every physical root of cassette e, on the Davidson path its computed roots ([SI eigensolver](#si-solver), [SSR state energies](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)).
+Roots are 0-based and sorted by energy; they are labeled by the spin letter (`S`, `T`, `Q`, `Sp`, `N`, `U` for $2S$ = 0, 2, … 10), counted from 0 on the lowest manifold (`S0`) and from 1 on every other (`T1`, `Q1`) ([§8](https://reksstudio.github.io/manual/setup/index.md#spin-manifolds)). Physical roots exclude the overlap null modes and ghost roots more than 100 $E_{\mathrm{h}}$ above the lowest root ([Ghost states and a collapsed SI spectrum](https://reksstudio.github.io/manual/diagnose/index.md#diag-ghost-states)); `SSR TOTAL ENERGIES (IN CASSETTE e)` holds every physical root of cassette e, on the Davidson path its computed roots ([SI eigensolver](#si-solver), [SSR state energies](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)).
 
 ### Chirgwin–Coulson weights {#cc-weights}
 
@@ -281,7 +283,7 @@ $$
 \langle I|\hat{E}_{pq}|J\rangle.
 $$
 
-Every `SI_REKS_ANALYSIS` property uses it ([§16](https://reksstudio.github.io/manual/properties/index.md#properties)). The relaxed density $P^{\mathrm{r}}$ of a state adds the orbital- and FON-response terms of the coupled-perturbed REKS (CP-REKS, Z-vector) solve ([Filatov et al., J. Chem. Phys. 2017, 147, 034113](https://reksstudio.github.io/manual/reference/index.md#filatov2017-gradients)), so that its dipole is the energy derivative
+Every `SI_REKS_ANALYSIS` property uses it ([§15](https://reksstudio.github.io/manual/properties/index.md#properties)). The relaxed density $P^{\mathrm{r}}$ of a state adds the orbital- and FON-response terms of the coupled-perturbed REKS (CP-REKS, Z-vector) solve ([Filatov et al., J. Chem. Phys. 2017, 147, 034113](https://reksstudio.github.io/manual/reference/index.md#filatov2017-gradients)), so that its dipole is the energy derivative
 
 $$
 \mu = -\frac{\mathrm{d}E_I}{\mathrm{d}F}.

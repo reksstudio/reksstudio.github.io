@@ -80,6 +80,6 @@ psi4.set_options({
     "e_convergence": 1e-08,
     "d_convergence": 1e-07,
     "maxiter": 150,
-    **{'reference': 'reks', 'guess': 'read', 'reks': [6, 6], 'sa_reks_extra': [[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]], 'si_reks_store_states': [10], 'puream': True, 'si_reks_print_states': 10},
+    'reference': 'reks', 'guess': 'read', 'reks': [6, 6], 'sa_reks_extra': [[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]], 'si_reks_store_states': [10], 'puream': True, 'si_reks_report_states': 10,
 })
 E, wfn = psi4.energy("bhhlyp", restart_file="prev.npy", return_wfn=True)

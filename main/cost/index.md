@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/main/cost/>
 
-Psi4 builds of these outputs: benchmark A REKS rows: kk/reks.v42 @ cf0bacc93 (TC def2-TZVP (8,8): 3eb094626); Psi4 RKS/UKS: 2acf2c145; benchmark B paper v1, build not recorded; C2H4 step e95c2d234. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 builds of these outputs: benchmark A REKS rows: kk/reks.v42 @ cf0bacc93 (TC def2-TZVP (8,8): 3eb094626); Psi4 RKS/UKS: 2acf2c145; benchmark B: paper v1; C2H4 step d651cd634. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -27,7 +27,7 @@ Tetracene dimer C<sub>36</sub>H<sub>24</sub>, 60 atoms · 552 / 1260 basis funct
 
 [Install, free](https://reksstudio.github.io/docs/index.md#install) From the install: up to [(6,6)](#catalogue). Accuracy: [Results](https://reksstudio.github.io/main/results/index.md).
 
-[A. Against ORCA and Q-Chem](#md) · [B. Against DFT in Psi4](#psi4) · [Largest run](#largest-run) · [One dynamics step](#dynamics-step) · [Configuration count](#count) · [Catalogue](#catalogue)
+[A. Against ORCA and Q-Chem](#md) · [B. Against DFT in Psi4](#psi4) · [Largest run](#largest-run) · [One dynamics step](#dynamics-step) · [Configuration count](#count) · [Catalog](#catalogue)
 
 ## A. Against ORCA and Q-Chem
 
@@ -53,7 +53,7 @@ SI-SA-REKS against ORCA TDA and SF-TDA:
 
 (8,8): less in def2-TZVP on both systems (closed shell †); in 6-31G(d) 66.69 s vs ORCA TDA 67.53 s (closed shell), 87.74 s vs ORCA SF-TDA 75.44 s / TDA 88.12 s (open shell).
 
-(10,10): more, shown as is.
+(10,10): more time than ORCA.
 
 † REKS run at e 1e-7, d 1e-6 (TC (10,10), TC def2-TZVP (8,8), (10,10)).
 
@@ -326,7 +326,7 @@ Builds: REKS rows: kk/reks.v42 @ cf0bacc93 (TC def2-TZVP (8,8): 3eb094626); Psi4
 | Parallel | OpenMP, `OMP_NUM_THREADS` | MPI `%pal nprocs`, OpenMPI 4.1.6 | OpenMP, `qchem -nt` |
 | Memory | `PSI4_MEMORY` | `%maxcore` = total / nprocs | `mem_total` |
 
-Inputs, TO (open shell, 6-31G(d)); seeds not shipped
+Inputs, TO (open shell, 6-31G(d))
 
 * [`reks_sa66.py`](https://reksstudio.github.io/inputs/cost/reks_sa66.py.txt): SA-REKS(6,6): threads and memory from the environment (`OMP_NUM_THREADS`, `PSI4_MEMORY`); seed orbitals read from `prev.npy`.
 * [`reks_si66.py`](https://reksstudio.github.io/inputs/cost/reks_si66.py.txt): SI-SA-REKS(6,6), 10 states: environment and `prev.npy` seed as for SA-REKS(6,6).
@@ -335,15 +335,15 @@ Inputs, TO (open shell, 6-31G(d)); seeds not shipped
 
 ### Measurement notes
 
-* Q-Chem CPU load (CPU / wall from its output, 6-31G(d)): SCF 23-30 cores; response part TDA 1.4-1.9 cores, SF-TDA 1.1, MRSF-TDA 19.3. Q-Chem 6.4 runs in parallel only through OpenMP (qchem -nt 36; MPI only for finite-difference / many-body jobs, and this install has no MPI build): the TDA and SF-TDA response is effectively serial. def2-TZVP SF-TDA: 94 % of one core (top).
+* Q-Chem CPU load (CPU / wall from its output, 6-31G(d)): SCF 23-30 cores; response part TDA 1.4-1.9 cores, SF-TDA 1.1, MRSF-TDA 19.3. def2-TZVP SF-TDA: 94 % of one core (top).
 * Psi4 memory: MEM_DF keeps the 3-index DF tensor in core (Psi4 output 'AOs need': 5.19 GiB 6-31G(d), 26.70 GiB def2-TZVP = (1260/552)^2 x); ORCA RIJCOSX stores no 3-index K tensor.
 * Psi4 has no ROKS ("ROHF reference for DFT is not available"): no Psi4 ROKS row. Psi4 UKS starts from the Psi4 UKS triplet seed, which reads the RKS seed (as in ORCA and Q-Chem).
 * Time split, every code: SCF, s + resp, s = Wall, s of the same run. SCF = the SCF time the code reports (ORCA 'SCF iterations' module timing, Q-Chem 'SCF time ... wall', Psi4 SI-SA-REKS: wall sum of the timers before 'REKS: compute_si'); resp = the rest of the run, start-up and output included. Psi4 SI: the run time outside the Psi4 timers falls into resp.
-* TO def2-TZVP: Q-Chem MRSF-TDA too slow: the same job in TC def2-TZVP took ~8 h for its first Davidson iteration; not run.
-* TO def2-TZVP: Q-Chem SF-TDA too slow: 7 Davidson iterations in 11 h on one core (94 % CPU), then stopped.
-* TO def2-TZVP: Q-Chem TDA too slow, not run: in 6-31G(d) TDA took as long as SF-TDA (1545 vs 1477 s), and SF-TDA here runs 10-11 h.
-* TC def2-TZVP: Q-Chem MRSF-TDA too slow: SCF 495 s, then the first Davidson iteration took ~8 h (6-31G(d): 10 iterations of ~540 s); stopped after 11.5 h.
-* TC def2-TZVP, Q-Chem TDA: stopped after ~30 min, no Davidson iteration completed.
+* TO def2-TZVP, Q-Chem MRSF-TDA: not run.
+* TO def2-TZVP, Q-Chem SF-TDA: stopped after 11 h.
+* TO def2-TZVP, Q-Chem TDA: not run.
+* TC def2-TZVP, Q-Chem MRSF-TDA: stopped after 11.5 h.
+* TC def2-TZVP, Q-Chem TDA: stopped after ~30 min, not completed.
 * † TC (10,10), TC def2-TZVP (8,8), (10,10): e 1e-7, d 1e-6; every other row e 1e-8, d 1e-7.
 
 ### All jobs
@@ -947,34 +947,28 @@ Test set: 16 molecules, 322–1868 basis functions
 
 Guess: References from SAD; SA-REKS and SSR from the converged reference orbitals
 
-Build: Psi4 revision not recorded in the outputs
-
 ## Largest run
 
-Triangulene nanostar, 192 atoms, (12,12), def2-TZVP, BH\&HLYP.
+Tetra\[3]trianguleno\[3]rhombene, 152 atoms, (10,10), cc-pVTZ, BH\&HLYP.
 
 | Job | Wall | Cores | CPU, base clock |
 | - | - | - | - |
-| SCF | 2 h 12 min | 96 | AMD EPYC 9475F, 3.65 GHz |
-| SI 2S = 0 | 48 min | 96 | AMD EPYC 9475F, 3.65 GHz |
-| SI 2S = 2 | 3 h 9 min | 36 | Intel Xeon Gold 6240, 2.6 GHz |
-| SI 2S = 4 | 2 h 53 min | 36 | Intel Xeon Gold 6240, 2.6 GHz |
-| SI 2S = 6–12 | 2 h 2 min | 36 | Intel Xeon Gold 6240, 2.6 GHz |
+| SCF+SI 2S = 0–10 | 1 h 43 min | 96 | AMD EPYC 9475F, 3.65 GHz |
 
 [Results, large molecules, run sheet](https://reksstudio.github.io/main/results/large-molecules/index.md#time).
 
 ## One dynamics step
 
-One gradient() call at 90° C<sub>2</sub>H<sub>4</sub> from RKS orbitals: SSR(2,2)/6-31G(d), BH\&HLYP, DF, 4 threads, faster of two repeats.
+One gradient() call at 90° C<sub>2</sub>H<sub>4</sub> from RKS orbitals: SSR(2,2)/6-31G(d), BH\&HLYP, DF, 4 threads, faster of two repeats, which agree to 0.14 s.
 
 | Call | Wall / s |
 | - | - |
-| one-state gradient | 1.11 |
-| two gradients | 1.21 |
-| three gradients | 1.26 |
-| gradient + 3 NACs | 1.70 |
+| one-state gradient | 1.08 |
+| two gradients | 1.24 |
+| three gradients | 1.22 |
+| gradient + 3 NACs | 1.72 |
 
-**Provenance:** site run, Psi4 e95c2d234.
+**Provenance:** site run, Psi4 d651cd634.
 
 ## Configuration count
 
@@ -999,9 +993,9 @@ Configurations generated per spin sector S and active space, log scale: (2,2) S=
 * S = 6
 * S = 7
 
-### Equations, terms, determinants and catalogue size {#equations}
+### Equations, terms, determinants and catalog size {#equations}
 
-| REKS | 2S | Configurations | Equations | Terms | Determinants | Catalogue |
+| REKS | 2S | Configurations | Equations | Terms | Determinants | Catalog |
 | - | - | - | - | - | - | - |
 | (2,2) | 0 | 3 | 5 | 14 | 4 | 2.46 KB |
 | | 2 | 1 | 1 | 1 | 1 | 1.58 KB |
@@ -1039,9 +1033,9 @@ Configurations generated per spin sector S and active space, log scale: (2,2) S=
 | | 12 | 70 573 | 2 490 309 451 | 924 088 630 219 | 127 611 | 840 GB<sup>‡</sup> |
 | | 14 | 1 | 1 | 4 719 | 4 719 | 916 KB<sup>‡</sup> |
 
-**Equations:** nonzero Hamiltonian elements, H<sub>KK′</sub> ≠ 0, K ≤ K′. **Terms:** symbolic terms of those elements after collection. **Determinants:** microstates of the sector's elements. **Catalogue:** size of the file of one spin sector, from generator runs; ‡ estimated value.
+**Equations:** nonzero Hamiltonian elements, H<sub>KK′</sub> ≠ 0, K ≤ K′. **Terms:** symbolic terms of those elements after collection. **Determinants:** microstates of the sector's elements. **Catalog:** size of the file of one spin sector, from generator runs; ‡ estimated value.
 
-## Catalogue
+## Catalog
 
 ### Determinant contraction
 
@@ -1056,9 +1050,9 @@ Configurations generated per spin sector S and active space, log scale: (2,2) S=
 
 Symbolic Slater–Condon–Fock contraction, singlet sector. Up to (4,4) the time is engine start-up.
 
-### Catalogue generation
+### Catalog generation
 
-| Active space | Configurations | Catalogue size | Threads | Wall time | Peak memory |
+| Active space | Configurations | Catalog size | Threads | Wall time | Peak memory |
 | - | - | - | - | - | - |
 | (2,2) | 4 | 2.76 KB | 8 | 0.08 s | 56.6 MB |
 | (4,4) | 30 | 32.4 KB | 8 | 0.09 s | 74.3 MB |

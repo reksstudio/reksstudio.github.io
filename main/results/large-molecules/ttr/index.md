@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/main/results/large-molecules/ttr/>
 
-Psi4 builds of these outputs: 0b7a4f5b4, 1b68aa1f5, 2acf2c145, 4c3025f7c, 5a77936fa, 72ce4d58b, 8c95db042, a5ccb08fa, d40267fc2, d5586d10a, e95c2d234, f31cf1f94 (kk/reks.v42), named on each run line. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 builds of these outputs: d40267fc2 (kk/reks.v42), named on each run line. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -74,7 +74,7 @@ TTR def2-TZVP · BH\&HLYP: SI states per active space, E − E(lowest) / meV, 0 
 
 S2, S3, S4, S5 lie above the chart (1732 to 1875 meV); in the calculations below.
 
-One column per active space and one level per shown SI state (S0–S5, T1–T3, Q1) below the largest energy gap among them at E − E(lowest) / meV, the lowest computed state of that set and active space at zero; colour = 2S; close levels sit side by side. A line joins a level to one level of the same 2S at the next active space when their leading excitation patterns or density changes ΔD agree (the zethrene rule). The hover gives patterns and ΔD. Every printed root of every spin sector: in the calculations below.
+One column per active space and one level per shown SI state (S0–S5, T1–T3, Q1) below the largest energy gap among them at E − E(lowest) / meV, the lowest computed state of that set and active space at zero; colour = 2S; close levels sit side by side. A line joins a level to one level of the same 2S at the next active space when their leading excitation patterns agree (same dominant pattern, or weights overlapping by at least one half) or their density changes ΔD differ by at most 0.15. The hover gives patterns and ΔD. Every printed root of every spin sector: in the calculations below.
 
 Table: threads per set
 
@@ -171,11 +171,11 @@ def2-TZVP · BH\&HLYP: natural occupations
 
 Inelastic electron tunnelling spectroscopy (IETS): steps of dI/dV at the bias values printed in the paper; a step at bias ±V is an excitation of energy e|V|. The calculation is the free molecule in the gas phase.
 
-Models of the papers: step near E<sub>F</sub> read as the singlet–triplet spin excitation ([Song et al., Nat. Chem. 2024, 16, 938, p. 941](https://doi.org/10.1038/s41557-024-01453-9)); CASSCF(4,4), (8,8) and (12,12), def2-TZVP ([Song et al., Nat. Chem. 2024, 16, 938, SI §3.1](https://doi.org/10.1038/s41557-024-01453-9)); DLPNO–NEVPT2 on CASSCF(4,4), def2-SVP: S–T 8 meV ([Song et al., Nat. Chem. 2024, 16, 938, p. 941; Methods](https://doi.org/10.1038/s41557-024-01453-9)); Hubbard CAS-CI, t = −2.8 eV, U = 4.3 eV: S–T 15 meV ([Song et al., Nat. Chem. 2024, 16, 938, SI §3](https://doi.org/10.1038/s41557-024-01453-9)); DFT S–T 42 (TPSS), 70 (TPSSh), 80 (B3LYP), 117 (PBE0), 269 meV (ωB97X-D3), def2-SVP ([Song et al., Nat. Chem. 2024, 16, 938, Suppl. Table 1; SI §2](https://doi.org/10.1038/s41557-024-01453-9)); four-site Heisenberg model, J<sub>12</sub> = 9 meV, J<sub>13</sub> = J<sub>14</sub> = −J<sub>12</sub>; NiCp<sub>2</sub> anisotropy D<sub>Ni</sub> = 4 meV, its own excitation at ±4 mV ([Song et al., Nat. Chem. 2024, 16, 938, SI §5](https://doi.org/10.1038/s41557-024-01453-9)).
+Models of the paper: step near E<sub>F</sub> read as the singlet–triplet spin excitation ([Song et al., Nat. Chem. 2024, 16, 938, p. 941](https://doi.org/10.1038/s41557-024-01453-9)); CASSCF, def2-TZVP, occupations of the four singly occupied natural orbitals: 1.08, 1.01, 0.99, 0.92 at (4,4); 1.09, 1.06, 0.95, 0.91 at (8,8); 1.12, 1.03, 0.97, 0.88 at (12,12) ([Song et al., Nat. Chem. 2024, 16, 938, Suppl. Table 2; SI §3.1](https://doi.org/10.1038/s41557-024-01453-9)); DLPNO–NEVPT2 on CASSCF(4,4), def2-SVP: S–T 8 meV ([Song et al., Nat. Chem. 2024, 16, 938, p. 941; Methods](https://doi.org/10.1038/s41557-024-01453-9)); Hubbard CAS-CI, t = −2.8 eV, U = 4.3 eV: S–T 15 meV ([Song et al., Nat. Chem. 2024, 16, 938, SI §3](https://doi.org/10.1038/s41557-024-01453-9)); DFT S–T 42 (TPSS), 70 (TPSSh), 80 (B3LYP), 117 (PBE0), 269 meV (ωB97X-D3), def2-SVP ([Song et al., Nat. Chem. 2024, 16, 938, Suppl. Table 1; SI §2](https://doi.org/10.1038/s41557-024-01453-9)); four-site Heisenberg model, J<sub>12</sub> = 9 meV, J<sub>13</sub> = J<sub>14</sub> = −J<sub>12</sub>; NiCp<sub>2</sub> anisotropy D<sub>Ni</sub> = 4 meV, its own excitation at ±4 mV ([Song et al., Nat. Chem. 2024, 16, 938, SI §5](https://doi.org/10.1038/s41557-024-01453-9)).
 
 ## Calculations
 
-One entry per set and active space. Inside: the run line of each job (wall time, machine × cores, peak resident memory, Psi4 commit), SI configurations per spin sector, every printed root per spin sector as E − E(lowest) / meV, and the SA-REKS active orbitals where drawn.
+One entry per set and active space. Inside: the run line of each job (wall time, machine × cores, peak resident memory, Psi4 commit), SI configurations per spin sector, every printed root per spin sector as E − E(lowest) / meV, and the SA-REKS active orbitals.
 
 Orbitals: one column per active pair as the code pairs them, antibonding orbital above, bonding below. Contours ±0.01, ±0.02, ±0.04 a.u. in a plane 0.6 Å above the molecular plane; blue + / copper −.
 
@@ -193,7 +193,7 @@ Every printed root per spin sector, E − E(lowest) / meV
 
 **2S = 2**, 11 roots: T1 0.0, T2 49.0, T3 53.9, T4 1854.1, T5 1870.5, T6 1873.4, T7 1882.3, T8 2734.1, T9 2744.4, T10 3052.3, T11 3058.6
 
-**2S = 4**, 1 roots: Q1 14.8
+**2S = 4**, 1 root: Q1 14.8
 
 **slot** MO · SA-REKS FON / ε (E<sub>h</sub>); header: (bonding, antibonding) slots of the pair
 
@@ -227,7 +227,7 @@ Every printed root per spin sector, E − E(lowest) / meV
 
 **2S = 4**, 20 roots: Q1 52.7, Q2 1297.8, Q3 1390.4, Q4 1702.5, Q5 2050.7, Q6 2227.1, Q7 2244.1, Q8 2318.6, Q9 2357.5, Q10 2465.5, Q11 3468.9, Q12 3578.1, Q13 3579.5, Q14 3591.7, Q15 3593.9, Q16 3985.1, Q17 4205.5, Q18 4303.4, Q19 4436.4, Q20 4622.4
 
-**2S = 6**, 1 roots: Sp1 1476.4
+**2S = 6**, 1 root: Sp1 1476.4
 
 **slot** MO · SA-REKS FON / ε (E<sub>h</sub>); header: (bonding, antibonding) slots of the pair
 
@@ -271,7 +271,7 @@ Every printed root per spin sector, E − E(lowest) / meV
 
 **2S = 6**, 20 roots: Sp1 1409.4, Sp2 1961.4, Sp3 2939.7, Sp4 3264.1, Sp5 3680.9, Sp6 3741.6, Sp7 3987.5, Sp8 4009.8, Sp9 4120.9, Sp10 4146.1, Sp11 4259.9, Sp12 4559.5, Sp13 4793.7, Sp14 5364.0, Sp15 5393.9, Sp16 5447.9, Sp17 5451.5, Sp18 5557.8, Sp19 5598.2, Sp20 6156.7
 
-**2S = 8**, 1 roots: N1 3897.6
+**2S = 8**, 1 root: N1 3897.6
 
 **slot** MO · SA-REKS FON / ε (E<sub>h</sub>); header: (bonding, antibonding) slots of the pair
 
@@ -325,7 +325,7 @@ Every printed root per spin sector, E − E(lowest) / meV
 
 **2S = 8**, 20 roots: N1 3943.8, N2 4460.2, N3 4984.3, N4 5204.3, N5 5539.7, N6 5587.8, N7 5667.4, N8 6609.1, N9 6849.6, N10 6925.6, N11 7048.7, N12 7223.7, N13 7348.7, N14 7381.9, N15 7578.4, N16 7588.2, N17 7619.1, N18 7713.6, N19 7782.2, N20 8193.6
 
-**2S = 10**, 1 roots: U1 7317.7
+**2S = 10**, 1 root: U1 7317.7
 
 **slot** MO · SA-REKS FON / ε (E<sub>h</sub>); header: (bonding, antibonding) slots of the pair
 
@@ -383,7 +383,7 @@ Every printed root per spin sector, E − E(lowest) / meV
 
 **2S = 2**, 11 roots: T1 0.0, T2 49.0, T3 53.9, T4 1848.9, T5 1865.3, T6 1868.3, T7 1877.2, T8 2726.7, T9 2737.1, T10 3044.5, T11 3050.8
 
-**2S = 4**, 1 roots: Q1 14.8
+**2S = 4**, 1 root: Q1 14.8
 
 **slot** MO · SA-REKS FON / ε (E<sub>h</sub>); header: (bonding, antibonding) slots of the pair
 
@@ -417,7 +417,7 @@ Every printed root per spin sector, E − E(lowest) / meV
 
 **2S = 4**, 20 roots: Q1 52.5, Q2 1294.6, Q3 1387.1, Q4 1699.2, Q5 2046.6, Q6 2222.0, Q7 2239.4, Q8 2313.0, Q9 2352.1, Q10 2459.4, Q11 3461.0, Q12 3569.6, Q13 3571.0, Q14 3583.3, Q15 3585.4, Q16 3975.6, Q17 4195.5, Q18 4294.0, Q19 4425.8, Q20 4611.7
 
-**2S = 6**, 1 roots: Sp1 1473.5
+**2S = 6**, 1 root: Sp1 1473.5
 
 **slot** MO · SA-REKS FON / ε (E<sub>h</sub>); header: (bonding, antibonding) slots of the pair
 
@@ -461,7 +461,7 @@ Every printed root per spin sector, E − E(lowest) / meV
 
 **2S = 6**, 20 roots: Sp1 1406.3, Sp2 1957.5, Sp3 2934.6, Sp4 3257.9, Sp5 3673.1, Sp6 3734.4, Sp7 3978.0, Sp8 4001.0, Sp9 4112.7, Sp10 4136.8, Sp11 4251.5, Sp12 4549.7, Sp13 4783.2, Sp14 5353.6, Sp15 5382.9, Sp16 5437.3, Sp17 5441.6, Sp18 5546.1, Sp19 5586.5, Sp20 6144.1
 
-**2S = 8**, 1 roots: N1 3890.4
+**2S = 8**, 1 root: N1 3890.4
 
 **slot** MO · SA-REKS FON / ε (E<sub>h</sub>); header: (bonding, antibonding) slots of the pair
 
@@ -515,7 +515,7 @@ Every printed root per spin sector, E − E(lowest) / meV
 
 **2S = 8**, 20 roots: N1 3936.7, N2 4455.6, N3 4978.3, N4 5199.8, N5 5532.8, N6 5583.2, N7 5660.9, N8 6603.1, N9 6843.1, N10 6916.2, N11 7038.8, N12 7213.3, N13 7340.3, N14 7374.1, N15 7565.9, N16 7579.4, N17 7609.8, N18 7703.9, N19 7771.8, N20 8182.7
 
-**2S = 10**, 1 roots: U1 7310.5
+**2S = 10**, 1 root: U1 7310.5
 
 **slot** MO · SA-REKS FON / ε (E<sub>h</sub>); header: (bonding, antibonding) slots of the pair
 
@@ -561,4 +561,4 @@ Every printed root per spin sector, E − E(lowest) / meV
 
 \* PC-1: 2 × 48-core AMD EPYC 9475F (Zen 5), 96 cores, 384 GB
 
-[← TNS](https://reksstudio.github.io/main/results/large-molecules/tns/index.md) · [Back to the systems](https://reksstudio.github.io/main/results/large-molecules/index.md#c-ttr)
+[Back to the systems](https://reksstudio.github.io/main/results/large-molecules/index.md#c-ttr)

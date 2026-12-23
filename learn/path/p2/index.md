@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/learn/path/p2/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -27,6 +27,7 @@ Input: [`first_c2h4_90.py`](https://reksstudio.github.io/inputs/first_c2h4_90.py
 python first_c2h4_90.py rks   -> RKS orbitals: first_c2h4_90_rks.wfn.npy + Molden file to inspect
 python first_c2h4_90.py reks  -> REKS(2,2) from them: first_c2h4_90_reks.wfn.npy"""
 import sys
+
 import psi4
 
 stage = sys.argv[1]
@@ -55,34 +56,45 @@ else:
     e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True, restart_file="first_c2h4_90_rks.wfn.npy")
     wfn.to_file("first_c2h4_90_reks.wfn")
     print(f"E(SA) = {e_sa:.10f}")
-    print("SSR states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])
+    print("SSR states:", wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()[:3])
 ```
 
 Run settings
 
-Active space: catalog `reks22` = REKS(2,2); units `[2]`: electron geminal (FON n); 2S = 0 (3 configurations), 2 (1 configuration)
+Active space: catalog `reks22` = REKS(2,2); 1 pair; 2S = 0 (3 configurations), 2 (1 configuration)
 
 SA, SI: defaults ([SA-REKS ensemble and weights](https://reksstudio.github.io/learn/concepts/index.md#sa-ensemble), [SI cassette](https://reksstudio.github.io/learn/concepts/index.md#si-cassette))
 
 Look at: the FON line of the π pair ([Fractional occupation numbers of the SA-REKS ensemble](https://reksstudio.github.io/learn/reference/properties/index.md#sa-fons)), then the S0, S1, S2 rows of the state table of the default SI cassette: their eV column is the energy above S0 ([SSR state energies](https://reksstudio.github.io/learn/reference/properties/index.md#ssr-energies))
 
-Output: to be computed
-
-Orbitals: orbitals will be shown
+Output: n<sub>a</sub> = n<sub>b</sub> = 1.000000; E<sub>SA</sub> = -78.36439426527218 E<sub>h</sub>
 
 Check: both π FONs equal: one electron per orbital
 
-Figure: the [ethylene twist](https://reksstudio.github.io/main/results/dissociation/c2h4/index.md#twist), the states along the torsion; this step is its 90° point
+Figure: the [ethylene twist](https://reksstudio.github.io/main/results/dissociation/c2h4/index.md#twist), the states along the torsion: the same twist in SSR(4,4)/def2-TZVP
 
-Try: replace the last line by `e = wfn.array_variable("SSR ENERGIES K=0").np.ravel(); print("S1 - S0 / eV:", (e[1] - e[0]) * psi4.constants.hartree2ev)` and compare with the eV column of S1
+Try: replace the last line by `e = wfn.array_variable("SSR TOTAL ENERGIES").np.ravel(); print("S1 - S0 / eV:", (e[1] - e[0]) * psi4.constants.hartree2ev)` and compare with the eV column of S1
+
+```log
+SCF Guess: REKS orbitals restored from previous computation.
+[...]
+Energy and wave function converged.
+[...]
+      Pairing scheme 0: (a,b) = (9A,8A)
+
+       9A     -0.202302  (a)    n0_a =  1.000000
+       8A     -0.202302  (b)    n0_b =  1.000000
+[...]
+@REKS Final Energy:   -78.36439426527218
+```
 
 Why
 
-`energy()` returns E<sub>SA</sub>, the ensemble energy ([SA-REKS ensemble and weights](https://reksstudio.github.io/learn/concepts/index.md#sa-ensemble)); the state energies are `SSR ENERGIES K=0`, K = 0 the first SI cassette ([SSR state energies](https://reksstudio.github.io/learn/reference/properties/index.md#ssr-energies)). The states S0, S1, S2 are the roots of the default SI cassette on 2S = 0 ([SI cassette](https://reksstudio.github.io/learn/concepts/index.md#si-cassette)), built in the SA orbitals. The stage `rks` supplies the orbitals: [P3. Seed orbitals](https://reksstudio.github.io/learn/path/p3/index.md#p3).
+`energy()` returns E<sub>SA</sub>, the ensemble energy ([SA-REKS ensemble and weights](https://reksstudio.github.io/learn/concepts/index.md#sa-ensemble)); the state energies are `SSR TOTAL ENERGIES`, without a cassette in the name those of cassette 0 ([SSR state energies](https://reksstudio.github.io/learn/reference/properties/index.md#ssr-energies)). The states S0, S1, S2 are the roots of the default SI cassette on 2S = 0 ([SI cassette](https://reksstudio.github.io/learn/concepts/index.md#si-cassette)), built in the SA orbitals. The stage `rks` supplies the orbitals: [P3. Seed orbitals](https://reksstudio.github.io/learn/path/p3/index.md#p3).
 
 Next step: [P3. Seed orbitals](https://reksstudio.github.io/learn/path/p3/index.md#p3) — Where did the two orbitals come from?
 
-Branches from here: [Small basis first: 6-31G(d) to cc-pVTZ](https://reksstudio.github.io/learn/branch/solvers/index.md#case-basis-c2h4) · [Integral engines: DF, CD, COSX, DIRECT](https://reksstudio.github.io/learn/branch/environment/index.md#case-env-integrals) · [Ghost atoms](https://reksstudio.github.io/learn/branch/environment/index.md#case-env-ghost)
+Branches from here: [Small basis first: 6-31G(d) to cc-pVTZ](https://reksstudio.github.io/learn/branch/solvers/index.md#case-basis-c2h4)
 
 ## Linked files
 

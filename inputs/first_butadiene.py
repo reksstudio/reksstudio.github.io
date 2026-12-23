@@ -2,6 +2,7 @@
 python first_butadiene.py rks   -> RKS orbitals: first_butadiene_rks.wfn.npy + Molden file to inspect
 python first_butadiene.py reks  -> REKS(4,4) with pairs (pi1, pi4) and (pi2, pi3)"""
 import sys
+
 import psi4
 
 stage = sys.argv[1]
@@ -37,4 +38,4 @@ else:
     })
     e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True, restart_file="first_butadiene_rks.wfn.npy")
     print(f"E(SA) = {e_sa:.10f}")
-    print("SSR states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])
+    print("SSR states:", wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()[:3])

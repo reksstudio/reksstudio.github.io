@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/manual/reference/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -10,9 +10,9 @@ Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksst
 
 # Reference
 
-Chapters 18–19 of the REKS Studio user manual
+Chapters 17–18 of the REKS Studio user manual
 
-## 18. Option Table {#option-table}
+## 17. Option Table {#option-table}
 
 `GUESS_ACTIVE_WINDOW` is a general SCF option; the others are REKS options. Seven options have an `REKS_`-prefixed alias, given under the option name; setting both names is an error.
 
@@ -20,73 +20,78 @@ Chapters 18–19 of the REKS Studio user manual
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| [`REKS`](https://reksstudio.github.io/options/REKS.md) `[N, M]` | — (required) | Active space `[N, M]`: N active electrons in M active orbitals; selects the catalog. | §1 Minimal input · Explicit SA pool and SI cassettes §2 Active space, core, virtual §3 Start REKS §4 Lone pair: REKS(2,3) §5 One gradient() call · Geometry optimization · Surface hopping §6 `REKS_GEMINAL_WIDTHS` §9 Input patterns §10 `SI_REKS_GRAD` §11 Restart mechanism · `GUESS_ACTIVE_WINDOW` |
-
-### Catalog {#catalog}
-
-| Option | Default | Meaning | Used in |
-| - | - | - | - |
-| [`REKS_GEMINAL_WIDTHS`](https://reksstudio.github.io/options/REKS_GEMINAL_WIDTHS.md) array | `[]` (all 2) | Units of the active space: electron or hole geminals, electron or hole doublets, one token each; selects the catalog. | §1 §2 Pairing scheme §4 Geminal of width w · Lone pair: REKS(2,3) §6 §12 |
+| [`REKS`](https://reksstudio.github.io/options/REKS.md) `[N, M]` | — (required) | Active space `[N, M]`: N active electrons in M active orbitals; selects the catalog. | §1 Minimal input · Explicit SA pool and SI cassettes · Required and rejected settings §2 Active space, core, virtual §3 Start REKS §4 One gradient() call · Geometry optimization · Surface hopping §8 Input patterns §9 `SI_REKS_GRAD` §10 Restart mechanism · `GUESS_ACTIVE_WINDOW` |
 
 ### SA pool {#sa-pool}
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| [`SA_REKS_CONFIGS`](https://reksstudio.github.io/options/SA_REKS_CONFIGS.md) array · alias `REKS_SA_CONFIGS` | PPS + OSS pool of scheme 0 on the lowest manifold, 2S = N mod 2 | SA-REKS configuration pool: one block (flat list) or one block per spin manifold (nested list) of names, indices or bulk tokens. | §1 Minimal input · Explicit SA pool and SI cassettes §3 Higher spin states §4 Lone pair: REKS(2,3) §9 `SA_REKS_2SPIN` |
-| [`SA_REKS_WEIGHTS`](https://reksstudio.github.io/options/SA_REKS_WEIGHTS.md) array · alias `REKS_SA_WEIGHTS` | uniform `1/n` | Weights of the SA pool entries, configurations first, then the `sa_reks_extra` determinants; non-negative, summing to 1. | §1 Minimal input · Explicit SA pool and SI cassettes §2 SA-REKS ensemble and weights §8 `SA_REKS_CONFIGS` · `SA_REKS_EXTRA` §16 SCF |
-| [`SA_REKS_EXTRA`](https://reksstudio.github.io/options/SA_REKS_EXTRA.md) array of arrays · alias `REKS_SA_EXTRA` | none | Extra Slater determinants of the SA ensemble, as occupation vectors; each has its own weight, carries no FON and enters no SI cassette. | §2 SA-REKS ensemble and weights §3 Higher spin states §4 States: SI-SA-REKS(2,3) §5 Geometry optimization · Surface hopping §8 `SA_REKS_CONFIGS` · `SA_REKS_WEIGHTS` §9 Input patterns |
+| [`SA_REKS_CONFIGS`](https://reksstudio.github.io/options/SA_REKS_CONFIGS.md) array · alias `REKS_SA_CONFIGS` | PPS + OSS pool of scheme 0 on the lowest manifold, 2S = 0 | SA-REKS configuration pool: one block (flat list) or one block per spin manifold (nested list) of names, indices or bulk tokens. | §1 Minimal input · Explicit SA pool and SI cassettes §3 Higher spin states §8 `SA_REKS_2SPIN` |
+| [`SA_REKS_WEIGHTS`](https://reksstudio.github.io/options/SA_REKS_WEIGHTS.md) array · alias `REKS_SA_WEIGHTS` | uniform `1/n` | Weights of the SA pool entries, configurations first, then the `sa_reks_extra` determinants; non-negative, summing to 1. | §1 Minimal input · Explicit SA pool and SI cassettes §2 SA-REKS ensemble and weights §7 `SA_REKS_CONFIGS` · `SA_REKS_EXTRA` §15 SCF |
+| [`SA_REKS_EXTRA`](https://reksstudio.github.io/options/SA_REKS_EXTRA.md) array of arrays · alias `REKS_SA_EXTRA` | none | Extra Slater determinants of the SA ensemble, as occupation vectors; each has its own weight, carries no FON and enters no SI cassette. | §2 SA-REKS ensemble and weights §3 Higher spin states · Worked inputs §4 Geometry optimization · Surface hopping §7 `SA_REKS_CONFIGS` · `SA_REKS_WEIGHTS` §8 Input patterns §15 SCF |
 
 ### SI cassettes {#si-cassettes}
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| [`SI_REKS_CONFIGS`](https://reksstudio.github.io/options/SI_REKS_CONFIGS.md) array · alias `REKS_SI_CONFIGS` | one full-block cassette, lowest manifold | SI-SA-REKS cassettes: the configuration sets whose secular equations give the states, in groups per spin manifold. | §1 Minimal input · Explicit SA pool and SI cassettes §2 SI cassette §3 Higher spin states §4 Lone pair: REKS(2,3) · Gradients · States: SI-SA-REKS(2,3) §9 `SI_REKS_2SPIN` · Input patterns · Cassette order §10 §16 |
-| [`SI_REKS_PRINT_STATES`](https://reksstudio.github.io/options/SI_REKS_PRINT_STATES.md) int | `5` | States per cassette whose per-state and pair tables are printed; 0 = none, -1 = all. | §2 SI eigensolver §8 `SI_REKS_SOLVER` §16 SI states §17 |
-| [`SI_REKS_STORE_STATES`](https://reksstudio.github.io/options/SI_REKS_STORE_STATES.md) array of int · alias `REKS_SI_STORE_STATES` | all; the first 10 if `M ≥ 6` and > 10 configurations | States per cassette whose properties are stored on the wavefunction (arrays, Molden and cube files); 0 = none, -1 = all. | §2 SI eigensolver §3 Higher spin states §8 `SI_REKS_CONFIGS` · `SI_REKS_PRINT_STATES` · `SI_REKS_SOLVER` §9 `SI_REKS_2SPIN` · Cassette order §15 Files §16 SI states §17 |
-| [`SI_REKS_OVERLAP_CUTOFF`](https://reksstudio.github.io/options/SI_REKS_OVERLAP_CUTOFF.md) double | `1e-10` | Overlap eigenvalues <code>s ≤ cutoff · s<sub>max</sub></code> of the SI basis are treated as null space and dropped. | §2 SI Hamiltonian and overlap §17 |
-| [`SI_REKS_SOLVER`](https://reksstudio.github.io/options/SI_REKS_SOLVER.md) `AUTO`\|`DIRECT`\|`DAVIDSON` | `AUTO` | Eigensolver of each SI cassette: LAPACK on every root, or Davidson on the lowest roots. | §2 SI eigensolver §16 SI states |
+| [`SI_REKS_CONFIGS`](https://reksstudio.github.io/options/SI_REKS_CONFIGS.md) array · alias `REKS_SI_CONFIGS` | one full-block cassette, lowest manifold | SI-SA-REKS cassettes: the configuration sets whose secular equations give the states, in groups per spin manifold. | §1 Minimal input · Explicit SA pool and SI cassettes §2 SI cassette §3 Higher spin states §8 `SI_REKS_2SPIN` · Input patterns · Cassette order §9 `REKS_GRAD_FD_FALLBACK` §15 |
+| [`SI_REKS_REPORT_STATES`](https://reksstudio.github.io/options/SI_REKS_REPORT_STATES.md) int | `5` | States per cassette whose per-state and pair tables are printed; 0 = none, -1 = all. | §2 SI eigensolver §7 `SI_REKS_SOLVER` §15 SI states §16 |
+| [`SI_REKS_STORE_STATES`](https://reksstudio.github.io/options/SI_REKS_STORE_STATES.md) array of int · alias `REKS_SI_STORE_STATES` | all; the first 10 if `M ≥ 6` and > 10 configurations | States per cassette whose properties are stored on the wavefunction (arrays, Molden and cube files); 0 = none, -1 = all. | §2 SI eigensolver §3 Higher spin states §7 `SI_REKS_CONFIGS` · `SI_REKS_REPORT_STATES` · `SI_REKS_SOLVER` · `SI_REKS_DH_ROOTS` §8 `SI_REKS_2SPIN` · Cassette order §14 `REKS_MOLDEN_FOR` · Files §15 SI states §16 |
+| [`SI_REKS_OVERLAP_CUTOFF`](https://reksstudio.github.io/options/SI_REKS_OVERLAP_CUTOFF.md) double | `1e-10` | Overlap eigenvalues <code>s ≤ cutoff · s<sub>max</sub></code> of the SI basis are treated as null space and dropped. | §2 SI Hamiltonian and overlap §16 |
+| [`SI_REKS_SOLVER`](https://reksstudio.github.io/options/SI_REKS_SOLVER.md) `AUTO`\|`DIRECT`\|`DAVIDSON` | `AUTO` | Eigensolver of each SI cassette: LAPACK on every root, or Davidson on the lowest roots. | §2 SI eigensolver §15 SI states |
 | [`SI_REKS_DAVIDSON_R_CONVERGENCE`](https://reksstudio.github.io/options/SI_REKS_DAVIDSON_R_CONVERGENCE.md) double | `1e-12` | Residual norm in E_h each Davidson root of the SI problem converges to. | |
+| [`SI_REKS_DH`](https://reksstudio.github.io/options/SI_REKS_DH.md) bool | `false` | Adds to the SI Hamiltonian the second-order effect of one-electron transfers between geminals. | §7 `SI_REKS_DH_SOURCE` §9 `SI_REKS_ENV_STATE` §15 SI states |
+| [`SI_REKS_DH_SOURCE`](https://reksstudio.github.io/options/SI_REKS_DH_SOURCE.md) array of str | `SCALAR` for every cassette | Zero-order energy of the `si_reks_dh` correction, one name per cassette: E_PPS, or the SI roots of a window (`SPECTRAL`). | |
+| [`SI_REKS_DH_ROOTS`](https://reksstudio.github.io/options/SI_REKS_DH_ROOTS.md) array of int | — | Number k of lowest SI roots that a `SPECTRAL` cassette corrects. | §7 `SI_REKS_DH_SOURCE` §9 `REKS_GRAD_DEGEN_TOL` |
 
 ### Spin manifolds {#spin-manifolds}
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| [`SA_REKS_2SPIN`](https://reksstudio.github.io/options/SA_REKS_2SPIN.md) array · alias `REKS_SA_2SPIN` | ladder, lowest manifold | Spin manifold 2S of each SA block, one integer per block. | §3 Higher spin states §6 `REKS` §8 `SA_REKS_CONFIGS` · `SA_REKS_WEIGHTS` §9 |
-| [`SI_REKS_2SPIN`](https://reksstudio.github.io/options/SI_REKS_2SPIN.md) array · alias `REKS_SI_2SPIN` | ladder, lowest manifold | 2S of each SI group; more than one entry requires the 3-level `si_reks_configs` form. | §1 §3 Higher spin states §4 States: SI-SA-REKS(2,3) §5 Geometry optimization · Surface hopping §6 `REKS` §8 `SI_REKS_CONFIGS` · `SI_REKS_STORE_STATES` §9 `SA_REKS_2SPIN` · Input patterns · Cassette order §10 `SI_REKS_PROPERTY_FOR` · `SI_REKS_GRAD` · `SI_REKS_NAC` §16 SI states |
+| [`SA_REKS_2SPIN`](https://reksstudio.github.io/options/SA_REKS_2SPIN.md) array · alias `REKS_SA_2SPIN` | ladder, lowest manifold | Spin manifold 2S of each SA block, one integer per block. | §3 Higher spin states §5 `REKS` §7 `SA_REKS_CONFIGS` · `SA_REKS_WEIGHTS` §8 |
+| [`SI_REKS_2SPIN`](https://reksstudio.github.io/options/SI_REKS_2SPIN.md) array · alias `REKS_SI_2SPIN` | ladder, lowest manifold | 2S of each SI group; more than one entry requires the 3-level `si_reks_configs` form. | §1 §3 Higher spin states §4 Geometry optimization · Surface hopping §5 `REKS` §7 `SI_REKS_CONFIGS` · `SI_REKS_STORE_STATES` §8 `SA_REKS_2SPIN` · Input patterns · Cassette order §9 `SI_REKS_PROPERTY_FOR` · `SI_REKS_GRAD` · `SI_REKS_NAC` §15 SI states |
 
 ### State properties {#state-properties}
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| [`SI_REKS_ANALYSIS`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS.md) array | all blocks except multipoles > 2 | State-property blocks of the SI states to compute, print and store (moments, charges, bond indices, NTO, exciton, …). | §1 §2 Unrelaxed and relaxed densities §10 State properties §15 Files §16 Unrelaxed state and transition properties · Gradients, NAC, conical intersections |
-| [`SI_REKS_ANALYSIS_CHANGE_MIN`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS_CHANGE_MIN.md) double | `0.1` | Smallest state-to-state change of a charge or bond index that is printed. | §16 Unrelaxed state and transition properties |
-| [`SI_REKS_PROPERTY_FOR`](https://reksstudio.github.io/options/SI_REKS_PROPERTY_FOR.md) array of arrays | `[]` | States, per cassette, whose dipole, quadrupole, charges and bond indices are evaluated with the relaxed (CP-REKS) density. | §2 SI eigensolver · Unrelaxed and relaxed densities §8 `SI_REKS_STORE_STATES` · `SI_REKS_SOLVER` §9 `SI_REKS_2SPIN` · Cassette order §10 State properties · `SI_REKS_ANALYSIS` · `REKS_EKT` · `SI_REKS_GRAD` · `REKS_CPREKS_CONV` §16 Relaxed properties and EKT |
-| [`REKS_EKT`](https://reksstudio.github.io/options/REKS_EKT.md) bool | `false` | Enables EKT: ionization energies, pole strengths and Dyson orbitals of the `si_reks_property_for` states or of the SA ensemble. | §2 Orbitals, orbital energies, SCF convergence §10 State properties · `SI_REKS_ANALYSIS` §16 Relaxed properties and EKT |
-| [`REKS_EKT_OCC_TOL`](https://reksstudio.github.io/options/REKS_EKT_OCC_TOL.md) double | `1e-6` | Cutoff on the density eigenvalues: those at or below it are dropped from the EKT metric. | §16 Relaxed properties and EKT |
+| [`SI_REKS_ANALYSIS`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS.md) array | `TRANSITION_DIPOLE`, `NO_OCCUPATIONS`, `E_TDM_VEL`, `M_TDM`, `DENSITIES`, `FRAGMENT_COUPLINGS` | State-property blocks of the SI states to compute, print and store (moments, charges, bond indices, NTO, exciton, …). | §1 §2 Unrelaxed and relaxed densities §3 Check the solution §9 State properties §14 `REKS_MOLDEN_FOR` · Files §15 Unrelaxed state and transition properties · Gradients, NAC, conical intersections |
+| [`SI_REKS_ANALYSIS_CHANGE_MIN`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS_CHANGE_MIN.md) double | `0.1` | Smallest state-to-state change of a charge or bond index that is printed. | §15 Unrelaxed state and transition properties |
+| [`SI_REKS_PROPERTY_FOR`](https://reksstudio.github.io/options/SI_REKS_PROPERTY_FOR.md) array of arrays | `[]` | States, per cassette, whose dipole, quadrupole, charges and bond indices are evaluated with the relaxed (CP-REKS) density. | §2 SI eigensolver · Unrelaxed and relaxed densities §7 `SI_REKS_STORE_STATES` · `SI_REKS_SOLVER` §8 `SI_REKS_2SPIN` · Cassette order §9 State properties · `SI_REKS_ANALYSIS` · `REKS_EKT` · `SI_REKS_GRAD` · `REKS_CPREKS_CONV` · `SI_REKS_ENV_STATE` §15 Relaxed properties and EKT |
+| [`REKS_EKT`](https://reksstudio.github.io/options/REKS_EKT.md) bool | `false` | Enables EKT: ionization energies, pole strengths and Dyson orbitals of the `si_reks_property_for` states or of the SA ensemble. | §2 Orbitals, orbital energies, SCF convergence §9 State properties · `SI_REKS_ANALYSIS` §14 `REKS_MOLDEN_FOR` §15 Relaxed properties and EKT |
+| [`REKS_EKT_OCC_TOL`](https://reksstudio.github.io/options/REKS_EKT_OCC_TOL.md) double | `1e-6` | Cutoff on the density eigenvalues: those at or below it are dropped from the EKT metric. | §15 Relaxed properties and EKT |
 
 ### Gradients and couplings {#gradients-and-couplings}
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| [`SI_REKS_GRAD`](https://reksstudio.github.io/options/SI_REKS_GRAD.md) array of arrays | `[]` (SA ensemble) | Roots whose analytic gradients are computed, per cassette; the first listed root is followed (`CURRENT ENERGY`, returned gradient). | §1 Explicit SA pool and SI cassettes · Worked inputs §2 SI eigensolver §4 Gradients §5 One gradient() call · Gradients and couplings against finite differences · Geometry optimization · Surface hopping §8 `SI_REKS_STORE_STATES` · `SI_REKS_SOLVER` §9 `SI_REKS_2SPIN` · Cassette order §10 `SI_REKS_NAC` · `REKS_CPREKS_CONV` §16 SCF · Gradients, NAC, conical intersections §17 |
-| [`SI_REKS_NAC`](https://reksstudio.github.io/options/SI_REKS_NAC.md) array | `[]` | Root pairs `[I, J]` per cassette whose nonadiabatic couplings and conical-intersection topography are computed. | §1 Explicit SA pool and SI cassettes §2 SI eigensolver §5 One gradient() call · Gradients and couplings against finite differences · Surface hopping §8 `SI_REKS_STORE_STATES` §9 `SI_REKS_2SPIN` · Cassette order §10 `SI_REKS_GRAD` · `REKS_CPREKS_CONV` §16 Gradients, NAC, conical intersections |
-| [`REKS_CPREKS_CONV`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md) double | `1e-9` | Residual threshold of the CP-REKS (Z-vector) solver. `reks_cpreks_maxiter` (200) bounds its rounds. | §5 One gradient() call · Surface hopping §16 Gradients, NAC, conical intersections |
-| [`REKS_CPREKS_MAXITER`](https://reksstudio.github.io/options/REKS_CPREKS_MAXITER.md) int | `200` | Maximum number of rounds of the CP-REKS (Z-vector) solver; exceeding it stops the run with the residual reached. | §10 `REKS_CPREKS_CONV` |
-| [`REKS_GRAD_DEGEN_TOL`](https://reksstudio.github.io/options/REKS_GRAD_DEGEN_TOL.md) double | `1e-6` | Gap below which a requested root is flagged as quasi-degenerate. | §2 SI eigensolver §16 Gradients, NAC, conical intersections |
-| [`REKS_CI_TOPOGRAPHY_GAP`](https://reksstudio.github.io/options/REKS_CI_TOPOGRAPHY_GAP.md) double | `5e-3` | Largest gap at which the topography table of a NAC pair is printed. | §16 Gradients, NAC, conical intersections §17 |
+| [`SI_REKS_GRAD`](https://reksstudio.github.io/options/SI_REKS_GRAD.md) array of arrays | `[]` (SA ensemble) | Roots whose analytic gradients are computed, per cassette; the first listed root is followed (`CURRENT ENERGY`, returned gradient). | §1 Explicit SA pool and SI cassettes · Worked inputs §2 SI eigensolver §4 One gradient() call · Geometry optimization · Surface hopping §7 `SI_REKS_STORE_STATES` · `SI_REKS_SOLVER` §8 `SI_REKS_2SPIN` · Cassette order §9 `SI_REKS_NAC` · `REKS_CPREKS_CONV` §15 SCF · Gradients, NAC, conical intersections §16 |
+| [`SI_REKS_NAC`](https://reksstudio.github.io/options/SI_REKS_NAC.md) array | `[]` | Root pairs `[I, J]` per cassette whose nonadiabatic couplings and conical-intersection topography are computed. | §1 Explicit SA pool and SI cassettes §2 SI eigensolver §4 One gradient() call · Surface hopping §7 `SI_REKS_STORE_STATES` §8 `SI_REKS_2SPIN` · Cassette order §9 `SI_REKS_GRAD` · `REKS_CPREKS_CONV` §15 Gradients, NAC, conical intersections |
+| [`REKS_CPREKS_CONV`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md) double | `1e-9` | Residual threshold of the CP-REKS (Z-vector) solver. `reks_cpreks_maxiter` (200) bounds its rounds. | §4 One gradient() call · Surface hopping §15 Gradients, NAC, conical intersections |
+| [`REKS_CPREKS_MAXITER`](https://reksstudio.github.io/options/REKS_CPREKS_MAXITER.md) int | `200` | Maximum number of rounds of the CP-REKS (Z-vector) solver; exceeding it stops the run with the residual reached. | §9 `REKS_CPREKS_CONV` |
+| [`REKS_GRAD_DEGEN_TOL`](https://reksstudio.github.io/options/REKS_GRAD_DEGEN_TOL.md) double | `1e-6` | Gap below which a requested root is flagged as quasi-degenerate. | §2 SI eigensolver §7 `SI_REKS_DH_ROOTS` §15 Gradients, NAC, conical intersections |
+| [`REKS_CI_TOPOGRAPHY_GAP`](https://reksstudio.github.io/options/REKS_CI_TOPOGRAPHY_GAP.md) double | `5e-3` | Largest gap at which the topography table of a NAC pair is printed. | §15 Gradients, NAC, conical intersections §16 |
+| [`REKS_GRAD_FD_FALLBACK`](https://reksstudio.github.io/options/REKS_GRAD_FD_FALLBACK.md) bool | `false` | Permits finite differences of energies in `gradient()` when the analytic gradient is not available. | §1 Required and rejected settings §9 Environment terms |
+| [`REKS_HESS_FD`](https://reksstudio.github.io/options/REKS_HESS_FD.md) bool | `false` | Permits `hessian()` and `frequency()` by finite differences. | §1 Required and rejected settings |
+
+### Environment {#environment}
+
+| Option | Default | Meaning | Used in |
+| - | - | - | - |
+| [`SI_REKS_ENV_STATE`](https://reksstudio.github.io/options/SI_REKS_ENV_STATE.md) array of arrays | `[]` (SA density) | SI state whose density, in place of the SA density, polarizes the environment. | §7 `SI_REKS_DH` §9 Environment terms |
 
 ### Guess {#guess}
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| [`GUESS_ACTIVE_WINDOW`](https://reksstudio.github.io/options/GUESS_ACTIVE_WINDOW.md) array | `[]` (off) | MOs of the read guess placed in the active columns, one token per active orbital: 0-based index, `HOMO-k` or `LUMO+k`. | §1 §3 Start REKS §4 Geminal of width w §5 Geometry optimization §11 §17 |
+| [`GUESS_ACTIVE_WINDOW`](https://reksstudio.github.io/options/GUESS_ACTIVE_WINDOW.md) array | `[]` (off) | MOs of the read guess placed in the active columns, one token per active orbital: 0-based index, `HOMO-k` or `LUMO+k`. | §1 §3 Start REKS §4 Geometry optimization §10 Restart mechanism §16 |
 
 ### FONs {#fons}
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| [`REKS_FON_INTERP_DELTA`](https://reksstudio.github.io/options/REKS_FON_INTERP_DELTA.md) double | `0.4` | Parameter δ of the factor f(n_p n_q) that multiplies the coupling term of each geminal in the REKS energy. | §2 Coupling Δ and factor f §4 Lone pair: REKS(2,3) · States: SI-SA-REKS(2,3) |
-| [`REKS_<L>_FON`](https://reksstudio.github.io/options/REKS_N_FON.md) double | `-1.0` each | Lower bound on the free FON n_p of every geminal of one FON generation (`reks_n_fon`, `reks_m_fon`, …); negative disables it. | §6 FON sets §12 §17 |
+| [`REKS_FON_INTERP_DELTA`](https://reksstudio.github.io/options/REKS_FON_INTERP_DELTA.md) double | `0.4` | Parameter δ of the factor f(n_p n_q) that multiplies the coupling term of each geminal in the REKS energy. | §2 Coupling Δ and factor f |
+| [`REKS_<L>_FON`](https://reksstudio.github.io/options/REKS_N_FON.md) double | `-1.0` each | Lower bound on the free FON n_p of every geminal of one FON generation (`reks_n_fon`, `reks_m_fon`, …); negative disables it. | §5 FON sets §11 §16 |
 
 ### FON micro-solver {#fon-micro-solver}
 
@@ -98,21 +103,17 @@ Chapters 18–19 of the REKS Studio user manual
 | `REKS_FON_MICRO_LS_MAXITER` int | `20` | Armijo backtracking (step halving) cap inside one Newton step. | |
 | `REKS_FON_MICRO_CONVERGENCE` double | `1e-12` | Step-norm convergence threshold. | |
 | `REKS_FON_MICRO_MIN_EIGENVALUE` double | `1e-8` | Floor on the absolute eigenvalues of the reduced Hessian; negative curvature is flipped. | |
-| `REKS_FON_MICRO_BOUND_MARGIN` double | `1e-8` | Margin m of the SCF FON box \[ℓ, 2 − m] kept by the FON micro-solver and the TRAH step, in (0, 1); SI box: `SI_REKS_FON_BOUND_MARGIN`. | §12 `REKS_<L>_FON` |
 | `REKS_FON_MICRO_BOUNDARY_SKIN` double | `0.05` | A generation-0 multi-start seed landing within this distance of 0 or 2 counts as boundary-trapped and loses to an interior minimum. | |
-| `SI_REKS_FON_BOUND_MARGIN` double | `1e-8` | Margin m of the box \[m, 2 − m] of the SI-only FONs ([SI-only FONs](https://reksstudio.github.io/manual/concepts/index.md#si-only-fons)) and of their CP-REKS at-bound test, in \[0, 1). | §2 SI-only FONs |
+| `REKS_FON_MIN` double | `1e-8` | Smallest distance m of any FON from 0 and 2, in (0, 1): SCF, FONs read from a file, SI-only FONs ([SI-only FONs](https://reksstudio.github.io/manual/concepts/index.md#si-only-fons)), CP-REKS. | §2 SI-only FONs §11 `REKS_<L>_FON` |
 
 ### Convergence engines {#convergence-engines}
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| [`REKS_USE_TRAH`](https://reksstudio.github.io/options/REKS_USE_TRAH.md) bool | `false` | Trust-region Newton (TRAH) step on the active–active rotations and FONs: warm-up before GVB-DIIS, or the whole SCF without it. | §4 States: SI-SA-REKS(2,3) §13 The three engines · `REKS_DIIS_ACTIVATION` · `REKS_DIIS_CFM_ACTIVATION_GORB` §14 `REKS_GEMINAL_DELOC` §17 |
-| [`REKS_GVB_DIIS`](https://reksstudio.github.io/options/REKS_GVB_DIIS.md) bool | `true` | GVB-DIIS accelerator of the orbital optimization, in the formulation set by `reks_diis_formulation`. | §4 States: SI-SA-REKS(2,3) §13 The three engines §14 `REKS_GEMINAL_DELOC` §16 SCF |
-| [`REKS_DIIS_FORMULATION`](https://reksstudio.github.io/options/REKS_DIIS_FORMULATION.md) `CFM`\|`ORBITAL` | `ORBITAL` | GVB-DIIS formulation: extrapolation of the orbital-rotation generators κ, or of the composite multishell Fock matrix (`CFM`). | §13 `REKS_GVB_DIIS` · `REKS_GVB_LEVEL_SHIFT` §17 |
-| [`REKS_GVB_DIIS_START`](https://reksstudio.github.io/options/REKS_GVB_DIIS_START.md) int | `3` | First SCF iteration of GVB-DIIS; earlier iterations run the level-shifted burn-in or TRAH. | §13 The three engines · `REKS_DIIS_ACTIVATION` · `REKS_DIIS_CFM_ACTIVATION_GORB` |
-| [`REKS_DIIS_ACTIVATION`](https://reksstudio.github.io/options/REKS_DIIS_ACTIVATION.md) `ITERATION`\|`GRADIENT` | `ITERATION` | Criterion for `ORBITAL` GVB-DIIS to take over from the TRAH warm-up: the iteration count alone, or also the orbital gradient. | §13 The three engines · `REKS_DIIS_CFM_ACTIVATION_GORB` |
-| [`REKS_DIIS_CFM_ACTIVATION_GORB`](https://reksstudio.github.io/options/REKS_DIIS_CFM_ACTIVATION_GORB.md) double | `1e-3` | Orbital-gradient norm ‖g_orb‖\_F below which GVB-DIIS takes over from the TRAH warm-up. | §13 The three engines · `REKS_DIIS_ACTIVATION` |
-| [`REKS_GVB_ROBUST_VERDICT`](https://reksstudio.github.io/options/REKS_GVB_ROBUST_VERDICT.md) bool | `true` | Enables the post-hoc verdict that rewinds extrapolated GVB-DIIS steps whose orbital gradient grows. | |
+| [`REKS_USE_TRAH`](https://reksstudio.github.io/options/REKS_USE_TRAH.md) bool | `false` | Second-order orbital solver: trust-region Newton (TRAH) over all orbital rotations with relaxed FONs, in place of GVB-DIIS. | §9 Environment terms §11 `REKS_<L>_FON` §12 The three engines · `REKS_GVB_DIIS` §13 `REKS_GEMINAL_DELOC` §15 SCF §16 |
+| [`REKS_GVB_DIIS`](https://reksstudio.github.io/options/REKS_GVB_DIIS.md) bool | `true` | GVB-DIIS accelerator of the orbital optimization, in the formulation set by `reks_diis_formulation`. | §12 The three engines · `REKS_USE_TRAH` |
+| [`REKS_DIIS_FORMULATION`](https://reksstudio.github.io/options/REKS_DIIS_FORMULATION.md) `CFM`\|`ORBITAL` | `ORBITAL` | GVB-DIIS formulation: extrapolation of the orbital-rotation generators κ, or of the composite multishell Fock matrix (`CFM`). | §12 The three engines · `REKS_GVB_DIIS` · `REKS_GVB_LEVEL_SHIFT` §16 |
+| [`REKS_GVB_DIIS_START`](https://reksstudio.github.io/options/REKS_GVB_DIIS_START.md) int | `3` | First SCF iteration of GVB-DIIS; earlier iterations run the level-shifted burn-in. | §12 The three engines |
 | [`REKS_GVB_LEVEL_SHIFT`](https://reksstudio.github.io/options/REKS_GVB_LEVEL_SHIFT.md) double | `1.0` (CFM only) | Shell gap of the multishell Fock matrix in the `CFM` formulation of GVB-DIIS. | |
 
 ### Level shift {#level-shift}
@@ -125,31 +126,27 @@ Chapters 18–19 of the REKS Studio user manual
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| `REKS_DIIS_COND_ANGLE_FILTER` | `true` | Enables the angle filter with stale-drop that prunes near-dependent and stale GVB-DIIS error vectors. | §13 |
-| `REKS_DIIS_COND_ANGLE_CUTOFF` | `0.1` | Angle-filter cutoff c_s: smallest sine of the angle to the kept differences for a GVB-DIIS error vector to stay. | §13 |
-| `REKS_DIIS_COND_STALE_DELTA` | `1e-4` | Stale-drop threshold δ: GVB-DIIS error vectors with norm above the newest norm / √δ are dropped; 0 switches it off. | §13 |
+| `REKS_DIIS_COND_ANGLE_FILTER` | `true` | Enables the angle filter with stale-drop that prunes near-dependent and stale GVB-DIIS error vectors. | §12 |
+| `REKS_DIIS_COND_ANGLE_CUTOFF` | `0.1` | Angle-filter cutoff c_s: smallest sine of the angle to the kept differences for a GVB-DIIS error vector to stay. | §12 |
+| `REKS_DIIS_COND_STALE_DELTA` | `1e-4` | Stale-drop threshold δ: GVB-DIIS error vectors with norm above the newest norm / √δ are dropped; 0 switches it off. | §12 |
 | `REKS_DIIS_COND_KAPPA_BYPASS` | `1e9` | Condition number of the GVB-DIIS error matrix above which the SVD-conditioned solve replaces the plain bordered solve. | |
 | `REKS_DIIS_COND_SVD_RCOND` | `1e-8` | Relative singular-value cutoff of the SVD-conditioned GVB-DIIS solve. | |
-| `REKS_DIIS_COND_COEFF_NORM_MAX` | `1e3` | Bound c_max on the GVB-DIIS coefficient norm \|c\|², also used by the angle filter to drop near-duplicate error vectors. | §13 |
+| `REKS_DIIS_COND_COEFF_NORM_MAX` | `1e3` | Bound c_max on the GVB-DIIS coefficient norm \|c\|², also used by the angle filter to drop near-duplicate error vectors. | §12 |
 | `REKS_DIIS_COND_TIKHONOV` | `true` | Enables the Tikhonov ridge on the SVD-conditioned GVB-DIIS solve. | |
 | `REKS_DIIS_COND_TIKHONOV_SCALE` | `0.0` | Ridge magnitude of the Tikhonov-regularized GVB-DIIS SVD solve; 0 applies no ridge. | |
 
-### GVB-DIIS monitors / verdicts (expert) {#gvb-diis-monitors-verdicts-expert}
+### GVB-DIIS monitors (expert) {#gvb-diis-monitors-expert}
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| `REKS_DIIS_MON_VERDICT_RHO` | `1.5` | Verdict trip ratio: a GVB-DIIS step is rewound when ‖g_orb‖ exceeds this multiple of its maximum over the recent iterates. | §13 `REKS_GVB_ROBUST_VERDICT` |
-| `REKS_DIIS_MON_VERDICT_STREAK` | `3` | Consecutive verdict rewinds without a new best iterate before GVB-DIIS restarts from the best iterate. | |
-| `REKS_DIIS_MON_SUPPRESS_WINDOW` | `3` | Iterations after a GVB-DIIS rewind, restart or switch during which the verdict is suspended. | |
-| `REKS_DIIS_MON_NONMONOTONE_M` | `3` | Depth M of the nonmonotone references of the GVB-DIIS monitors: max ‖g_orb‖ and min E_SA over the last M iterates. | |
-| `REKS_GVB_GATE_STREAK` | `2` | Consecutive iterations meeting the energy and gradient thresholds before GVB-DIIS reports convergence. | §13 The three engines |
-| `REKS_DIIS_GUARD_LATCH_GRACE` | `3` | Consecutive iterations without the basin signal after which the GVB-DIIS outcome guard clears its basin latch. | |
-| `REKS_DIIS_GUARD_LANDING_TOLERANCE` | `1e-12` | Relative tolerance at which a GVB-DIIS rewind landing counts as a repeat (best E_SA and best ‖g_orb‖ reproduced). | |
+| `REKS_DIIS_MON_NONMONOTONE_M` | `3` | Depth M of the energy reference of the GVB-DIIS no-progress monitor: min E_SA over the last M iterations; 1 = monotone. | |
+| `REKS_GVB_GATE_STREAK` | `2` | Consecutive iterations meeting the energy and gradient thresholds before GVB-DIIS reports convergence. | §12 The three engines |
+| `REKS_DIIS_GUARD_LATCH_GRACE` | `3` | Consecutive iterations without a basin transition after which the GVB-DIIS basin-transition detector clears its latch. | |
 | `REKS_DIIS_MON_PROGRESS_EPS` | `1e-2` | Sufficient-decrease fraction ε: a GVB-DIIS iterate counts as progress only if ‖g_orb‖ ≤ (1 − ε) × best ‖g_orb‖. | |
-| `REKS_DIIS_FON_BRANCH_CUTOFF` | `0.1` | FON displacement from the best iterate at or above which the GVB-DIIS guard reads an energy drop as a basin transition. | |
-| `REKS_DIIS_RESTART_BUDGET` | `2` | GVB-DIIS monitor restarts without sufficient improvement allowed before the monitors stop and rewind once to the best iterate. | |
-| `REKS_DIIS_MON_CYCLE` | `true` | Enables the GVB-DIIS no-progress / step-cap monitor, which restarts from the best iterate. | |
-| `REKS_DIIS_MON_CYCLE_WINDOW` | `12` | Iterations without a new best ‖g_orb‖ before the GVB-DIIS cycle monitor restarts from the best iterate. | |
+| `REKS_DIIS_FON_BRANCH_CUTOFF` | `0.1` | Largest FON change from the best iterate at or above which an energy drop below it counts as a GVB-DIIS basin transition. | |
+| `REKS_DIIS_RESTART_BUDGET` | `2` | GVB-DIIS monitor restarts without sufficient improvement after which the monitor is silent until the best iterate improves. | |
+| `REKS_DIIS_MON_CYCLE` | `true` | Enables the GVB-DIIS no-progress / step-cap monitor, which restarts the base map at the current orbitals. | |
+| `REKS_DIIS_MON_CYCLE_WINDOW` | `12` | Iterations without an E_SA descent or a sufficient ‖g_orb‖ decrease before the GVB-DIIS cycle monitor restarts. | |
 | `REKS_DIIS_MON_CYCLE_CAP_STREAK` | `3` | Consecutive `ORBITAL` step-cap hits before the GVB-DIIS cycle monitor restarts. | |
 | `REKS_DIIS_ORB_BASE_MAP_DAMP` | `0.6` | Damping α of the `ORBITAL` GVB-DIIS Newton step from the re-anchored frame after a restart. | |
 
@@ -157,15 +154,16 @@ Chapters 18–19 of the REKS Studio user manual
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| [`REKS_GEMINAL_DELOC`](https://reksstudio.github.io/options/REKS_GEMINAL_DELOC.md) bool | `false` | After the SCF, rotates generation-0 pairs past the IPR midpoint to their IPR minimum and reconverges; kept if lower in E_SA. | §14 §15 `REKS_REPORT_LEVEL` §17 |
+| [`REKS_GEMINAL_DELOC`](https://reksstudio.github.io/options/REKS_GEMINAL_DELOC.md) bool | `false` | After the SCF, rotates generation-0 pairs past the IPR midpoint to their IPR minimum and reconverges; kept if lower in E_SA. | §9 `SI_REKS_ENV_STATE` §13 §14 `REKS_MOLDEN_FOR` §16 |
 
 ### Reporting {#reporting}
 
 | Option | Default | Meaning | Used in |
 | - | - | - | - |
-| [`REKS_REPORT_LEVEL`](https://reksstudio.github.io/options/REKS_REPORT_LEVEL.md) int (1–5) | `2` | Verbosity of the REKS output, 1–5: from the SCF trace and energetics up to per-iteration solver traces and intermediate matrices. | §2 SI Hamiltonian and overlap · Coupling damping below 100 % exact exchange §10 `REKS_CPREKS_CONV` §12 `REKS_<L>_FON` §13 §15 Print order · Run report §16 SCF · SI states · Unrelaxed state and transition properties · Relaxed properties and EKT §17 |
+| [`REKS_REPORT_LEVEL`](https://reksstudio.github.io/options/REKS_REPORT_LEVEL.md) int (1–5) | `2` | Verbosity of the REKS output, 1–5: from the SCF trace and energetics up to per-iteration solver traces and intermediate matrices. | §2 SI Hamiltonian and overlap · Coupling damping below 100 % exact exchange §7 `SI_REKS_DH` §9 `REKS_CPREKS_CONV` §11 `REKS_<L>_FON` §12 §14 Print order · Run report §15 SI states · Unrelaxed state and transition properties · Relaxed properties and EKT §16 |
+| [`REKS_MOLDEN_FOR`](https://reksstudio.github.io/options/REKS_MOLDEN_FOR.md) array | `NO` | Molden file families written with `MOLDEN_WRITE` besides the SA-REKS orbitals: natural, transition, difference, Dyson orbitals. | §14 Files §15 Unrelaxed state and transition properties · Relaxed properties and EKT |
 
-## 19. References {#references}
+## 18. References {#references}
 
 Method:
 
@@ -193,10 +191,21 @@ Method:
 * SSR (SI-SA-REKS): Huix-Rotllant, M.; Filatov, M.; Gozem, S.; Schapiro, I.; Olivucci, M.; Ferré, N. Assessment of density functional theory for describing the correlation effects on the ground and excited state potential energy surfaces of a retinal chromophore model. *J. Chem. Theory Comput.* **2013**, *9*, 3917–3932. [doi:10.1021/ct4003465](https://doi.org/10.1021/ct4003465)
 * Reference excitation energies (QUEST); References of the dissociation results (TBE of the vertical excitations of C₂H₄ and N₂ (paper text)): Véril, M.; Scemama, A.; Caffarel, M.; Lipparini, F.; Boggio-Pasqua, M.; Jacquemin, D.; Loos, P.-F. QUESTDB: A database of highly accurate excitation energies for the electronic structure community. *WIREs Comput. Mol. Sci.* **2021**, *11*, e1517. [doi:10.1002/wcms.1517](https://doi.org/10.1002/wcms.1517)
 * Geometries of the zethrenes results: Hu, P.; Lee, S.; Herng, T. S.; Aratani, N.; Gonçalves, T. P.; Qi, Q.; Shi, X.; Yamada, H.; Huang, K.-W.; Ding, J.; Kim, D.; Wu, J. Toward tetraradicaloid: The effect of fusion mode on radical character and chemical reactivity. *J. Am. Chem. Soc.* **2016**, *138*, 1065–1077. [doi:10.1021/jacs.5b12532](https://doi.org/10.1021/jacs.5b12532)
-* Every REKS run (catalog generator and engine); (6,6) active space, or SI on a sector 2S > 0 (primary source): Komarov, K.; Filatov, M.; Min, S. K. Automated Symbolic Derivation Enables Scalable Ensemble DFT for Strongly Correlated Molecules and Materials. *ChemRxiv* **2026**. [doi:10.26434/chemrxiv.15008475/v1](https://doi.org/10.26434/chemrxiv.15008475/v1)
+* Every REKS run (catalog generator and engine); (6,6) active space, or SI on a sector 2S > 0 (primary source): Komarov, K.; Filatov, M.; Min, S. K. Automated Symbolic Derivation Enables Scalable Ensemble DFT for Strongly Correlated Molecules and Materials. *ChemRxiv* **2026**. [doi:10.26434/chemrxiv.15008475/v2](https://doi.org/10.26434/chemrxiv.15008475/v2)
+* Every REKS run (REKS Studio module of Psi4): Komarov, K.; Filatov, M.; Min, S. K. REKS Studio: A Unified Framework for Ground and Excited States of Strongly Correlated Systems Enabled by Automated Symbolic Derivation of Ensemble DFT (REKS/SSR) Methods. *ChemRxiv* **2026**. [doi:10.26434/chemrxiv.15013232/v1](https://doi.org/10.26434/chemrxiv.15013232/v1)
 * BH\&HLYP functional (half-and-half mixing; the reference Libxc gives for HYB_GGA_XC_BHANDHLYP): Becke, A. D. A new mixing of Hartree–Fock and local density-functional theories. *J. Chem. Phys.* **1993**, *98*, 1372–1377. [doi:10.1063/1.464304](https://doi.org/10.1063/1.464304)
 * BH\&HLYP functional (B88 exchange): Becke, A. D. Density-functional exchange-energy approximation with correct asymptotic behavior. *Phys. Rev. A* **1988**, *38*, 3098–3100. [doi:10.1103/PhysRevA.38.3098](https://doi.org/10.1103/PhysRevA.38.3098)
 * BH\&HLYP functional (LYP correlation): Lee, C.; Yang, W.; Parr, R. G. Development of the Colle-Salvetti correlation-energy formula into a functional of the electron density. *Phys. Rev. B* **1988**, *37*, 785–789. [doi:10.1103/PhysRevB.37.785](https://doi.org/10.1103/PhysRevB.37.785)
+* M08-SO functional: Zhao, Y.; Truhlar, D. G. Exploring the limit of accuracy of the global hybrid meta density functional for main-group thermochemistry, kinetics, and noncovalent interactions. *J. Chem. Theory Comput.* **2008**, *4*, 1849–1868. [doi:10.1021/ct800246v](https://doi.org/10.1021/ct800246v)
+* ωB97X functional: Chai, J.-D.; Head-Gordon, M. Systematic optimization of long-range corrected hybrid density functionals. *J. Chem. Phys.* **2008**, *128*, 084106. [doi:10.1063/1.2834918](https://doi.org/10.1063/1.2834918)
+* Correlation-consistent basis sets (cc-pVXZ, H, B–Ne): Dunning, T. H., Jr. Gaussian basis sets for use in correlated molecular calculations. I. The atoms boron through neon and hydrogen. *J. Chem. Phys.* **1989**, *90*, 1007–1023. [doi:10.1063/1.456153](https://doi.org/10.1063/1.456153)
+* Correlation-consistent basis sets (diffuse functions, aug-): Kendall, R. A.; Dunning, T. H., Jr.; Harrison, R. J. Electron affinities of the first-row atoms revisited. Systematic basis sets and wave functions. *J. Chem. Phys.* **1992**, *96*, 6796–6806. [doi:10.1063/1.462569](https://doi.org/10.1063/1.462569)
+* Correlation-consistent basis sets (Al–Ar): Woon, D. E.; Dunning, T. H., Jr. Gaussian basis sets for use in correlated molecular calculations. III. The atoms aluminum through argon. *J. Chem. Phys.* **1993**, *98*, 1358–1371. [doi:10.1063/1.464303](https://doi.org/10.1063/1.464303)
+* Density fitting of J and K (JKFIT auxiliary basis sets): Weigend, F. A fully direct RI-HF algorithm: Implementation, optimised auxiliary basis sets, demonstration of accuracy and efficiency. *Phys. Chem. Chem. Phys.* **2002**, *4*, 4285–4291. [doi:10.1039/b204199p](https://doi.org/10.1039/b204199p)
+* SG-1 grid: Gill, P. M. W.; Johnson, B. G.; Pople, J. A. A standard grid for density functional calculations. *Chem. Phys. Lett.* **1993**, *209*, 506–512. [doi:10.1016/0009-2614(93)80125-9](https://doi.org/10.1016/0009-2614\(93\)80125-9)
+* Reference excitation energies (QUEST) (QUEST3): Loos, P.-F.; Lipparini, F.; Boggio-Pasqua, M.; Scemama, A.; Jacquemin, D. A mountaineering strategy to excited states: Highly accurate energies and benchmarks for medium sized molecules. *J. Chem. Theory Comput.* **2020**, *16*, 1711–1741. [doi:10.1021/acs.jctc.9b01216](https://doi.org/10.1021/acs.jctc.9b01216)
+* Reference excitation energies (QUEST) (QUEST6): Loos, P.-F.; Comin, M.; Blase, X.; Jacquemin, D. Reference energies for intramolecular charge-transfer excitations. *J. Chem. Theory Comput.* **2021**, *17*, 3666–3686. [doi:10.1021/acs.jctc.1c00226](https://doi.org/10.1021/acs.jctc.1c00226)
+* Reference excitation energies (QUEST) (QUEST7): Loos, P.-F.; Jacquemin, D. A mountaineering strategy to excited states: Highly accurate energies and benchmarks for bicyclic systems. *J. Phys. Chem. A* **2021**, *125*, 10174–10188. [doi:10.1021/acs.jpca.1c08524](https://doi.org/10.1021/acs.jpca.1c08524)
 
 Properties:
 
@@ -209,7 +218,7 @@ Properties:
 * References of the dissociation results (basis-set sensitivity of DFT (paper text)): Bursch, M.; Mewes, J.-M.; Hansen, A.; Grimme, S. Best-practice DFT protocols for basic molecular computational chemistry. *Angew. Chem. Int. Ed.* **2022**, *61*, e202205735. [doi:10.1002/anie.202205735](https://doi.org/10.1002/anie.202205735)
 * References of the dissociation results (C₂ bonding (paper text)): Shaik, S.; Rzepa, H. S.; Hoffmann, R. One molecule, two atoms, three views, four bonds?. *Angew. Chem. Int. Ed.* **2013**, *52*, 3020–3033. [doi:10.1002/anie.201208206](https://doi.org/10.1002/anie.201208206)
 * References of the dissociation results (Table III: C₂ X, a, A, B, HCI extrapolated to FCI, frozen core, cc-pV5Z): Holmes, A. A.; Umrigar, C. J.; Sharma, S. Excited states using semistochastic heat-bath configuration interaction. *J. Chem. Phys.* **2017**, *147*, 164111. [doi:10.1063/1.4998614](https://doi.org/10.1063/1.4998614)
-* Geometries of the large-molecules results (TNS); Experiment and models of the large-molecules results (TNS: IETS on Au(111) and models): Hieulle, J.; Castro, S.; Friedrich, N.; Vegliante, A.; Romero Lara, F.; Sanz, S.; Rey, D.; Corso, M.; Frederiksen, T.; Pascual, J. I.; Peña, D. On-surface synthesis and collective spin excitations of a triangulene-based nanostar. *Angew. Chem. Int. Ed.* **2021**, *60*, 25224–25229. [doi:10.1002/anie.202108301](https://doi.org/10.1002/anie.202108301)
+* References of the dissociation results (Table 1: C₂ states formed from two C(³P) atoms, X, a, A, B among them): Babb, J. F.; Smyth, R. T.; McLaughlin, B. M. Dicarbon formation in collisions of two carbon atoms. *Astrophys. J.* **2019**, *876*, 38. [doi:10.3847/1538-4357/ab1088](https://doi.org/10.3847/1538-4357/ab1088)
 * Geometries of the large-molecules results (TTR); Experiment and models of the large-molecules results (TTR: IETS on Au(111) and models): Song, S.; Pinar Solé, A.; Matěj, A.; Li, G.; Stetsovych, O.; Soler, D.; Yang, H.; Telychko, M.; Li, J.; Kumar, M.; Chen, Q.; Edalatmanesh, S.; Brabec, J.; Veis, L.; Wu, J.; Jelinek, P.; Lu, J. Highly entangled polyradical nanographene with coexisting strong correlation and topological frustration. *Nat. Chem.* **2024**, *16*, 938–944. [doi:10.1038/s41557-024-01453-9](https://doi.org/10.1038/s41557-024-01453-9)
 * Mayer bond index: Mayer, I. Charge, bond order and valence in the ab initio SCF theory. *Chem. Phys. Lett.* **1983**, *97*, 270–274. [doi:10.1016/0009-2614(83)80005-0](https://doi.org/10.1016/0009-2614\(83\)80005-0)
 * Odd and unpaired electrons (N_D, N_U, N_U,nl) (N_D): Takatsuka, K.; Fueno, T.; Yamaguchi, K. Distribution of odd electrons in ground-state molecules. *Theor. Chim. Acta* **1978**, *48*, 175–183. [doi:10.1007/BF00549017](https://doi.org/10.1007/BF00549017)
@@ -234,9 +243,7 @@ Solvers:
 * GVB-DIIS solvers (multishell Fock extrapolation): Muller, R. P.; Langlois, J.-M.; Ringnalda, M. N.; Friesner, R. A.; Goddard, W. A. A generalized direct inversion in the iterative subspace approach for generalized valence bond wave functions. *J. Chem. Phys.* **1994**, *100*, 1226–1235. [doi:10.1063/1.466653](https://doi.org/10.1063/1.466653)
 * GVB-DIIS solvers (orbital-rotation DIIS): Ionova, I. V.; Carter, E. A. Orbital-based direct inversion in the iterative subspace for the generalized valence bond method. *J. Chem. Phys.* **1995**, *102*, 1251–1256. [doi:10.1063/1.468912](https://doi.org/10.1063/1.468912)
 * GVB-DIIS solvers (r-GDIIS extension): Sethio, D.; Azzopardi, E.; Fdez. Galván, I.; Lindh, R. A story of three levels of sophistication in SCF/KS-DFT orbital optimization procedures. *J. Phys. Chem. A* **2024**, *128*, 2472–2486. [doi:10.1021/acs.jpca.3c07647](https://doi.org/10.1021/acs.jpca.3c07647)
-* Trust-region solver (TRAH) (Ch. 4 and 11): Nocedal, J.; Wright, S. J. *Numerical Optimization*, 2nd ed.; Springer: New York, 2006. ISBN 978-0-387-30303-1.
-* Trust-region solver (TRAH): Baker, J. An algorithm for the location of transition states. *J. Comput. Chem.* **1986**, *7*, 385–395. [doi:10.1002/jcc.540070402](https://doi.org/10.1002/jcc.540070402)
-* Trust-region solver (TRAH): Cerjan, C. J.; Miller, W. H. On finding transition states. *J. Chem. Phys.* **1981**, *75*, 2800–2806. [doi:10.1063/1.442352](https://doi.org/10.1063/1.442352)
+* Trust-region solver (TRAH): Conn, A. R.; Gould, N. I. M.; Toint, P. L. *Trust-Region Methods*; SIAM: Philadelphia, 2000. [doi:10.1137/1.9780898719857](https://doi.org/10.1137/1.9780898719857)
 * Trust-region solver (TRAH): Helmich-Paris, B. A trust-region augmented Hessian implementation for restricted and unrestricted Hartree–Fock and Kohn–Sham methods. *J. Chem. Phys.* **2021**, *154*, 164104. [doi:10.1063/5.0040798](https://doi.org/10.1063/5.0040798)
 * Trust-region solver (TRAH) (state-averaged form): Helmich-Paris, B. A trust-region augmented Hessian implementation for state-specific and state-averaged CASSCF wave functions. *J. Chem. Phys.* **2022**, *156*, 204104. [doi:10.1063/5.0090447](https://doi.org/10.1063/5.0090447)
 
@@ -281,7 +288,6 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 
 ### B {#index-b}
 
-* [Bond and lone pair: REKS(4,5), REKS(4,6)](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-two-pairs)
 * [`Bond indices (unrelaxed state density matrix) [MAYER_INDICES, WIBERG_LOWDIN_INDICES]`](https://reksstudio.github.io/manual/properties/index.md#bond-indices)
 * [Bond indices of the relaxed density](https://reksstudio.github.io/manual/properties/index.md#relaxed-bond-indices)
 * [Bond indices of the states (unrelaxed)](https://reksstudio.github.io/manual/properties/index.md#bond-indices)
@@ -291,9 +297,8 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 
 * [Cartesian multipole moments of order l ≥ 3](https://reksstudio.github.io/manual/properties/index.md#multipoles)
 * [Cassette order](https://reksstudio.github.io/manual/setup/index.md#cassette-order)
-* [Catalog](#catalog)
 * [Check the optimization](https://reksstudio.github.io/manual/dynamics/index.md#check-optimization)
-* Check the solution [First Calculation](https://reksstudio.github.io/manual/first-calculation/index.md#check-solution)[Wide Geminals](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-check)
+* [Check the solution](https://reksstudio.github.io/manual/first-calculation/index.md#check-solution)
 * [Check the trajectory](https://reksstudio.github.io/manual/dynamics/index.md#check-trajectory)
 * [Chirgwin–Coulson weights](https://reksstudio.github.io/manual/concepts/index.md#cc-weights)
 * [Choose the pairs](https://reksstudio.github.io/manual/first-calculation/index.md#choose-pairs)
@@ -305,6 +310,7 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 * [`Coupled-perturbed REKS (CP-REKS, Z-vector) solver`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md)
 * [Coupling damping below 100 % exact exchange](https://reksstudio.github.io/manual/concepts/index.md#coupling-damping)
 * [Coupling Δ and factor f](https://reksstudio.github.io/manual/concepts/index.md#coupling)
+* [`CP-REKS: SCF convergence error of the target energies`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md)
 * [`CURRENT DIPOLE`](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties)
 * `CURRENT ENERGY` [Output and properties: SA-REKS ensemble energy and configuration energies](https://reksstudio.github.io/manual/properties/index.md#sa-energy)[Output and properties: Nuclear gradients of SSR states](https://reksstudio.github.io/manual/properties/index.md#state-gradient)
 * `CURRENT GRADIENT` [Output and properties: Nuclear gradients of SSR states](https://reksstudio.github.io/manual/properties/index.md#state-gradient)[Output and properties: Nuclear gradient of the SA-REKS ensemble](https://reksstudio.github.io/manual/properties/index.md#sa-gradient)
@@ -323,6 +329,8 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 * [EKT ionization energies, pole strengths and Dyson orbitals of SI states](https://reksstudio.github.io/manual/properties/index.md#ekt-states)
 * [`Energetics`](https://reksstudio.github.io/manual/properties/index.md#sa-energy)
 * [Ensemble Kohn–Sham reference and FONs](https://reksstudio.github.io/manual/concepts/index.md#ensemble-fons)
+* [Environment](#environment)
+* [Environment terms](https://reksstudio.github.io/manual/setup/index.md#environment-terms)
 * [`Exciton descriptors [EXCITON]`](https://reksstudio.github.io/manual/properties/index.md#exciton)
 * [Exciton descriptors, hole and electron populations, natural difference orbitals](https://reksstudio.github.io/manual/properties/index.md#exciton)
 * [Expert stabilizers](https://reksstudio.github.io/manual/run-control/index.md#expert-stabilizers)
@@ -351,13 +359,11 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 ### G {#index-g}
 
 * Geminal Delocalization [Run control](https://reksstudio.github.io/manual/run-control/index.md#geminal-deloc)[Reference](#geminal-delocalization)
-* [Geminal of width w](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-pps)
 * [Geminals](https://reksstudio.github.io/manual/concepts/index.md#geminals)
 * [Geometry optimization](https://reksstudio.github.io/manual/dynamics/index.md#geometry-optimization)
 * [Ghost states and a collapsed SI spectrum](https://reksstudio.github.io/manual/diagnose/index.md#diag-ghost-states)
 * [`Gradient of S1`](https://reksstudio.github.io/manual/properties/index.md#state-gradient)
 * [`Gradient request`](https://reksstudio.github.io/options/SI_REKS_GRAD.md)
-* [Gradients](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-gradients)
 * Gradients and couplings [Input](https://reksstudio.github.io/manual/setup/index.md#gradients-couplings)[Reference](#gradients-and-couplings)
 * [Gradients and couplings against finite differences](https://reksstudio.github.io/manual/dynamics/index.md#grad-fd)
 * [Gradients, NAC, conical intersections](https://reksstudio.github.io/manual/properties/index.md#gradients-nac-conical-intersections)
@@ -365,8 +371,7 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 * [`GUESS_ACTIVE_WINDOW`](https://reksstudio.github.io/options/GUESS_ACTIVE_WINDOW.md)
 * [Guesses and Restarts](https://reksstudio.github.io/manual/run-control/index.md#guesses)
 * [GVB-DIIS conditioning chain (expert)](#gvb-diis-conditioning-chain-expert)
-* [GVB-DIIS convergence quality](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
-* [GVB-DIIS monitors / verdicts (expert)](#gvb-diis-monitors-verdicts-expert)
+* [GVB-DIIS monitors (expert)](#gvb-diis-monitors-expert)
 
 ### H {#index-h}
 
@@ -385,13 +390,13 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 
 * Level shift [Run control](https://reksstudio.github.io/manual/run-control/index.md#level-shift)[Reference](#level-shift)
 * [`LEVEL_SHIFT_ADAPT`](https://reksstudio.github.io/options/LEVEL_SHIFT_ADAPT.md)
-* [Lone pair: REKS(2,3)](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-lone-pair)
 
 ### M {#index-m}
 
 * [Magnetic transition moments and rotatory strengths](https://reksstudio.github.io/manual/properties/index.md#transition-magnetic)
 * [Microstate](https://reksstudio.github.io/manual/concepts/index.md#microstate)
 * [Minimal input](https://reksstudio.github.io/manual/index.md#minimal-input)
+* [`Molden files [MOLDEN_WRITE, REKS_MOLDEN_FOR]`](https://reksstudio.github.io/options/REKS_MOLDEN_FOR.md)
 
 ### N {#index-n}
 
@@ -442,54 +447,23 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 * [Reading the Output](https://reksstudio.github.io/manual/properties/index.md#reading-output)
 * [References](#references)
 * [`REKS`](https://reksstudio.github.io/options/REKS.md)
-* [`REKS <L>_FON`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
-* [`REKS <L>_FON K=<e>`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
-* [`REKS <L>_FON META`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
-* [`REKS <L>_FON META K=<e>`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
-* [`REKS <L>_ROOT SIGNS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
-* [`REKS <L>_ROOT SIGNS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
-* [`REKS C PATH B K=<e>`](https://reksstudio.github.io/manual/properties/index.md#si-orbitals)
-* [`REKS DYSON ORBITALS AO`](https://reksstudio.github.io/manual/properties/index.md#ekt-ensemble)
-* [`REKS DYSON ORBITALS MO`](https://reksstudio.github.io/manual/properties/index.md#ekt-ensemble)
-* [`REKS EKT IONIZATION ENERGIES`](https://reksstudio.github.io/manual/properties/index.md#ekt-ensemble)
-* [`REKS EKT NATURAL OCCUPATIONS`](https://reksstudio.github.io/manual/properties/index.md#ekt-ensemble)
-* [`REKS EKT POLE STRENGTHS`](https://reksstudio.github.io/manual/properties/index.md#ekt-ensemble)
-* [`REKS FON`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
-* [`REKS FON K=<e>`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
-* [`REKS FON META`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
-* [`REKS FON META K=<e>`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
-* [`REKS G`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
-* [`REKS GATE RMS`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
+* [`REKS ACTIVE ELECTRONS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
+* [`REKS ACTIVE ORBITALS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
 * [`REKS Geminal Delocalization`](https://reksstudio.github.io/options/REKS_GEMINAL_DELOC.md)
-* [`REKS GORB FRO`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
-* [`REKS HEISENBERG J`](https://reksstudio.github.io/manual/properties/index.md#spin-state-energetics)
-* [`REKS HEISENBERG J SPINS`](https://reksstudio.github.io/manual/properties/index.md#spin-state-energetics)
-* [`REKS N ACTIVE ELECTRONS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
-* [`REKS N ACTIVE ORBITALS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
-* [`REKS N SECTORS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
-* [`REKS NCORE K=<e>`](https://reksstudio.github.io/manual/properties/index.md#si-orbitals)
-* [`REKS QUALITY BASIN FIRES`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
-* [`REKS QUALITY GORB FRO`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
-* [`REKS QUALITY GORB RMS`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
-* [`REKS QUALITY GRAZING`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
-* [`REKS QUALITY LANDINGS`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
-* [`REKS QUALITY MAX RUNG`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
-* [`REKS QUALITY VERDICT TRIPS`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
-* [`REKS ROOT SIGNS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
-* [`REKS ROOT SIGNS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
-* [`REKS SA_WEIGHTS`](https://reksstudio.github.io/manual/properties/index.md#sa-energy)
-* [`REKS SECTOR <s> …`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
-* [`REKS SECTOR <s> EKT ...`](https://reksstudio.github.io/manual/properties/index.md#ekt-ensemble)
+* [`REKS INACTIVE ORBITALS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
+* [`REKS ORBITAL GRADIENT NORM`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
+* [`REKS ORBITAL GRADIENT RMS`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
+* [`REKS PAIRING SCHEME`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
+* [`REKS SPIN SECTORS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
 * [`REKS Studio`](https://reksstudio.github.io/manual/properties/index.md#run-report)
 * [`REKS Studio setup`](https://reksstudio.github.io/manual/properties/index.md#run-report)
-* [`REKS TARGET STATE ENERGY`](https://reksstudio.github.io/manual/properties/index.md#state-gradient)
-* [`REKS W_PPS`](https://reksstudio.github.io/manual/properties/index.md#sa-energy)
+* [`REKS TRAH POINTS`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
+* [`REKS TRAH PRODUCTS`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
+* [`REKS TRAH REJECTED POINTS`](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
 * [REKS\_\<L>\_FON](https://reksstudio.github.io/options/REKS_N_FON.md)
 * [`REKS_CI_TOPOGRAPHY_GAP`](https://reksstudio.github.io/options/REKS_CI_TOPOGRAPHY_GAP.md)
 * [`REKS_CPREKS_CONV`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md)
 * [`REKS_CPREKS_MAXITER`](https://reksstudio.github.io/options/REKS_CPREKS_MAXITER.md)
-* [`REKS_DIIS_ACTIVATION`](https://reksstudio.github.io/options/REKS_DIIS_ACTIVATION.md)
-* [`REKS_DIIS_CFM_ACTIVATION_GORB`](https://reksstudio.github.io/options/REKS_DIIS_CFM_ACTIVATION_GORB.md)
 * [`REKS_DIIS_COND_ANGLE_CUTOFF`](#gvb-diis-conditioning-chain-expert)
 * [`REKS_DIIS_COND_ANGLE_FILTER`](#gvb-diis-conditioning-chain-expert)
 * [`REKS_DIIS_COND_COEFF_NORM_MAX`](#gvb-diis-conditioning-chain-expert)
@@ -498,37 +472,34 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 * [`REKS_DIIS_COND_SVD_RCOND`](#gvb-diis-conditioning-chain-expert)
 * [`REKS_DIIS_COND_TIKHONOV`](#gvb-diis-conditioning-chain-expert)
 * [`REKS_DIIS_COND_TIKHONOV_SCALE`](#gvb-diis-conditioning-chain-expert)
-* [`REKS_DIIS_FON_BRANCH_CUTOFF`](#gvb-diis-monitors-verdicts-expert)
+* [`REKS_DIIS_FON_BRANCH_CUTOFF`](#gvb-diis-monitors-expert)
 * [`REKS_DIIS_FORMULATION`](https://reksstudio.github.io/options/REKS_DIIS_FORMULATION.md)
-* [`REKS_DIIS_GUARD_LANDING_TOLERANCE`](#gvb-diis-monitors-verdicts-expert)
-* [`REKS_DIIS_GUARD_LATCH_GRACE`](#gvb-diis-monitors-verdicts-expert)
-* [`REKS_DIIS_MON_CYCLE`](#gvb-diis-monitors-verdicts-expert)
-* [`REKS_DIIS_MON_CYCLE_CAP_STREAK`](#gvb-diis-monitors-verdicts-expert)
-* [`REKS_DIIS_MON_CYCLE_WINDOW`](#gvb-diis-monitors-verdicts-expert)
-* [`REKS_DIIS_MON_NONMONOTONE_M`](#gvb-diis-monitors-verdicts-expert)
-* [`REKS_DIIS_MON_PROGRESS_EPS`](#gvb-diis-monitors-verdicts-expert)
-* [`REKS_DIIS_MON_SUPPRESS_WINDOW`](#gvb-diis-monitors-verdicts-expert)
-* [`REKS_DIIS_MON_VERDICT_RHO`](#gvb-diis-monitors-verdicts-expert)
-* [`REKS_DIIS_MON_VERDICT_STREAK`](#gvb-diis-monitors-verdicts-expert)
-* [`REKS_DIIS_ORB_BASE_MAP_DAMP`](#gvb-diis-monitors-verdicts-expert)
-* [`REKS_DIIS_RESTART_BUDGET`](#gvb-diis-monitors-verdicts-expert)
+* [`REKS_DIIS_GUARD_LATCH_GRACE`](#gvb-diis-monitors-expert)
+* [`REKS_DIIS_MON_CYCLE`](#gvb-diis-monitors-expert)
+* [`REKS_DIIS_MON_CYCLE_CAP_STREAK`](#gvb-diis-monitors-expert)
+* [`REKS_DIIS_MON_CYCLE_WINDOW`](#gvb-diis-monitors-expert)
+* [`REKS_DIIS_MON_NONMONOTONE_M`](#gvb-diis-monitors-expert)
+* [`REKS_DIIS_MON_PROGRESS_EPS`](#gvb-diis-monitors-expert)
+* [`REKS_DIIS_ORB_BASE_MAP_DAMP`](#gvb-diis-monitors-expert)
+* [`REKS_DIIS_RESTART_BUDGET`](#gvb-diis-monitors-expert)
 * [`REKS_EKT`](https://reksstudio.github.io/options/REKS_EKT.md)
 * [`REKS_EKT_OCC_TOL`](https://reksstudio.github.io/options/REKS_EKT_OCC_TOL.md)
 * [`REKS_FON_INTERP_DELTA`](https://reksstudio.github.io/options/REKS_FON_INTERP_DELTA.md)
-* [`REKS_FON_MICRO_BOUND_MARGIN`](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)
 * [`REKS_FON_MICRO_BOUNDARY_SKIN`](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)
 * [`REKS_FON_MICRO_CONVERGENCE`](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)
 * [`REKS_FON_MICRO_LS_MAXITER`](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)
 * [`REKS_FON_MICRO_MIN_EIGENVALUE`](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)
 * [`REKS_FON_MICRO_NR_MAXITER`](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)
+* [`REKS_FON_MIN`](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)
 * [`REKS_GEMINAL_DELOC`](https://reksstudio.github.io/options/REKS_GEMINAL_DELOC.md)
-* [`REKS_GEMINAL_WIDTHS`](https://reksstudio.github.io/options/REKS_GEMINAL_WIDTHS.md)
 * [`REKS_GRAD_DEGEN_TOL`](https://reksstudio.github.io/options/REKS_GRAD_DEGEN_TOL.md)
+* [`REKS_GRAD_FD_FALLBACK`](https://reksstudio.github.io/options/REKS_GRAD_FD_FALLBACK.md)
 * [`REKS_GVB_DIIS`](https://reksstudio.github.io/options/REKS_GVB_DIIS.md)
 * [`REKS_GVB_DIIS_START`](https://reksstudio.github.io/options/REKS_GVB_DIIS_START.md)
-* [`REKS_GVB_GATE_STREAK`](#gvb-diis-monitors-verdicts-expert)
+* [`REKS_GVB_GATE_STREAK`](#gvb-diis-monitors-expert)
 * [`REKS_GVB_LEVEL_SHIFT`](https://reksstudio.github.io/options/REKS_GVB_LEVEL_SHIFT.md)
-* [`REKS_GVB_ROBUST_VERDICT`](https://reksstudio.github.io/options/REKS_GVB_ROBUST_VERDICT.md)
+* [`REKS_HESS_FD`](https://reksstudio.github.io/options/REKS_HESS_FD.md)
+* [`REKS_MOLDEN_FOR`](https://reksstudio.github.io/options/REKS_MOLDEN_FOR.md)
 * [`REKS_N_FON`](https://reksstudio.github.io/options/REKS_N_FON.md)
 * [`REKS_REPORT_LEVEL`](https://reksstudio.github.io/options/REKS_REPORT_LEVEL.md)
 * [`REKS_SA_2SPIN`](https://reksstudio.github.io/options/SA_REKS_2SPIN.md)
@@ -544,7 +515,7 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 * [Relaxed properties and EKT](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties-and-ekt)
 * [Report level](https://reksstudio.github.io/manual/properties/index.md#report-level)
 * [Reporting](#reporting)
-* [Required and rejected settings](https://reksstudio.github.io/manual/index.md#required-and-rejected-settings)
+* [Required and rejected settings](https://reksstudio.github.io/manual/index.md#required-settings)
 * [Requirements](https://reksstudio.github.io/manual/dynamics/index.md#dyn-requirements)
 * [Restart mechanism](https://reksstudio.github.io/manual/run-control/index.md#restart)
 * [`Returned gradient`](https://reksstudio.github.io/manual/properties/index.md#state-gradient)
@@ -559,11 +530,26 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 * [`SA_REKS_CONFIGS`](https://reksstudio.github.io/options/SA_REKS_CONFIGS.md)
 * [`SA_REKS_EXTRA`](https://reksstudio.github.io/options/SA_REKS_EXTRA.md)
 * [`SA_REKS_WEIGHTS`](https://reksstudio.github.io/options/SA_REKS_WEIGHTS.md)
+* [`SA-REKS <L> FON`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
+* [`SA-REKS <L> FON GEMINALS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
+* [`SA-REKS <L> FON ROOT SIGNS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
+* [`SA-REKS DYSON ORBITALS (IN SPIN SECTOR <2S>)`](https://reksstudio.github.io/manual/properties/index.md#ekt-ensemble)
+* [`SA-REKS EKT IONIZATION ENERGIES`](https://reksstudio.github.io/manual/properties/index.md#ekt-ensemble)
+* [`SA-REKS EKT NATURAL OCCUPATIONS`](https://reksstudio.github.io/manual/properties/index.md#ekt-ensemble)
+* [`SA-REKS EKT POLE STRENGTHS`](https://reksstudio.github.io/manual/properties/index.md#ekt-ensemble)
 * [`SA-REKS energy decomposition`](https://reksstudio.github.io/manual/properties/index.md#sa-energy)
 * [SA-REKS ensemble and weights](https://reksstudio.github.io/manual/concepts/index.md#sa-ensemble)
 * [SA-REKS ensemble energy and configuration energies](https://reksstudio.github.io/manual/properties/index.md#sa-energy)
+* [`SA-REKS FON`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
+* [`SA-REKS FON GEMINALS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
+* [`SA-REKS FON ROOT SIGNS`](https://reksstudio.github.io/manual/properties/index.md#sa-fons)
+* [`SA-REKS MO DYSON ORBITALS (IN SPIN SECTOR <2S>)`](https://reksstudio.github.io/manual/properties/index.md#ekt-ensemble)
+* [`SA-REKS ORBITALS`](https://reksstudio.github.io/manual/properties/index.md#si-orbitals)
+* [`SA-REKS TOTAL ENERGY`](https://reksstudio.github.io/manual/properties/index.md#sa-energy)
+* [`SA-REKS WEIGHTS`](https://reksstudio.github.io/manual/properties/index.md#sa-energy)
 * [Scans](https://reksstudio.github.io/manual/first-calculation/index.md#first-scans)
 * [SCF](https://reksstudio.github.io/manual/properties/index.md#scf)
+* [SCF convergence](https://reksstudio.github.io/manual/properties/index.md#convergence-quality)
 * [SCF Convergence Engines](https://reksstudio.github.io/manual/run-control/index.md#scf-engines)
 * [SCF converges instantly to a wrong energy after a restart](https://reksstudio.github.io/manual/diagnose/index.md#diag-wrong-window)
 * [SCF hits MAXITER or continues unconverged](https://reksstudio.github.io/manual/diagnose/index.md#diag-maxiter)
@@ -585,12 +571,15 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 * [`SI_REKS_ANALYSIS_CHANGE_MIN`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS_CHANGE_MIN.md)
 * [`SI_REKS_CONFIGS`](https://reksstudio.github.io/options/SI_REKS_CONFIGS.md)
 * [`SI_REKS_DAVIDSON_R_CONVERGENCE`](https://reksstudio.github.io/options/SI_REKS_DAVIDSON_R_CONVERGENCE.md)
-* [`SI_REKS_FON_BOUND_MARGIN`](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)
+* [`SI_REKS_DH`](https://reksstudio.github.io/options/SI_REKS_DH.md)
+* [`SI_REKS_DH_ROOTS`](https://reksstudio.github.io/options/SI_REKS_DH_ROOTS.md)
+* [`SI_REKS_DH_SOURCE`](https://reksstudio.github.io/options/SI_REKS_DH_SOURCE.md)
+* [`SI_REKS_ENV_STATE`](https://reksstudio.github.io/options/SI_REKS_ENV_STATE.md)
 * [`SI_REKS_GRAD`](https://reksstudio.github.io/options/SI_REKS_GRAD.md)
 * [`SI_REKS_NAC`](https://reksstudio.github.io/options/SI_REKS_NAC.md)
 * [`SI_REKS_OVERLAP_CUTOFF`](https://reksstudio.github.io/options/SI_REKS_OVERLAP_CUTOFF.md)
-* [`SI_REKS_PRINT_STATES`](https://reksstudio.github.io/options/SI_REKS_PRINT_STATES.md)
 * [`SI_REKS_PROPERTY_FOR`](https://reksstudio.github.io/options/SI_REKS_PROPERTY_FOR.md)
+* [`SI_REKS_REPORT_STATES`](https://reksstudio.github.io/options/SI_REKS_REPORT_STATES.md)
 * [`SI_REKS_SOLVER`](https://reksstudio.github.io/options/SI_REKS_SOLVER.md)
 * [`SI_REKS_STORE_STATES`](https://reksstudio.github.io/options/SI_REKS_STORE_STATES.md)
 * [SI-only FONs](https://reksstudio.github.io/manual/concepts/index.md#si-only-fons)
@@ -602,84 +591,105 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 * [Spin-polarized configurations](https://reksstudio.github.io/manual/concepts/index.md#sps-configurations)
 * [`Spin-state energetics`](https://reksstudio.github.io/manual/properties/index.md#spin-state-energetics)
 * [Spin-state gaps and Heisenberg J](https://reksstudio.github.io/manual/properties/index.md#spin-state-energetics)
-* [`SSR 1-RDM ACTIVE STATE=<k> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#active-rdm)
-* [`SSR 1-RDM ADIABATIC K=<e>`](https://reksstudio.github.io/manual/properties/index.md#active-rdm)
-* [`SSR 1-RDM DIABATIC SPARSE K=<e>`](https://reksstudio.github.io/manual/properties/index.md#active-rdm)
-* [`SSR ACTIVE ORBITALS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
-* [`SSR CASSETTE 2S K=<e>`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
-* [`SSR CASSETTE SECTOR K=<e>`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
-* [`SSR CI G <I> <J> CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#ci-topography)
-* [`SSR CI H <I> <J> CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#ci-topography)
-* [`SSR CI TOPOGRAPHY <I> <J> CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#ci-topography)
-* [`SSR COEFFICIENTS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#ssr-composition)
-* [`SSR CT FRAGMENT DESCRIPTORS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#fragment-ct)
-* [`SSR CT FRAGMENT HOLE POPULATIONS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#fragment-ct)
-* [`SSR CT FRAGMENT PARTICLE POPULATIONS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#fragment-ct)
-* [`SSR CT OMEGA ATOMS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#exciton)
-* [`SSR DIFFERENCE DENSITY EIGENVALUES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#exciton)
-* [`SSR DIFFERENCE DIPOLES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#permanent-dipole)
-* [`SSR DYSON ORBITALS AO ROOT <r> CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#ekt-states)
-* [`SSR DYSON ORBITALS MO ROOT <r> CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#ekt-states)
+* [`SSR <2^l>-POLES`](https://reksstudio.github.io/manual/properties/index.md#multipoles)
+* [`SSR <L> FON`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
+* [`SSR <L> FON GEMINALS`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
+* [`SSR <L> FON ROOT SIGNS`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
+* [`SSR 32-POLES`](https://reksstudio.github.io/manual/properties/index.md#multipoles)
+* [`SSR ACTIVE 1-RDMS (IN CASSETTE <e>)`](https://reksstudio.github.io/manual/properties/index.md#active-rdm)
+* [`SSR ACTIVE ORBITALS`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
+* [`SSR CASSETTE 2S`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
+* [`SSR CASSETTES`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
+* [`SSR CONFIGURATION 1-RDMS SPARSE (IN CASSETTE <e>)`](https://reksstudio.github.io/manual/properties/index.md#active-rdm)
+* [`SSR CONFIGURATION COEFFICIENTS (IN CASSETTE <e>)`](https://reksstudio.github.io/manual/properties/index.md#ssr-composition)
+* [`SSR CONFIGURATION DRESSING (IN CASSETTE <e>)`](https://reksstudio.github.io/manual/properties/index.md#si-matrices)
+* [`SSR CONFIGURATION HAMILTONIAN (IN CASSETTE <e>)`](https://reksstudio.github.io/manual/properties/index.md#si-matrices)
+* [`SSR CONFIGURATION OVERLAP SPARSE (IN CASSETTE <e>)`](https://reksstudio.github.io/manual/properties/index.md#si-matrices)
+* [`SSR CT FRAGMENT DESCRIPTORS`](https://reksstudio.github.io/manual/properties/index.md#fragment-ct)
+* [`SSR CT FRAGMENT HOLE POPULATIONS (IN CASSETTE <e>)`](https://reksstudio.github.io/manual/properties/index.md#fragment-ct)
+* [`SSR CT FRAGMENT PARTICLE POPULATIONS (IN CASSETTE <e>)`](https://reksstudio.github.io/manual/properties/index.md#fragment-ct)
+* [`SSR CT OMEGA ATOMS (IN CASSETTE <e>)`](https://reksstudio.github.io/manual/properties/index.md#exciton)
+* [`SSR DIFFERENCE DENSITY EIGENVALUES`](https://reksstudio.github.io/manual/properties/index.md#exciton)
 * [SSR eigenvectors and Chirgwin–Coulson weights](https://reksstudio.github.io/manual/properties/index.md#ssr-composition)
-* [`SSR EKT IONIZATION ENERGIES ROOT <r> CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#ekt-states)
-* [`SSR EKT NATURAL OCCUPATIONS ROOT <r> CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#ekt-states)
-* [`SSR EKT POLE STRENGTHS ROOT <r> CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#ekt-states)
-* [`SSR ENERGIES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
-* [`SSR EXCITON DESCRIPTORS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#exciton)
-* [`SSR EXCITON HOLE POPULATIONS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#exciton)
-* [`SSR EXCITON PARTICLE POPULATIONS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#exciton)
-* [`SSR FCD LOWDIN COUPLINGS <F> <G> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#fragment-couplings)
-* [`SSR FCD MULLIKEN COUPLINGS <F> <G> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#fragment-couplings)
-* [`SSR FED COUPLINGS <F> <G> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#fragment-couplings)
-* [`SSR FSD COUPLINGS <F> <G> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#fragment-couplings)
-* [`SSR HAMILTONIAN K=<e>`](https://reksstudio.github.io/manual/properties/index.md#si-matrices)
-* [`SSR LOWDIN CHARGES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#atomic-charges)
-* [`SSR LOWDIN SPINS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#atomic-spins)
-* [`SSR MAGNETIC TRANSITION DIPOLES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#transition-magnetic)
-* [`SSR MAYER INDICES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#bond-indices)
-* [`SSR MULLIKEN CHARGES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#atomic-charges)
-* [`SSR MULLIKEN SPINS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#atomic-spins)
-* [`SSR MULTIPOLES L=<l> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#multipoles)
-* [`SSR NAC <I> <J> CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#nac)
-* [`SSR NAC MODEL <I> <J> CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#nac)
-* [`SSR NAC RESIDUAL <I> <J> CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#nac)
-* [`SSR NATURAL OCCUPATIONS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#natural-orbitals)
-* [`SSR NATURAL ORBITALS ACTIVE STATE=<k> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#natural-orbitals)
-* [`SSR NATURAL ORBITALS AO STATE=<k> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#natural-orbitals)
-* [`SSR NDO AO ROOT <I> -> ROOT <J> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#exciton)
-* [`SSR NTO HOLES AO ROOT <I> -> ROOT <J> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#nto)
-* [`SSR NTO PARTICLES AO ROOT <I> -> ROOT <J> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#nto)
-* [`SSR NTO WEIGHTS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#nto)
-* [`SSR OSCILLATOR STRENGTHS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#transition-dipole)
-* [`SSR OSCILLATOR STRENGTHS VELOCITY K=<e>`](https://reksstudio.github.io/manual/properties/index.md#transition-velocity)
-* [`SSR OVERLAP SPARSE K=<e>`](https://reksstudio.github.io/manual/properties/index.md#si-matrices)
-* [`SSR PERMANENT DIPOLES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#permanent-dipole)
-* [`SSR QUADRUPOLES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#quadrupole)
-* [`SSR RADICAL INDICES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#radical-character)
-* [`SSR ROOT <I> GRADIENT CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#nac)
-* [`SSR ROOT <J> GRADIENT CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#nac)
-* [`SSR ROOT <r> GRADIENT CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#state-gradient)
-* [`SSR ROOT <r> RELAXED DENSITY CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties)
-* [`SSR ROOT <r> RELAXED DIPOLE CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties)
-* [`SSR ROOT <r> RELAXED LOWDIN CHARGES CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties)
-* [`SSR ROOT <r> RELAXED MAYER INDICES CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#relaxed-bond-indices)
-* [`SSR ROOT <r> RELAXED MULLIKEN CHARGES CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties)
-* [`SSR ROOT <r> RELAXED QUADRUPOLES CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties)
-* [`SSR ROOT <r> RELAXED WIBERG LOWDIN INDICES CASSETTE <e>`](https://reksstudio.github.io/manual/properties/index.md#relaxed-bond-indices)
-* [`SSR ROTATORY STRENGTHS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#transition-magnetic)
-* [`SSR SI LIST`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
-* [`SSR SPIN 1-RDM ACTIVE STATE=<k> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#active-rdm)
+* [`SSR ELECTRIC TRANSITION DIPOLE MOMENTS (LEN)`](https://reksstudio.github.io/manual/properties/index.md#transition-dipole)
+* [`SSR ELECTRIC TRANSITION DIPOLE MOMENTS (VEL)`](https://reksstudio.github.io/manual/properties/index.md#transition-velocity)
+* [`SSR EXCITON DESCRIPTORS`](https://reksstudio.github.io/manual/properties/index.md#exciton)
+* [`SSR EXCITON HOLE POPULATIONS (IN CASSETTE <e>)`](https://reksstudio.github.io/manual/properties/index.md#exciton)
+* [`SSR EXCITON PARTICLE POPULATIONS (IN CASSETTE <e>)`](https://reksstudio.github.io/manual/properties/index.md#exciton)
+* [`SSR FCD LOWDIN COUPLINGS (FRAGMENTS <F> <G>)`](https://reksstudio.github.io/manual/properties/index.md#fragment-couplings)
+* [`SSR FCD MULLIKEN COUPLINGS (FRAGMENTS <F> <G>)`](https://reksstudio.github.io/manual/properties/index.md#fragment-couplings)
+* [`SSR FED COUPLINGS (FRAGMENTS <F> <G>)`](https://reksstudio.github.io/manual/properties/index.md#fragment-couplings)
+* [`SSR FON`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
+* [`SSR FON GEMINALS`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
+* [`SSR FON ROOT SIGNS`](https://reksstudio.github.io/manual/properties/index.md#si-fons)
+* [`SSR FSD COUPLINGS (FRAGMENTS <F> <G>)`](https://reksstudio.github.io/manual/properties/index.md#fragment-couplings)
+* [`SSR HEISENBERG J`](https://reksstudio.github.io/manual/properties/index.md#spin-state-energetics)
+* [`SSR HEISENBERG J SPIN SECTORS`](https://reksstudio.github.io/manual/properties/index.md#spin-state-energetics)
+* [`SSR HEXADECAPOLES`](https://reksstudio.github.io/manual/properties/index.md#multipoles)
+* [`SSR MAGNETIC TRANSITION DIPOLE MOMENTS`](https://reksstudio.github.io/manual/properties/index.md#transition-magnetic)
+* [`SSR NTO WEIGHTS`](https://reksstudio.github.io/manual/properties/index.md#nto)
+* [`SSR OCTUPOLES`](https://reksstudio.github.io/manual/properties/index.md#multipoles)
+* [`SSR OSCILLATOR STRENGTHS (LEN)`](https://reksstudio.github.io/manual/properties/index.md#transition-dipole)
+* [`SSR OSCILLATOR STRENGTHS (VEL)`](https://reksstudio.github.io/manual/properties/index.md#transition-velocity)
+* [`SSR QUADRUPOLES`](https://reksstudio.github.io/manual/properties/index.md#quadrupole)
+* [`SSR ROOT <I> -> ROOT <J> BRANCHING PLANE G`](https://reksstudio.github.io/manual/properties/index.md#ci-topography)
+* [`SSR ROOT <I> -> ROOT <J> BRANCHING PLANE H`](https://reksstudio.github.io/manual/properties/index.md#ci-topography)
+* [`SSR ROOT <I> -> ROOT <J> CONICAL INTERSECTION TOPOGRAPHY`](https://reksstudio.github.io/manual/properties/index.md#ci-topography)
+* [`SSR ROOT <I> -> ROOT <J> NONADIABATIC COUPLING`](https://reksstudio.github.io/manual/properties/index.md#nac)
+* [`SSR ROOT <I> (IN CASSETTE <e>) -> ROOT <J> (IN CASSETTE <e>) NDO`](https://reksstudio.github.io/manual/properties/index.md#exciton)
+* [`SSR ROOT <I> (IN CASSETTE <e>) -> ROOT <J> (IN CASSETTE <e>) NTO HOLES`](https://reksstudio.github.io/manual/properties/index.md#nto)
+* [`SSR ROOT <I> (IN CASSETTE <e>) -> ROOT <J> (IN CASSETTE <e>) NTO PARTICLES`](https://reksstudio.github.io/manual/properties/index.md#nto)
+* [`SSR ROOT <I> TOTAL GRADIENT`](https://reksstudio.github.io/manual/properties/index.md#nac)
+* [`SSR ROOT <J> TOTAL GRADIENT`](https://reksstudio.github.io/manual/properties/index.md#nac)
+* [`SSR ROOT <n> (IN CASSETTE <e>) ACTIVE NATURAL ORBITALS`](https://reksstudio.github.io/manual/properties/index.md#natural-orbitals)
+* [`SSR ROOT <n> (IN CASSETTE <e>) ACTIVE SPIN 1-RDM`](https://reksstudio.github.io/manual/properties/index.md#active-rdm)
+* [`SSR ROOT <n> (IN CASSETTE <e>) DYSON ORBITALS`](https://reksstudio.github.io/manual/properties/index.md#ekt-states)
+* [`SSR ROOT <n> (IN CASSETTE <e>) LOWDIN SPINS`](https://reksstudio.github.io/manual/properties/index.md#atomic-spins)
+* [`SSR ROOT <n> (IN CASSETTE <e>) MO DYSON ORBITALS`](https://reksstudio.github.io/manual/properties/index.md#ekt-states)
+* [`SSR ROOT <n> (IN CASSETTE <e>) MULLIKEN SPINS`](https://reksstudio.github.io/manual/properties/index.md#atomic-spins)
+* [`SSR ROOT <n> (IN CASSETTE <e>) NATURAL ORBITALS`](https://reksstudio.github.io/manual/properties/index.md#natural-orbitals)
+* [`SSR ROOT <n> (IN CASSETTE <e>) RELAXED DENSITY`](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties)
+* [`SSR ROOT <n> DIPOLE`](https://reksstudio.github.io/manual/properties/index.md#permanent-dipole)
+* [`SSR ROOT <n> EKT IONIZATION ENERGIES`](https://reksstudio.github.io/manual/properties/index.md#ekt-states)
+* [`SSR ROOT <n> EKT NATURAL OCCUPATIONS`](https://reksstudio.github.io/manual/properties/index.md#ekt-states)
+* [`SSR ROOT <n> EKT POLE STRENGTHS`](https://reksstudio.github.io/manual/properties/index.md#ekt-states)
+* [`SSR ROOT <n> LOWDIN CHARGES`](https://reksstudio.github.io/manual/properties/index.md#atomic-charges)
+* [`SSR ROOT <n> MAYER INDICES`](https://reksstudio.github.io/manual/properties/index.md#bond-indices)
+* [`SSR ROOT <n> MULLIKEN CHARGES`](https://reksstudio.github.io/manual/properties/index.md#atomic-charges)
+* [`SSR ROOT <n> NATURAL OCCUPATIONS`](https://reksstudio.github.io/manual/properties/index.md#natural-orbitals)
+* [`SSR ROOT <n> RADICAL INDICES`](https://reksstudio.github.io/manual/properties/index.md#radical-character)
+* [`SSR ROOT <n> RELAXED DIPOLE`](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties)
+* [`SSR ROOT <n> RELAXED LOWDIN CHARGES`](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties)
+* [`SSR ROOT <n> RELAXED MAYER INDICES`](https://reksstudio.github.io/manual/properties/index.md#relaxed-bond-indices)
+* [`SSR ROOT <n> RELAXED MULLIKEN CHARGES`](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties)
+* [`SSR ROOT <n> RELAXED QUADRUPOLES`](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties)
+* [`SSR ROOT <n> RELAXED WIBERG LOWDIN INDICES`](https://reksstudio.github.io/manual/properties/index.md#relaxed-bond-indices)
+* [`SSR ROOT <n> TOTAL ENERGY`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
+* [`SSR ROOT <n> TOTAL GRADIENT`](https://reksstudio.github.io/manual/properties/index.md#state-gradient)
+* [`SSR ROOT <n> UNPAIRED ATOMIC POPULATIONS`](https://reksstudio.github.io/manual/properties/index.md#radical-character)
+* [`SSR ROOT <n> WIBERG LOWDIN INDICES`](https://reksstudio.github.io/manual/properties/index.md#bond-indices)
+* [`SSR ROOT 0 -> ROOT <n> ELECTRIC TRANSITION DIPOLE MOMENT (LEN)`](https://reksstudio.github.io/manual/properties/index.md#transition-dipole)
+* [`SSR ROOT 0 -> ROOT <n> ELECTRIC TRANSITION DIPOLE MOMENT (VEL)`](https://reksstudio.github.io/manual/properties/index.md#transition-velocity)
+* [`SSR ROOT 0 -> ROOT <n> EXCITATION ENERGY`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
+* [`SSR ROOT 0 -> ROOT <n> MAGNETIC TRANSITION DIPOLE MOMENT`](https://reksstudio.github.io/manual/properties/index.md#transition-magnetic)
+* [`SSR ROOT 0 -> ROOT <n> OSCILLATOR STRENGTH (LEN)`](https://reksstudio.github.io/manual/properties/index.md#transition-dipole)
+* [`SSR ROOT 0 -> ROOT <n> OSCILLATOR STRENGTH (VEL)`](https://reksstudio.github.io/manual/properties/index.md#transition-velocity)
+* [`SSR ROOT 0 -> ROOT <n> ROTATORY STRENGTH (LEN)`](https://reksstudio.github.io/manual/properties/index.md#transition-magnetic)
+* [`SSR ROOT 0 -> ROOT <n> ROTATORY STRENGTH (VEL)`](https://reksstudio.github.io/manual/properties/index.md#transition-magnetic)
+* [`SSR ROOT 0 -> ROOT <n> TRANSITION LOWDIN CHARGES`](https://reksstudio.github.io/manual/properties/index.md#transition-charges)
+* [`SSR ROOT 0 -> ROOT <n> TRANSITION MULLIKEN CHARGES`](https://reksstudio.github.io/manual/properties/index.md#transition-charges)
+* [`SSR ROTATORY STRENGTHS (LEN)`](https://reksstudio.github.io/manual/properties/index.md#transition-magnetic)
+* [`SSR ROTATORY STRENGTHS (VEL)`](https://reksstudio.github.io/manual/properties/index.md#transition-magnetic)
 * [SSR state energies](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
-* [`SSR STORED STATES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
-* [`SSR TRACELESS QUADRUPOLES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#quadrupole)
-* [`SSR TRANSITION DIPOLES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#transition-dipole)
-* [`SSR TRANSITION LOWDIN CHARGES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#transition-charges)
-* [`SSR TRANSITION MULLIKEN CHARGES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#transition-charges)
-* [`SSR TRANSITION MULTIPOLES L=<l> K=<e>`](https://reksstudio.github.io/manual/properties/index.md#multipoles)
-* [`SSR TRANSITION QUADRUPOLES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#transition-second-moments)
-* [`SSR UNPAIRED ATOMIC POPULATIONS K=<e>`](https://reksstudio.github.io/manual/properties/index.md#radical-character)
-* [`SSR VELOCITY TRANSITION DIPOLES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#transition-velocity)
-* [`SSR WIBERG LOWDIN INDICES K=<e>`](https://reksstudio.github.io/manual/properties/index.md#bond-indices)
+* [`SSR STORED STATES`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
+* [`SSR TOTAL ENERGIES`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
+* [`SSR TRACELESS QUADRUPOLES`](https://reksstudio.github.io/manual/properties/index.md#quadrupole)
+* [`SSR TRANSITION <2^l>-POLES`](https://reksstudio.github.io/manual/properties/index.md#multipoles)
+* [`SSR TRANSITION HEXADECAPOLES`](https://reksstudio.github.io/manual/properties/index.md#multipoles)
+* [`SSR TRANSITION LOWDIN CHARGES`](https://reksstudio.github.io/manual/properties/index.md#transition-charges)
+* [`SSR TRANSITION MULLIKEN CHARGES`](https://reksstudio.github.io/manual/properties/index.md#transition-charges)
+* [`SSR TRANSITION OCTUPOLES`](https://reksstudio.github.io/manual/properties/index.md#multipoles)
+* [`SSR TRANSITION QUADRUPOLES`](https://reksstudio.github.io/manual/properties/index.md#transition-second-moments)
 * [Start](https://reksstudio.github.io/manual/index.md#overview)
 * [Start REKS](https://reksstudio.github.io/manual/first-calculation/index.md#start-reks)
 * [`State analysis [PROPERTIES]`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS.md)
@@ -689,7 +699,6 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 * [State labels](https://reksstudio.github.io/manual/setup/index.md#state-labels)
 * State properties [Input](https://reksstudio.github.io/manual/setup/index.md#state-properties)[Reference](#state-properties)
 * [`State summary [SUMMARY]`](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)
-* [States: SI-SA-REKS(2,3)](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-states)
 * [Summary](https://reksstudio.github.io/manual/properties/index.md#summary)
 * [`Summary of the energy phase`](https://reksstudio.github.io/manual/properties/index.md#files)
 * [Surface hopping](https://reksstudio.github.io/manual/dynamics/index.md#surface-hopping)
@@ -721,5 +730,4 @@ What to cite for a calculation: [Documentation, Cite](https://reksstudio.github.
 ### W {#index-w}
 
 * [Which active space?](https://reksstudio.github.io/manual/first-calculation/index.md#which-active-space)
-* [Wide Geminals](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-geminals)
-* Worked inputs [Start](https://reksstudio.github.io/manual/index.md#worked-inputs)[First Calculation](https://reksstudio.github.io/manual/first-calculation/index.md#first-inputs)[Wide Geminals](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-inputs)[Optimization and Dynamics](https://reksstudio.github.io/manual/dynamics/index.md#dynamics-inputs)
+* Worked inputs [Start](https://reksstudio.github.io/manual/index.md#worked-inputs)[First Calculation](https://reksstudio.github.io/manual/first-calculation/index.md#first-inputs)[Optimization and Dynamics](https://reksstudio.github.io/manual/dynamics/index.md#dynamics-inputs)

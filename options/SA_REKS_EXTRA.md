@@ -2,9 +2,9 @@
 
 HTML: <https://reksstudio.github.io/manual/setup/#sa_reks_extra>
 
-Chapter: [8. SA Pool and SI Cassettes](https://reksstudio.github.io/manual/setup/index.md#selecting)
+Chapter: [7. SA Pool and SI Cassettes](https://reksstudio.github.io/manual/setup/index.md#selecting)
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -26,8 +26,8 @@ Alias: `REKS_SA_EXTRA`
     Cat  Config       SA weight  Definition
    --------------------------------------------------------
       0  PPS1          0.250000  A[Phi_0(a,d) * Phi_0(b,c)]
-      1  OSS1          0.250000  A[Phi_1(a,d) * Phi_0(b,c)]
-      2  OSS2          0.250000  A[Phi_0(a,d) * Phi_1(b,c)]
+      2  OSS1          0.250000  A[Phi_1(a,d) * Phi_0(b,c)]
+      3  OSS2          0.250000  A[Phi_0(a,d) * Phi_1(b,c)]
          Extra1        0.250000  A[|a,b,c,d|]
    --------------------------------------------------------
                  sum = 1.000000

@@ -32,4 +32,4 @@ else:
                       "si_reks_nac": [[[0, 1]]]})     # coupling of S0 and S1
     g, wfn = psi4.gradient("bhhlyp", return_wfn=True, restart_file="first_c2h4_90_gradient_rks.wfn.npy")
     print("S1 gradient:\n", g.np)
-    print("NAC S0/S1:\n", wfn.array_variable("SSR NAC 0 1 CASSETTE 0").np)
+    print("NAC S0/S1:\n", wfn.array_variable("SSR ROOT 0 -> ROOT 1 NONADIABATIC COUPLING").np)

@@ -2,13 +2,15 @@
 
 HTML: <https://reksstudio.github.io/main/results/quest/quest3-imidazole/>
 
-Psi4 commit of these outputs: ddc2f581c (kk/reks.v42). Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 commit of these outputs: baff8fb12 (kk/reks.v42). Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
 # imidazole
 
 QUEST3: SSR vertical excitation energies of every active space against the TBE; BH\&HLYP / M08-SO / ωB97X; aug-cc-pVTZ.
+
+S1, S2, T1, T2: order in the TBE list of QUEST3.
 
 [S1](#s1) · [S2](#s2) · [T1](#t1) · [T2](#t2) · [Orbitals](#orbitals)
 
@@ -19,361 +21,675 @@ Computed geometry: explicit hydrogens, no bond orders.
 * C
 * H
 * N
-* O
-* S
 
 ## States by active space
 
-Δ = E<sub>SSR</sub> − E<sub>TBE</sub>. Bold: the value used on the QUEST page. –: the state is not matched at this active space.
+Δ = E<sub>SSR</sub> − E<sub>TBE</sub>. Bold: the best agreement with the TBE. Active space: link to the orbitals of the calculation. Character: excitation class of the state (R: Rydberg).
 
 ### S1 {#s1}
 
-TBE: A′′ 6.50 eV
+TBE: A′′ 5.71 eV
 
-| Functional | Active space | SSR / eV | Δ / eV | SSR irrep |
-| - | - | - | - | - |
-| BH\&HLYP | (2,2) | – | – | – |
-| | **(4,4)** | **6.912** | **+0.412** | A′′ |
-| | (6,6) | 6.756 | +0.256 | A′′ |
-| | (8,8) | 5.965 | −0.535 | A′′ |
-| M08-SO | (2,2) | – | – | – |
-| | (4,4) | 6.995 | +0.495 | A′′ |
-| | (6,6) | 6.899 | +0.399 | A′′ |
-| | **(8,8)** | **6.189** | **−0.311** | A′′ |
-| ωB97X | (2,2) | – | – | – |
-| | (4,4) | 7.030 | +0.530 | A′′ |
-| | (6,6) | 7.374 | +0.874 | A′′ |
-| | **(8,8)** | **6.404** | **−0.096** | A′′ |
+| Functional | Active space | SSR / eV | Δ / eV | SSR irrep | Character |
+| - | - | - | - | - | - |
+| BH\&HLYP | [(2,2)](#bh-22-s1) | 5.299 | −0.411 | A′′ | π→R |
+| | [**(4,4)**](#bh-44) | **5.687** | **−0.023** | A′′ | π→R |
+| | [(6,6)](#bh-66) | 6.745 | +1.035 | A′′ | π→R |
+| | [(8,8)](#bh-88) | 5.767 | +0.057 | A′′ | π→R |
+| M08-SO | [(2,2)](#m08-22-s1) | 5.485 | −0.225 | A′′ | π→R |
+| | [**(4,4)**](#m08-44) | **5.704** | **−0.006** | A′′ | π→R |
+| | [(6,6)](#m08-66) | 6.966 | +1.256 | A′′ | π→R |
+| | [(8,8)](#m08-88) | 6.166 | +0.456 | A′′ | π→R |
+| ωB97X | [**(2,2)**](#wb-22) | **5.636** | **−0.074** | A′′ | π→R |
+| | [(4,4)](#wb-44) | 5.890 | +0.180 | A′′ | π→R |
+| | [(6,6)](#wb-66) | 7.350 | +1.640 | A′′ | π→R |
+| | [(8,8)](#wb-88) | 6.408 | +0.698 | A′′ | π→R |
 
 ### S2 {#s2}
 
 TBE: A′ 6.41 eV
 
-| Functional | Active space | SSR / eV | Δ / eV | SSR irrep |
-| - | - | - | - | - |
-| BH\&HLYP | (2,2) | 6.619 | +0.209 | A′ |
-| | **(4,4)** | **6.404** | **−0.006** | A′ |
-| | (6,6) | 6.543 | +0.133 | A′ |
-| | (8,8) | 6.744 | +0.334 | A′ |
-| M08-SO | **(2,2)** | **6.395** | **−0.015** | A′ |
-| | (4,4) | 6.238 | −0.172 | A′ |
-| | (6,6) | 6.495 | +0.085 | A′ |
-| | (8,8) | 6.589 | +0.179 | A′ |
-| ωB97X | (2,2) | 6.670 | +0.260 | A′ |
-| | (4,4) | 6.350 | −0.060 | A′ |
-| | **(6,6)** | **6.413** | **+0.004** | A′ |
-| | (8,8) | 6.626 | +0.216 | A′ |
+| Functional | Active space | SSR / eV | Δ / eV | SSR irrep | Character |
+| - | - | - | - | - | - |
+| BH\&HLYP | [(2,2)](#bh-22) | 6.619 | +0.209 | A′ | π→π<sup>\*</sup> |
+| | [**(4,4)**](#bh-44-s2) | **6.400** | **−0.010** | A′ | π→π<sup>\*</sup> |
+| | [(6,6)](#bh-66) | 6.543 | +0.133 | A′ | π→π<sup>\*</sup> |
+| | [(8,8)](#bh-88-s2) | 6.737 | +0.327 | A′ | π→π<sup>\*</sup> |
+| M08-SO | [**(2,2)**](#m08-22) | **6.395** | **−0.015** | A′ | π→π<sup>\*</sup> |
+| | [(4,4)](#m08-44-s2) | 6.249 | −0.161 | A′ | π→π<sup>\*</sup> |
+| | [(6,6)](#m08-66) | 6.443 | +0.033 | A′ | π→π<sup>\*</sup> |
+| | [(8,8)](#m08-88) | 6.597 | +0.187 | A′ | π→π<sup>\*</sup> |
+| ωB97X | [(2,2)](#wb-22-s2) | 6.670 | +0.260 | A′ | π→π<sup>\*</sup> |
+| | [(4,4)](#wb-44-s2) | 6.341 | −0.069 | A′ | π→π<sup>\*</sup> |
+| | [**(6,6)**](#wb-66) | **6.392** | **−0.018** | A′ | π→π<sup>\*</sup> |
+| | [(8,8)](#wb-88) | 6.621 | +0.211 | A′ | π→π<sup>\*</sup> |
 
 ### T1 {#t1}
 
 TBE: A′ 4.73 eV
 
-| Functional | Active space | SSR / eV | Δ / eV | SSR irrep |
-| - | - | - | - | - |
-| BH\&HLYP | **(2,2)** | **4.729** | **−0.002** | A′ |
-| | (4,4) | 4.834 | +0.104 | A′ |
-| | (6,6) | 4.821 | +0.091 | A′ |
-| | (8,8) | 4.853 | +0.123 | A′ |
-| M08-SO | **(2,2)** | **4.889** | **+0.159** | A′ |
-| | (4,4) | 5.000 | +0.270 | A′ |
-| | (6,6) | 5.012 | +0.282 | A′ |
-| | (8,8) | 5.039 | +0.309 | A′ |
-| ωB97X | **(2,2)** | **4.840** | **+0.110** | A′ |
-| | (4,4) | 4.968 | +0.238 | A′ |
-| | (6,6) | 4.996 | +0.266 | A′ |
-| | (8,8) | 5.047 | +0.317 | A′ |
+| Functional | Active space | SSR / eV | Δ / eV | SSR irrep | Character |
+| - | - | - | - | - | - |
+| BH\&HLYP | [**(2,2)**](#bh-22) | **4.729** | **−0.002** | A′ | π→π<sup>\*</sup> |
+| | [(4,4)](#bh-44-t1) | 4.835 | +0.105 | A′ | π→π<sup>\*</sup> |
+| | [(6,6)](#bh-66) | 4.819 | +0.089 | A′ | π→π<sup>\*</sup> |
+| | [(8,8)](#bh-88) | 4.745 | +0.014 | A′ | π→π<sup>\*</sup> |
+| M08-SO | [**(2,2)**](#m08-22-t1) | **4.804** | **+0.074** | A′ | π→π<sup>\*</sup> |
+| | [(4,4)](#m08-44-t1) | 4.999 | +0.269 | A′ | π→π<sup>\*</sup> |
+| | [(6,6)](#m08-66) | 5.009 | +0.279 | A′ | π→π<sup>\*</sup> |
+| | [(8,8)](#m08-88) | 5.044 | +0.314 | A′ | π→π<sup>\*</sup> |
+| ωB97X | [**(2,2)**](#wb-22-t1) | **4.752** | **+0.022** | A′ | π→π<sup>\*</sup> |
+| | [(4,4)](#wb-44-t1) | 4.967 | +0.237 | A′ | π→π<sup>\*</sup> |
+| | [(6,6)](#wb-66) | 4.998 | +0.268 | A′ | π→π<sup>\*</sup> |
+| | [(8,8)](#wb-88) | 5.053 | +0.323 | A′ | π→π<sup>\*</sup> |
 
 ### T2 {#t2}
 
-TBE: A′′ 6.31 eV
+TBE: A′′ 5.66 eV
 
-| Functional | Active space | SSR / eV | Δ / eV | SSR irrep |
-| - | - | - | - | - |
-| BH\&HLYP | (2,2) | – | – | – |
-| | **(4,4)** | **6.256** | **−0.054** | A′′ |
-| | (6,6) | 6.723 | +0.413 | A′′ |
-| | (8,8) | 5.944 | −0.366 | A′′ |
-| M08-SO | (2,2) | – | – | – |
-| | **(4,4)** | **6.465** | **+0.155** | A′′ |
-| | (6,6) | 6.867 | +0.557 | A′′ |
-| | (8,8) | 6.088 | −0.222 | A′′ |
-| ωB97X | (2,2) | – | – | – |
-| | **(4,4)** | **6.404** | **+0.094** | A′′ |
-| | (6,6) | 7.377 | +1.067 | A′′ |
-| | (8,8) | 6.459 | +0.149 | A′′ |
-
-Irreps: TBE in the molecular point group, SSR in an abelian subgroup (the calculations run without symmetry, C<sub>1</sub>). <sup>a</sup> SSR irrep differs from the TBE irrep; the two are consistent with the correlation tables D<sub>6h</sub> → D<sub>2h</sub>, D<sub>3h</sub> → C<sub>2v</sub>, C<sub>∞v</sub> → C<sub>2v</sub>, D<sub>∞h</sub> → D<sub>2h</sub>. <sup>m</sup> no irrep assigned to the SSR state (–).
+| Functional | Active space | SSR / eV | Δ / eV | SSR irrep | Character |
+| - | - | - | - | - | - |
+| BH\&HLYP | [(2,2)](#bh-22-s1) | 5.284 | −0.376 | A′′ | π→R |
+| | [**(4,4)**](#bh-44) | **5.666** | **+0.006** | A′′ | π→R |
+| | [(6,6)](#bh-66) | 6.714 | +1.054 | A′′ | π→R |
+| | [(8,8)](#bh-88) | 5.748 | +0.088 | A′′ | π→R |
+| M08-SO | [(2,2)](#m08-22-s1) | 5.448 | −0.212 | A′′ | π→R |
+| | [**(4,4)**](#m08-44) | **5.666** | **+0.006** | A′′ | π→R |
+| | [(6,6)](#m08-66) | 6.939 | +1.279 | A′′ | π→R |
+| | [(8,8)](#m08-88) | 6.105 | +0.445 | A′′ | π→R |
+| ωB97X | [**(2,2)**](#wb-22) | **5.654** | **−0.006** | A′′ | π→R |
+| | [(4,4)](#wb-44) | 5.908 | +0.248 | A′′ | π→R |
+| | [(6,6)](#wb-66) | 7.366 | +1.706 | A′′ | π→R |
+| | [(8,8)](#wb-88) | 6.455 | +0.795 | A′′ | π→R |
 
 ## Active orbitals
 
-SA-REKS orbitals of the calculations in the table, slice 0.6 Å above the molecular plane; blue + / copper −. One column per pair of pairing scheme 0: antibonding orbital above, bonding orbital below; slot, MO, FON, ε / E<sub>h</sub>.
+SA-REKS orbitals of the calculations in the tables, slice 0.6 Å above the molecular plane; the frame widens with the orbital. Blue + / copper −; contours 0.03, 0.06, 0.12 a<sub>0</sub><sup>−3/2</sup>, orbitals marked <sup>f</sup>: 0.01, 0.02, 0.04; N coloured as in the drawing. One column per pair of pairing scheme 0: the weakly occupied orbital above, the strongly occupied one below; slot, MO, FON, ε / E<sub>h</sub>; π, σ: antisymmetric, symmetric with respect to the molecular plane.
 
-Functional
+Caption: the states taken from the calculation, bold where the value is used on the QUEST page; SA: its state-averaged ensemble, equal weights unless given. The all-α determinant is part of the average in every calculation. Input: geometry, options and ensemble; the file of start orbitals it reads is not on this site.
 
-\[x] BH\&HLYP \[ ] M08-SO \[ ] ωB97X
+Terms: [SA ensemble](https://reksstudio.github.io/manual/concepts/index.md#sa-ensemble) · [configurations PPS, OSS](https://reksstudio.github.io/manual/setup/index.md#catalog) · [FON](https://reksstudio.github.io/manual/concepts/index.md#ensemble-fons) · [pairing scheme, slots](https://reksstudio.github.io/manual/concepts/index.md#pairing-scheme).
 
-BH\&HLYP, (2,2)
+* [BH\&HLYP](#qt-bh)
+* [M08-SO](#qt-m08)
+* [ωB97X](#qt-wb)
 
-(a, b)
+### BH\&HLYP, (2,2)
 
-![imidazole, BH\&HLYP (2,2), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_22_19A.svg)**b** 19A · 0.000039\
-−0.0715
+S1, T2
 
-![imidazole, BH\&HLYP (2,2), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_22_18A.svg)**a** 18A · 1.999961\
-−0.2928
-
-BH\&HLYP, (4,4)
-
-(a, d)
-
-![imidazole, BH\&HLYP (4,4), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44m_19A.svg)**d** 19A · 0.000000\
-−0.1182
-
-![imidazole, BH\&HLYP (4,4), orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44m_16A.svg)**a** 16A · 2.000000\
-−0.3801
-
-(b, c)
-
-![imidazole, BH\&HLYP (4,4), orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44m_20A.svg)**c** 20A · 0.000141\
-−0.0721
-
-![imidazole, BH\&HLYP (4,4), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44m_18A.svg)**b** 18A · 1.999859\
-−0.2892
-
-BH\&HLYP, (6,6)
-
-(a, f)
-
-![imidazole, BH\&HLYP (6,6), orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_21A.svg)**f** 21A · 0.000000\
-−0.0669
-
-![imidazole, BH\&HLYP (6,6), orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_11A.svg)**a** 11A · 2.000000\
-−0.6888
-
-(b, e)
-
-![imidazole, BH\&HLYP (6,6), orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_20A.svg)**e** 20A · 0.000003\
-−0.0720
-
-![imidazole, BH\&HLYP (6,6), orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_17A.svg)**b** 17A · 1.999997\
-−0.3807
-
-(c, d)
-
-![imidazole, BH\&HLYP (6,6), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_19A.svg)**d** 19A · 0.000075\
-−0.0981
-
-![imidazole, BH\&HLYP (6,6), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_18A.svg)**c** 18A · 1.999925\
-−0.3222
-
-BH\&HLYP, (8,8)
-
-(a, h)
-
-![imidazole, BH\&HLYP (8,8), orbital 22A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_22A.svg)**h** 22A · 0.000000\
-−0.0794
-
-![imidazole, BH\&HLYP (8,8), orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_16A.svg)**a** 16A · 2.000000\
-−0.4913
-
-(b, g)
-
-![imidazole, BH\&HLYP (8,8), orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_21A.svg)**g** 21A · 0.000000\
-−0.1039
-
-![imidazole, BH\&HLYP (8,8), orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_11A.svg)**b** 11A · 2.000000\
-−0.6050
-
-(c, f)
-
-![imidazole, BH\&HLYP (8,8), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_19A.svg)**f** 19A · 0.000002\
-−0.1086
-
-![imidazole, BH\&HLYP (8,8), orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_17A.svg)**c** 17A · 1.999998\
-−0.3925
-
-(d, e)
-
-![imidazole, BH\&HLYP (8,8), orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_20A.svg)**e** 20A · 0.000050\
-−0.1066
-
-![imidazole, BH\&HLYP (8,8), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_18A.svg)**d** 18A · 1.999950\
-−0.3274
-
-M08-SO, (2,2)
+SA: PPS1, OSS1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_22_S1.py.txt)
 
 (a, b)
 
-![imidazole, M08-SO (2,2), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_22_19A.svg)**b** 19A · 0.000009\
-−0.0895
+![imidazole, BH\&HLYP (2,2), S1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_22_S1_19A.svg)**b** 19A · 0.0000\
+−0.0900 · σ<sup>f</sup>
 
-![imidazole, M08-SO (2,2), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_22_18A.svg)**a** 18A · 1.999991\
-−0.3054
+![imidazole, BH\&HLYP (2,2), S1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_22_S1_18A.svg)**a** 18A · 2.0000\
+−0.3337 · π
 
-M08-SO, (4,4)
+S2, **T1**
 
-(a, d)
-
-![imidazole, M08-SO (4,4), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44m_19A.svg)**d** 19A · 0.000000\
-−0.1277
-
-![imidazole, M08-SO (4,4), orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44m_16A.svg)**a** 16A · 2.000000\
-−0.3811
-
-(b, c)
-
-![imidazole, M08-SO (4,4), orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44m_20A.svg)**c** 20A · 0.000026\
-−0.0914
-
-![imidazole, M08-SO (4,4), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44m_18A.svg)**b** 18A · 1.999974\
-−0.3035
-
-M08-SO, (6,6)
-
-(a, f)
-
-![imidazole, M08-SO (6,6), orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_21A.svg)**f** 21A · 0.000000\
-−0.0752
-
-![imidazole, M08-SO (6,6), orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_11A.svg)**a** 11A · 2.000000\
-−0.6880
-
-(b, e)
-
-![imidazole, M08-SO (6,6), orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_20A.svg)**e** 20A · 0.000000\
-−0.0911
-
-![imidazole, M08-SO (6,6), orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_17A.svg)**b** 17A · 2.000000\
-−0.3929
-
-(c, d)
-
-![imidazole, M08-SO (6,6), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_19A.svg)**d** 19A · 0.000012\
-−0.1160
-
-![imidazole, M08-SO (6,6), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_18A.svg)**c** 18A · 1.999988\
-−0.3360
-
-M08-SO, (8,8)
-
-(a, h)
-
-![imidazole, M08-SO (8,8), orbital 22A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_22A.svg)**h** 22A · 0.000000\
-−0.0880
-
-![imidazole, M08-SO (8,8), orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_16A.svg)**a** 16A · 2.000000\
-−0.4898
-
-(b, g)
-
-![imidazole, M08-SO (8,8), orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_21A.svg)**g** 21A · 0.000000\
-−0.1127
-
-![imidazole, M08-SO (8,8), orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_11A.svg)**b** 11A · 2.000000\
-−0.6120
-
-(c, f)
-
-![imidazole, M08-SO (8,8), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_19A.svg)**f** 19A · 0.000000\
-−0.1290
-
-![imidazole, M08-SO (8,8), orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_17A.svg)**c** 17A · 2.000000\
-−0.4050
-
-(d, e)
-
-![imidazole, M08-SO (8,8), orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_20A.svg)**e** 20A · 0.000009\
-−0.1230
-
-![imidazole, M08-SO (8,8), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_18A.svg)**d** 18A · 1.999991\
-−0.3416
-
-ωB97X, (2,2)
+SA: PPS1, OSS1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_22.py.txt)
 
 (a, b)
 
-![imidazole, ωB97X (2,2), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_22_19A.svg)**b** 19A · 0.000031\
-−0.1170
+![imidazole, BH\&HLYP (2,2), S2 T1, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_22_19A.svg)**b** 19A · 0.0000\
+−0.0715 · π
 
-![imidazole, ωB97X (2,2), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_22_18A.svg)**a** 18A · 1.999969\
-−0.3409
+![imidazole, BH\&HLYP (2,2), S2 T1, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_22_18A.svg)**a** 18A · 2.0000\
+−0.2928 · π
 
-ωB97X, (4,4)
+### BH\&HLYP, (4,4)
+
+**S1**, **T2**
+
+SA: PPS1, OSS1 (a→d), OSS2 (b→c); weights: PPS1 0.310, each other 0.230. [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_44.py.txt)
 
 (a, d)
 
-![imidazole, ωB97X (4,4), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44m_19A.svg)**d** 19A · 0.000000\
-−0.1562
+![imidazole, BH\&HLYP (4,4), S1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_19A.svg)**d** 19A · 0.0001\
+−0.1195 · π
 
-![imidazole, ωB97X (4,4), orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44m_16A.svg)**a** 16A · 2.000000\
-−0.4102
+![imidazole, BH\&HLYP (4,4), S1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_18A.svg)**a** 18A · 1.9999\
+−0.3358 · π
 
 (b, c)
 
-![imidazole, ωB97X (4,4), orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44m_20A.svg)**c** 20A · 0.000080\
-−0.1186
+![imidazole, BH\&HLYP (4,4), S1 T2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_20A.svg)**c** 20A · 0.0000\
+−0.0932 · σ<sup>f</sup>
 
-![imidazole, ωB97X (4,4), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44m_18A.svg)**b** 18A · 1.999920\
-−0.3380
+![imidazole, BH\&HLYP (4,4), S1 T2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_17A.svg)**b** 17A · 2.0000\
+−0.3697 · π
 
-ωB97X, (6,6)
+**S2**
+
+SA: PPS1, OSS1 (a→d), OSS3 (a→c), OSS4 (b→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_44_S2.py.txt)
+
+(a, d)
+
+![imidazole, BH\&HLYP (4,4), S2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_S2_20A.svg)**d** 20A · 0.0000\
+−0.0497 · π
+
+![imidazole, BH\&HLYP (4,4), S2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_S2_17A.svg)**a** 17A · 2.0000\
+−0.3467 · π
+
+(b, c)
+
+![imidazole, BH\&HLYP (4,4), S2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_S2_19A.svg)**c** 19A · 0.0000\
+−0.0750 · π
+
+![imidazole, BH\&HLYP (4,4), S2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_S2_18A.svg)**b** 18A · 2.0000\
+−0.3164 · π
+
+T1
+
+SA: PPS1, OSS1 (a→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_44_T1.py.txt)
+
+(a, d)
+
+![imidazole, BH\&HLYP (4,4), T1, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_T1_19A.svg)**d** 19A · 0.0000\
+−0.1182 · π
+
+![imidazole, BH\&HLYP (4,4), T1, orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_T1_16A.svg)**a** 16A · 2.0000\
+−0.3801 · σ
+
+(b, c)
+
+![imidazole, BH\&HLYP (4,4), T1, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_T1_20A.svg)**c** 20A · 0.0001\
+−0.0721 · π
+
+![imidazole, BH\&HLYP (4,4), T1, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_44_T1_18A.svg)**b** 18A · 1.9999\
+−0.2892 · π
+
+### BH\&HLYP, (6,6)
+
+S1, S2, T1, T2
+
+SA: PPS1, OSS1 (a→f), OSS16 (a→d), OSS2 (b→e), OSS5 (b→d), OSS18 (c→f), OSS6 (c→e), OSS3 (c→d). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_66.py.txt)
 
 (a, f)
 
-![imidazole, ωB97X (6,6), orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_21A.svg)**f** 21A · 0.000000\
-−0.0808
+![imidazole, BH\&HLYP (6,6), S1 S2 T1 T2, orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_21A.svg)**f** 21A · 0.0000\
+−0.0669 · σ<sup>f</sup>
 
-![imidazole, ωB97X (6,6), orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_11A.svg)**a** 11A · 2.000000\
-−0.7207
+![imidazole, BH\&HLYP (6,6), S1 S2 T1 T2, orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_11A.svg)**a** 11A · 2.0000\
+−0.6885 · σ
 
 (b, e)
 
-![imidazole, ωB97X (6,6), orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_20A.svg)**e** 20A · 0.000001\
-−0.1203
+![imidazole, BH\&HLYP (6,6), S1 S2 T1 T2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_20A.svg)**e** 20A · 0.0000\
+−0.0718 · π
 
-![imidazole, ωB97X (6,6), orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_16A.svg)**b** 16A · 1.999999\
-−0.4246
+![imidazole, BH\&HLYP (6,6), S1 S2 T1 T2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_17A.svg)**b** 17A · 2.0000\
+−0.3804 · π
 
 (c, d)
 
-![imidazole, ωB97X (6,6), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_19A.svg)**d** 19A · 0.000030\
-−0.1446
+![imidazole, BH\&HLYP (6,6), S1 S2 T1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_19A.svg)**d** 19A · 0.0001\
+−0.0979 · π
 
-![imidazole, ωB97X (6,6), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_18A.svg)**c** 18A · 1.999970\
-−0.3729
+![imidazole, BH\&HLYP (6,6), S1 S2 T1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_66_18A.svg)**c** 18A · 1.9999\
+−0.3218 · π
 
-ωB97X, (8,8)
+### BH\&HLYP, (8,8)
+
+S1, T1, T2
+
+SA: PPS1, OSS1 (a→h), OSS85 (a→e), OSS2 (b→g), OSS22 (b→e), OSS3 (c→f), OSS7 (c→e), OSS88 (d→h), OSS24 (d→g), OSS8 (d→f), OSS4 (d→e); triplet configurations T_PPS24 (d→g), T_PPS88 (d→h). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_88.py.txt)
 
 (a, h)
 
-![imidazole, ωB97X (8,8), orbital 22A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_22A.svg)**h** 22A · 0.000000\
-−0.0993
+![imidazole, BH\&HLYP (8,8), S1 T1 T2, orbital 22A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_22A.svg)**h** 22A · 0.0000\
+−0.0777 · σ<sup>f</sup>
 
-![imidazole, ωB97X (8,8), orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_16A.svg)**a** 16A · 2.000000\
-−0.5183
+![imidazole, BH\&HLYP (8,8), S1 T1 T2, orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_16A.svg)**a** 16A · 2.0000\
+−0.4980 · σ
 
 (b, g)
 
-![imidazole, ωB97X (8,8), orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_21A.svg)**g** 21A · 0.000000\
-−0.1275
+![imidazole, BH\&HLYP (8,8), S1 T1 T2, orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_21A.svg)**g** 21A · 0.0000\
+−0.0999 · σ<sup>f</sup>
 
-![imidazole, ωB97X (8,8), orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_11A.svg)**b** 11A · 2.000000\
-−0.6469
+![imidazole, BH\&HLYP (8,8), S1 T1 T2, orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_11A.svg)**b** 11A · 2.0000\
+−0.6173 · σ
 
 (c, f)
 
-![imidazole, ωB97X (8,8), orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_19A.svg)**f** 19A · 0.000001\
-−0.1600
+![imidazole, BH\&HLYP (8,8), S1 T1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_19A.svg)**f** 19A · 0.0000\
+−0.1075 · π
 
-![imidazole, ωB97X (8,8), orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_17A.svg)**c** 17A · 1.999999\
-−0.4365
+![imidazole, BH\&HLYP (8,8), S1 T1 T2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_17A.svg)**c** 17A · 2.0000\
+−0.4032 · π
 
 (d, e)
 
-![imidazole, ωB97X (8,8), orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_20A.svg)**e** 20A · 0.000020\
-−0.1529
+![imidazole, BH\&HLYP (8,8), S1 T1 T2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_20A.svg)**e** 20A · 0.0000\
+−0.1058 · π
 
-![imidazole, ωB97X (8,8), orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_18A.svg)**d** 18A · 1.999980\
-−0.3797
+![imidazole, BH\&HLYP (8,8), S1 T1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_18A.svg)**d** 18A · 2.0000\
+−0.3325 · π
 
-[← glyoxal](https://reksstudio.github.io/main/results/quest/quest3-glyoxal/index.md) · [Back to the gallery](https://reksstudio.github.io/main/results/quest/index.md#m-imidazole) · [isobutene →](https://reksstudio.github.io/main/results/quest/quest3-isobutene/index.md)
+S2
+
+SA: PPS1, OSS1 (a→h), OSS85 (a→e), OSS2 (b→g), OSS22 (b→e), OSS3 (c→f), OSS7 (c→e), OSS88 (d→h), OSS24 (d→g), OSS8 (d→f), OSS4 (d→e). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_88_S2.py.txt)
+
+(a, h)
+
+![imidazole, BH\&HLYP (8,8), S2, orbital 22A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_S2_22A.svg)**h** 22A · 0.0000\
+−0.0794 · σ<sup>f</sup>
+
+![imidazole, BH\&HLYP (8,8), S2, orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_S2_16A.svg)**a** 16A · 2.0000\
+−0.4889 · σ
+
+(b, g)
+
+![imidazole, BH\&HLYP (8,8), S2, orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_S2_21A.svg)**g** 21A · 0.0000\
+−0.1040 · σ<sup>f</sup>
+
+![imidazole, BH\&HLYP (8,8), S2, orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_S2_11A.svg)**b** 11A · 2.0000\
+−0.6080 · σ
+
+(c, f)
+
+![imidazole, BH\&HLYP (8,8), S2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_S2_19A.svg)**f** 19A · 0.0000\
+−0.1088 · π
+
+![imidazole, BH\&HLYP (8,8), S2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_S2_17A.svg)**c** 17A · 2.0000\
+−0.3927 · π
+
+(d, e)
+
+![imidazole, BH\&HLYP (8,8), S2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_S2_20A.svg)**e** 20A · 0.0001\
+−0.1069 · π
+
+![imidazole, BH\&HLYP (8,8), S2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/bh_88_S2_18A.svg)**d** 18A · 1.9999\
+−0.3278 · π
+
+### M08-SO, (2,2)
+
+S1, T2
+
+SA: PPS1, OSS1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_22_S1.py.txt)
+
+(a, b)
+
+![imidazole, M08-SO (2,2), S1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_22_S1_19A.svg)**b** 19A · 0.0000\
+−0.0974 · σ<sup>f</sup>
+
+![imidazole, M08-SO (2,2), S1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_22_S1_18A.svg)**a** 18A · 2.0000\
+−0.3449 · π
+
+**S2**
+
+SA: PPS1, OSS1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_22.py.txt)
+
+(a, b)
+
+![imidazole, M08-SO (2,2), S2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_22_19A.svg)**b** 19A · 0.0000\
+−0.0895 · π
+
+![imidazole, M08-SO (2,2), S2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_22_18A.svg)**a** 18A · 2.0000\
+−0.3054 · π
+
+**T1**
+
+SA: PPS1, OSS1 (a→b); triplet configuration T1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_22_T1.py.txt)
+
+(a, b)
+
+![imidazole, M08-SO (2,2), T1, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_22_T1_19A.svg)**b** 19A · 0.0000\
+−0.0976 · π
+
+![imidazole, M08-SO (2,2), T1, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_22_T1_18A.svg)**a** 18A · 2.0000\
+−0.3126 · π
+
+### M08-SO, (4,4)
+
+**S1**, **T2**
+
+SA: PPS1, OSS2 (b→c), OSS4 (b→d). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_44.py.txt)
+
+(a, d)
+
+![imidazole, M08-SO (4,4), S1 T2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_20A.svg)**d** 20A · 0.0000\
+−0.1008 · σ<sup>f</sup>
+
+![imidazole, M08-SO (4,4), S1 T2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_17A.svg)**a** 17A · 2.0000\
+−0.4010 · π
+
+(b, c)
+
+![imidazole, M08-SO (4,4), S1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_19A.svg)**c** 19A · 0.0000\
+−0.1384 · π
+
+![imidazole, M08-SO (4,4), S1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_18A.svg)**b** 18A · 2.0000\
+−0.3390 · π
+
+S2
+
+SA: PPS1, OSS1 (a→d), OSS3 (a→c), OSS4 (b→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_44_S2.py.txt)
+
+(a, d)
+
+![imidazole, M08-SO (4,4), S2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_S2_20A.svg)**d** 20A · 0.0000\
+−0.0660 · π
+
+![imidazole, M08-SO (4,4), S2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_S2_17A.svg)**a** 17A · 2.0000\
+−0.3566 · π
+
+(b, c)
+
+![imidazole, M08-SO (4,4), S2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_S2_19A.svg)**c** 19A · 0.0000\
+−0.0936 · π
+
+![imidazole, M08-SO (4,4), S2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_S2_18A.svg)**b** 18A · 2.0000\
+−0.3287 · π
+
+T1
+
+SA: PPS1, OSS1 (a→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_44_T1.py.txt)
+
+(a, d)
+
+![imidazole, M08-SO (4,4), T1, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_T1_19A.svg)**d** 19A · 0.0000\
+−0.1277 · π
+
+![imidazole, M08-SO (4,4), T1, orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_T1_16A.svg)**a** 16A · 2.0000\
+−0.3811 · σ
+
+(b, c)
+
+![imidazole, M08-SO (4,4), T1, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_T1_20A.svg)**c** 20A · 0.0000\
+−0.0914 · π
+
+![imidazole, M08-SO (4,4), T1, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_44_T1_18A.svg)**b** 18A · 2.0000\
+−0.3035 · π
+
+### M08-SO, (6,6)
+
+S1, S2, T1, T2
+
+SA: PPS1, OSS1 (a→f), OSS16 (a→d), OSS2 (b→e), OSS5 (b→d), OSS18 (c→f), OSS6 (c→e), OSS3 (c→d). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_66.py.txt)
+
+(a, f)
+
+![imidazole, M08-SO (6,6), S1 S2 T1 T2, orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_21A.svg)**f** 21A · 0.0000\
+−0.0751 · σ<sup>f</sup>
+
+![imidazole, M08-SO (6,6), S1 S2 T1 T2, orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_11A.svg)**a** 11A · 2.0000\
+−0.6886 · σ
+
+(b, e)
+
+![imidazole, M08-SO (6,6), S1 S2 T1 T2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_20A.svg)**e** 20A · 0.0000\
+−0.0922 · π
+
+![imidazole, M08-SO (6,6), S1 S2 T1 T2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_17A.svg)**b** 17A · 2.0000\
+−0.3928 · π
+
+(c, d)
+
+![imidazole, M08-SO (6,6), S1 S2 T1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_19A.svg)**d** 19A · 0.0000\
+−0.1160 · π
+
+![imidazole, M08-SO (6,6), S1 S2 T1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_66_18A.svg)**c** 18A · 2.0000\
+−0.3372 · π
+
+### M08-SO, (8,8)
+
+S1, S2, T1, T2
+
+SA: PPS1, OSS1 (a→h), OSS85 (a→e), OSS2 (b→g), OSS22 (b→e), OSS3 (c→f), OSS7 (c→e), OSS88 (d→h), OSS24 (d→g), OSS8 (d→f), OSS4 (d→e). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_88.py.txt)
+
+(a, h)
+
+![imidazole, M08-SO (8,8), S1 S2 T1 T2, orbital 22A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_22A.svg)**h** 22A · 0.0000\
+−0.0878 · σ<sup>f</sup>
+
+![imidazole, M08-SO (8,8), S1 S2 T1 T2, orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_16A.svg)**a** 16A · 2.0000\
+−0.4897 · σ
+
+(b, g)
+
+![imidazole, M08-SO (8,8), S1 S2 T1 T2, orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_21A.svg)**g** 21A · 0.0000\
+−0.1128 · σ<sup>f</sup>
+
+![imidazole, M08-SO (8,8), S1 S2 T1 T2, orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_11A.svg)**b** 11A · 2.0000\
+−0.6117 · σ
+
+(c, f)
+
+![imidazole, M08-SO (8,8), S1 S2 T1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_19A.svg)**f** 19A · 0.0000\
+−0.1289 · π
+
+![imidazole, M08-SO (8,8), S1 S2 T1 T2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_17A.svg)**c** 17A · 2.0000\
+−0.4044 · π
+
+(d, e)
+
+![imidazole, M08-SO (8,8), S1 S2 T1 T2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_20A.svg)**e** 20A · 0.0000\
+−0.1226 · π
+
+![imidazole, M08-SO (8,8), S1 S2 T1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/m08_88_18A.svg)**d** 18A · 2.0000\
+−0.3418 · π
+
+### ωB97X, (2,2)
+
+**S1**, **T2**
+
+SA: PPS1, OSS1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_22.py.txt)
+
+(a, b)
+
+![imidazole, ωB97X (2,2), S1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_22_19A.svg)**b** 19A · 0.0000\
+−0.1156 · σ<sup>f</sup>
+
+![imidazole, ωB97X (2,2), S1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_22_18A.svg)**a** 18A · 2.0000\
+−0.3856 · π
+
+S2
+
+SA: PPS1, OSS1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_22_S2.py.txt)
+
+(a, b)
+
+![imidazole, ωB97X (2,2), S2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_22_S2_19A.svg)**b** 19A · 0.0000\
+−0.1170 · π
+
+![imidazole, ωB97X (2,2), S2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_22_S2_18A.svg)**a** 18A · 2.0000\
+−0.3409 · π
+
+**T1**
+
+SA: PPS1, OSS1 (a→b); triplet configuration T1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_22_T1.py.txt)
+
+(a, b)
+
+![imidazole, ωB97X (2,2), T1, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_22_T1_19A.svg)**b** 19A · 0.0001\
+−0.1275 · π
+
+![imidazole, ωB97X (2,2), T1, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_22_T1_18A.svg)**a** 18A · 1.9999\
+−0.3485 · π
+
+### ωB97X, (4,4)
+
+S1, T2
+
+SA: PPS1, OSS2 (b→c), OSS4 (b→d). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_44.py.txt)
+
+(a, d)
+
+![imidazole, ωB97X (4,4), S1 T2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_20A.svg)**d** 20A · 0.0000\
+−0.1187 · σ<sup>f</sup>
+
+![imidazole, ωB97X (4,4), S1 T2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_17A.svg)**a** 17A · 2.0000\
+−0.4351 · π
+
+(b, c)
+
+![imidazole, ωB97X (4,4), S1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_19A.svg)**c** 19A · 0.0000\
+−0.1705 · π
+
+![imidazole, ωB97X (4,4), S1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_18A.svg)**b** 18A · 2.0000\
+−0.3785 · π
+
+S2
+
+SA: PPS1, OSS1 (a→d), OSS3 (a→c), OSS4 (b→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_44_S2.py.txt)
+
+(a, d)
+
+![imidazole, ωB97X (4,4), S2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_S2_20A.svg)**d** 20A · 0.0000\
+−0.0904 · π
+
+![imidazole, ωB97X (4,4), S2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_S2_17A.svg)**a** 17A · 2.0000\
+−0.3856 · π
+
+(b, c)
+
+![imidazole, ωB97X (4,4), S2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_S2_19A.svg)**c** 19A · 0.0000\
+−0.1211 · π
+
+![imidazole, ωB97X (4,4), S2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_S2_18A.svg)**b** 18A · 2.0000\
+−0.3613 · π
+
+T1
+
+SA: PPS1, OSS1 (a→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_44_T1.py.txt)
+
+(a, d)
+
+![imidazole, ωB97X (4,4), T1, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_T1_19A.svg)**d** 19A · 0.0000\
+−0.1566 · π
+
+![imidazole, ωB97X (4,4), T1, orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_T1_16A.svg)**a** 16A · 2.0000\
+−0.4106 · σ
+
+(b, c)
+
+![imidazole, ωB97X (4,4), T1, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_T1_20A.svg)**c** 20A · 0.0001\
+−0.1187 · π
+
+![imidazole, ωB97X (4,4), T1, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_44_T1_18A.svg)**b** 18A · 1.9999\
+−0.3382 · π
+
+### ωB97X, (6,6)
+
+S1, **S2**, T1, T2
+
+SA: PPS1, OSS1 (a→f), OSS16 (a→d), OSS2 (b→e), OSS5 (b→d), OSS18 (c→f), OSS6 (c→e), OSS3 (c→d). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_66.py.txt)
+
+(a, f)
+
+![imidazole, ωB97X (6,6), S1 S2 T1 T2, orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_21A.svg)**f** 21A · 0.0000\
+−0.0809 · σ<sup>f</sup>
+
+![imidazole, ωB97X (6,6), S1 S2 T1 T2, orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_11A.svg)**a** 11A · 2.0000\
+−0.7210 · σ
+
+(b, e)
+
+![imidazole, ωB97X (6,6), S1 S2 T1 T2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_20A.svg)**e** 20A · 0.0000\
+−0.1204 · π
+
+![imidazole, ωB97X (6,6), S1 S2 T1 T2, orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_16A.svg)**b** 16A · 2.0000\
+−0.4243 · π
+
+(c, d)
+
+![imidazole, ωB97X (6,6), S1 S2 T1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_19A.svg)**d** 19A · 0.0000\
+−0.1448 · π
+
+![imidazole, ωB97X (6,6), S1 S2 T1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_66_18A.svg)**c** 18A · 2.0000\
+−0.3737 · π
+
+### ωB97X, (8,8)
+
+S1, S2, T1, T2
+
+SA: PPS1, OSS1 (a→h), OSS85 (a→e), OSS2 (b→g), OSS22 (b→e), OSS3 (c→f), OSS7 (c→e), OSS88 (d→h), OSS24 (d→g), OSS8 (d→f), OSS4 (d→e). [Input](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_88.py.txt)
+
+(a, h)
+
+![imidazole, ωB97X (8,8), S1 S2 T1 T2, orbital 22A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_22A.svg)**h** 22A · 0.0000\
+−0.0993 · σ<sup>f</sup>
+
+![imidazole, ωB97X (8,8), S1 S2 T1 T2, orbital 16A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_16A.svg)**a** 16A · 2.0000\
+−0.5182 · σ
+
+(b, g)
+
+![imidazole, ωB97X (8,8), S1 S2 T1 T2, orbital 21A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_21A.svg)**g** 21A · 0.0000\
+−0.1275 · σ<sup>f</sup>
+
+![imidazole, ωB97X (8,8), S1 S2 T1 T2, orbital 11A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_11A.svg)**b** 11A · 2.0000\
+−0.6471 · σ
+
+(c, f)
+
+![imidazole, ωB97X (8,8), S1 S2 T1 T2, orbital 19A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_19A.svg)**f** 19A · 0.0000\
+−0.1600 · π
+
+![imidazole, ωB97X (8,8), S1 S2 T1 T2, orbital 17A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_17A.svg)**c** 17A · 2.0000\
+−0.4365 · π
+
+(d, e)
+
+![imidazole, ωB97X (8,8), S1 S2 T1 T2, orbital 20A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_20A.svg)**e** 20A · 0.0000\
+−0.1530 · π
+
+![imidazole, ωB97X (8,8), S1 S2 T1 T2, orbital 18A](https://reksstudio.github.io/figures/quest/orb/quest3_imidazole/wb_88_18A.svg)**d** 18A · 2.0000\
+−0.3797 · π
+
+[← glyoxal](https://reksstudio.github.io/main/results/quest/quest3-glyoxal/index.md) · [Back to the gallery](https://reksstudio.github.io/main/results/quest/index.md#m-quest3-imidazole) · [isobutene →](https://reksstudio.github.io/main/results/quest/quest3-isobutene/index.md)
+
+## Linked files
+
+[inputs/quest/quest3_imidazole_bh_22_S1.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_22_S1.py.txt)
+
+[inputs/quest/quest3_imidazole_bh_22.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_22.py.txt)
+
+[inputs/quest/quest3_imidazole_bh_44.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_44.py.txt)
+
+[inputs/quest/quest3_imidazole_bh_44_S2.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_44_S2.py.txt)
+
+[inputs/quest/quest3_imidazole_bh_44_T1.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_44_T1.py.txt)
+
+[inputs/quest/quest3_imidazole_bh_66.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_66.py.txt)
+
+[inputs/quest/quest3_imidazole_bh_88.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_88.py.txt)
+
+[inputs/quest/quest3_imidazole_bh_88_S2.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_bh_88_S2.py.txt)
+
+[inputs/quest/quest3_imidazole_m08_22_S1.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_22_S1.py.txt)
+
+[inputs/quest/quest3_imidazole_m08_22.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_22.py.txt)
+
+[inputs/quest/quest3_imidazole_m08_22_T1.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_22_T1.py.txt)
+
+[inputs/quest/quest3_imidazole_m08_44.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_44.py.txt)
+
+[inputs/quest/quest3_imidazole_m08_44_S2.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_44_S2.py.txt)
+
+[inputs/quest/quest3_imidazole_m08_44_T1.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_44_T1.py.txt)
+
+[inputs/quest/quest3_imidazole_m08_66.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_66.py.txt)
+
+[inputs/quest/quest3_imidazole_m08_88.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_m08_88.py.txt)
+
+[inputs/quest/quest3_imidazole_wb_22.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_22.py.txt)
+
+[inputs/quest/quest3_imidazole_wb_22_S2.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_22_S2.py.txt)
+
+[inputs/quest/quest3_imidazole_wb_22_T1.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_22_T1.py.txt)
+
+[inputs/quest/quest3_imidazole_wb_44.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_44.py.txt)
+
+[inputs/quest/quest3_imidazole_wb_44_S2.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_44_S2.py.txt)
+
+[inputs/quest/quest3_imidazole_wb_44_T1.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_44_T1.py.txt)
+
+[inputs/quest/quest3_imidazole_wb_66.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_66.py.txt)
+
+[inputs/quest/quest3_imidazole_wb_88.py](https://reksstudio.github.io/inputs/quest/quest3_imidazole_wb_88.py.txt)

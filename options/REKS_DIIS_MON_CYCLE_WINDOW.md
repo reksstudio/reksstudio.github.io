@@ -1,15 +1,15 @@
 # `REKS_DIIS_MON_CYCLE_WINDOW`
 
-HTML: <https://reksstudio.github.io/manual/reference/#gvb-diis-monitors-verdicts-expert>
+HTML: <https://reksstudio.github.io/manual/reference/#gvb-diis-monitors-expert>
 
-Chapter: [18. Option Table](https://reksstudio.github.io/manual/reference/index.md#option-table)
+Chapter: [17. Option Table](https://reksstudio.github.io/manual/reference/index.md#option-table)
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
 Default: `12`
 
-Meaning: Iterations without a new best ‖g_orb‖ before the GVB-DIIS cycle monitor restarts from the best iterate.
+Meaning: Iterations without an E_SA descent or a sufficient ‖g_orb‖ decrease before the GVB-DIIS cycle monitor restarts.
 
 Used in: 

@@ -36,14 +36,14 @@ def meci(method, molecule, restart_file, states=(0, 1), tolerance=4.5e-4, maxste
             status[0] = 1
             return
         wfn.to_file("meci_orbitals.wfn")
-        e = wfn.array_variable("SSR ENERGIES K=0").np.ravel()
+        e = wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()
         energy[0], energy[1] = e[i], e[j]
         g_out = as_array(gradient, (2 * nvar,))
-        g_out[:nvar] = wfn.array_variable(f"SSR ROOT {i} GRADIENT CASSETTE 0").np.ravel()
-        g_out[nvar:] = wfn.array_variable(f"SSR ROOT {j} GRADIENT CASSETTE 0").np.ravel()
+        g_out[:nvar] = wfn.array_variable(f"SSR ROOT {i} TOTAL GRADIENT").np.ravel()
+        g_out[nvar:] = wfn.array_variable(f"SSR ROOT {j} TOTAL GRADIENT").np.ravel()
         if needcoupling:
             # coupling gradient h = (E_J - E_I) d_IJ
-            d = wfn.array_variable(f"SSR NAC {i} {j} CASSETTE 0").np.ravel()
+            d = wfn.array_variable(f"SSR ROOT {i} -> ROOT {j} NONADIABATIC COUPLING").np.ravel()
             as_array(coupling, (nvar,))[:] = (e[j] - e[i]) * d
         last.update(restart_file="meci_orbitals.wfn.npy", energies=(e[i], e[j]), x=x, wfn=wfn)
 

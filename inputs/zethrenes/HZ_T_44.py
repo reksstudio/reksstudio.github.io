@@ -85,6 +85,6 @@ psi4.set_options({'basis': 'cc-pvtz',
  'si_reks_configs': [[['full']], [['full']], [['full']]],
  'si_reks_2spin': [0, 2, 4],
  'si_reks_store_states': [18, 11, 1],
- 'si_reks_print_states': 20})
+ 'si_reks_report_states': 20})
 E, wfn = psi4.energy("bhhlyp", restart_file="HZ_T_rule_reks44_seed.npy", return_wfn=True)
 wfn.to_file("HZ_T_rule_reks44.wfn")

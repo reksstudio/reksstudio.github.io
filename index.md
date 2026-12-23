@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -10,29 +10,29 @@ Ensemble DFT, generated not derived
 
 # Strongly correlated chemistry, at DFT cost
 
-REKS Studio automatically derives and compiles the working equations of ensemble density functional theory for any active space - turning a twenty-year manual bottleneck into a binary catalogue.
+REKS Studio automatically derives and compiles the working equations of ensemble density functional theory for any active space — turning a twenty-year manual bottleneck into a binary catalog.
 
-[Explore the method](https://reksstudio.github.io/main/index.md) [Source ↗](https://github.com/ConstLike/psi4/tree/kk/reks.studio)
+[Explore the method](https://reksstudio.github.io/main/index.md) [Source ↗](https://github.com/psi4/psi4/pull/3708)
 
 The bottleneck
 
-## Two electrons, two orbitals - for twenty years
+## Every larger space, derived by hand
 
-REKS and its extensions, SA-REKS and SSR, treat strong electron correlation by letting orbitals take fractional occupations across an ensemble of electronic configurations - an accurate, low-cost alternative to expensive wavefunction methods.
+REKS and its extensions, SA-REKS and SSR, treat strong electron correlation by letting orbitals take fractional occupations across an ensemble of electronic configurations — an accurate, low-cost alternative to expensive wavefunction methods.
 
-But every larger active space needs its own working equations, derived by hand from scratch. The number of configurations and orbital-pairing schemes grows combinatorially with active-space size, so the derivation quickly becomes unmanageable. In practice, that has confined the method to its smallest case: two electrons in two orbitals.
+But every larger active space needs its own working equations, derived by hand from scratch. The number of configurations and orbital-pairing schemes grows combinatorially with active-space size, so the derivation quickly becomes unmanageable. In practice, that has kept the method at two electrons in two orbitals, three in three (2000) and, since 2016, four in four: (4,4) is the largest REKS reported before this work.
 
-Configurations to derive by hand, schematic - not to scale.
+Configurations to derive by hand, schematic — not to scale.
 
 Why it's fast
 
 ## One set of integrals, many electronic configurations
 
-The expensive parts of any electronic structure calculation are the two-electron integrals and the DFT quadrature grid. A naive implementation recomputes both for every configuration in the ensemble - which is exactly what makes it unfeasible.
+The expensive parts of any electronic structure calculation are the two-electron integrals and the DFT quadrature grid. A naive implementation recomputes both for every configuration in the ensemble — which is exactly what makes it unfeasible.
 
 REKS Studio computes them once per calculation and reuses them across every microstate, assembling each configuration's Fock matrix by weighted addition rather than running an independent KS-DFT calculation for it. That reuse, not any single algorithmic trick, is what brings a fully multiconfigurational treatment down to a cost comparable to ordinary DFT.
 
-Making that reuse work for an arbitrary active space still requires the right working equations for each case. Those are generated automatically by a symbolic-algebra engine rather than derived by hand - necessary groundwork, but the speed comes from what happens with the equations afterward.
+Making that reuse work for an arbitrary active space still requires the right working equations for each case. Those are generated automatically by a symbolic-algebra engine rather than derived by hand — necessary groundwork, but the speed comes from what happens with the equations afterward.
 
 ### Integrals & grids
 
@@ -60,13 +60,13 @@ Tested at scale
 
 ## Active spaces up to ten electrons in ten orbitals
 
-62
+63
 
-molecules from QUEST3/5/6/7: 192 S1, S2, T1, T2 excitations against theoretical best estimates
+molecules from QUEST3/5/6/7: 214 S1, S2, T1, T2 excitations against theoretical best estimates
 
 (10,10)
 
-largest active space computed, on PAHs of up to 70 atoms (1716 basis functions)
+largest active space computed, on molecules of up to 152 atoms (4016 basis functions)
 
 ≈ KS-DFT
 
@@ -74,7 +74,7 @@ computational cost, by sharing integrals and grids across all microstates
 
 [H<sub>2</sub> · H<sub>4</sub> · H<sub>6</sub> · H<sub>8</sub> · H<sub>10</sub>](https://reksstudio.github.io/main/results/dissociation/index.md#h-chains)
 
-Bond dissociation against FCI in the same basis; H<sub>10</sub>: FCI out of reach at this size.
+Bond dissociation against FCI in the same basis; H<sub>10</sub>: no FCI reference computed.
 
 [C<sub>2</sub>H<sub>4</sub> · N<sub>2</sub> · C<sub>2</sub>H<sub>2</sub>](https://reksstudio.github.io/main/results/dissociation/index.md#molecules)
 
@@ -82,25 +82,40 @@ Bonds broken along the full curve; R<sub>e</sub> against experiment: C<sub>2</su
 
 [C<sub>2</sub>](https://reksstudio.github.io/main/results/dissociation/c2/index.md)
 
-Curves against near-exact reference points; natural occupations and spectroscopic constants against experiment.
+Curves against near-exact reference points; spectroscopic constants against experiment; natural occupations.
 
-Zethrenes and related PAHs
+[Zethrenes and related PAHs](https://reksstudio.github.io/main/results/zethrenes/index.md)
 
 7 compounds, 20 geometries, (2,2) to (10,10): spin gaps, SI states, natural occupations and active orbitals of 98 calculations.
 
-Tetra\[3]trianguleno\[3]rhombene
+[Tetra\[3\]trianguleno\[3\]rhombene](https://reksstudio.github.io/main/results/large-molecules/ttr/index.md)
 
-A synthesized magnetic quantum material — see below.
+C<sub>118</sub>H<sub>34</sub>, 152 atoms, (4,4)–(10,10): spin gaps, SSR states and natural occupations; see below.
 
-Real material, real spectrum
+Largest molecule
 
-## Reproducing the magnetic ladder of a synthesized quantum material
+## Spin states of a 152-atom open-shell nanographene
 
-Tetra\[3]trianguleno\[3]rhombene is an open-shell nanographene whose magnetic energy levels have been mapped experimentally by scanning tunneling microscopy — but only partly explained by earlier calculations. Pushing the active space from four to ten electrons resolves the same magnetic ladder seen in the experiment, something smaller active spaces couldn't capture.
+Tetra\[3]trianguleno\[3]rhombene (TTR, C<sub>118</sub>H<sub>34</sub>), computed as an isolated molecule at REKS(4,4)–(10,10). At (10,10), T1 lies 35.2 meV and Q1 80.2 meV above S0. Every state, orbital and run: [TTR](https://reksstudio.github.io/main/results/large-molecules/ttr/index.md).
 
-![Computed S0, T1, Q1, and H1 state energies for active spaces (4,4) to (10,10)](https://reksstudio.github.io/assets/BFN_energies.CnEe--ft.svg)
+* 2S = 0: S0–S5
+* 2S = 2: T1–T3
+* 2S = 4: Q1
 
-Computed ground (S0) and low-lying triplet, quintet, and heptet (T1, Q1, H1) state energies, in kcal/mol, for the active spaces (4,4), (6,6), (8,8) and (10,10) — the same widening that resolves the magnetic ladder against experiment.
+TTR cc-pVTZ · BH\&HLYP: SI states per active space, E − E(lowest) / meV, 0 to 200, joined across active spaces
+
+S2, S3, S4, S5 lie above the chart (1737 to 1875 meV).
+
+| meV | (4,4) | (6,6) | (8,8) | (10,10) |
+| - | - | - | - | - |
+| S0 | 0.9 | 0.0 | 0.0 | 0.0 |
+| T1 | 0.0 | 15.7 | 30.2 | 35.2 |
+| Q1 | 14.8 | 52.7 | 88.2 | 80.2 |
+| Sp1 | n/a | 1476.4 | 1409.4 | 1298.8 |
+| y<sub>0</sub> | 0.8995 | 0.9090 | 0.8974 | 0.9092 |
+| y<sub>1</sub> | 0.8995 | 0.9066 | 0.8941 | 0.9061 |
+
+SSR, cc-pVTZ · BH\&HLYP, 4016 basis functions. Energies above the lowest state of each active space. Chart: the low-lying states; a line joins states with the same leading excitation. Table: lowest state per spin, Sp1 with 2S = 6; y<sub>0</sub>, y<sub>1</sub>: natural occupations of the LUNO and LUNO+1 of S0.
 
 Get started
 
@@ -223,4 +238,4 @@ Filatov, M.; Lee, S.; Choi, C. H. Description of sudden polarization in the exci
 
 Komarov, K.; Filatov, M.; Min, S. K. Automated Symbolic Derivation Enables Scalable Ensemble DFT for Strongly Correlated Molecules and Materials. *ChemRxiv* **2026**.
 
-[doi.org/10.26434/chemrxiv.15008475/v1 ↗](https://doi.org/10.26434/chemrxiv.15008475/v1)
+[doi.org/10.26434/chemrxiv.15008475/v2 ↗](https://doi.org/10.26434/chemrxiv.15008475/v2)

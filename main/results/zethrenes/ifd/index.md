@@ -27,7 +27,7 @@ R<sub>cs</sub> geometry, 16 px/Å: explicit hydrogens, no bond orders.
 
 Same geometry, same active space; S0, T1, Q1 = lowest state with 2S = 0, 2, 4; positive: T1 (Q1) above S0. Spin gaps and ΔE<sub>geom</sub> in kcal mol⁻¹ (1 decimal, with sign); SI state energies E − E(S0) in eV.
 
-R<sub>cs</sub>, R<sub>os</sub>, R<sub>T</sub>: optima of the closed-shell singlet, the broken-symmetry open-shell singlet and the triplet (SI appendix blocks “Singlet Closed Shell”, “Singlet Biradical Open Shell”, “Triplet”; UCAM-B3LYP/6-31G\*, Hu et al. 2016, SI p. S16).
+R<sub>cs</sub>, R<sub>os</sub>, R<sub>T</sub>: optima of the closed-shell singlet, the broken-symmetry open-shell singlet and the triplet (SI appendix blocks “Singlet Closed Shell”, “Singlet Biradical Open Shell”, “Triplet”; UCAM-B3LYP/6-31G(d), Hu et al. 2016, SI p. S16).
 
 ΔE<sub>ST</sub> / kcal mol<sup>−1</sup>
 
@@ -241,13 +241,13 @@ Absorption maximum: Δ +0.71 eV, 1 molecule (1 core)
 * (10,10)
 * Δ = REKS(10,10) − experiment / eV
 
-Absorption maximum / eV, experiment and REKS(10,10): 1 molecules; values in Table 2 of the details
+Absorption maximum / eV, experiment and REKS(10,10): 1 molecule; values in Table 2 of the details
 
 (8,8) → (10,10): absorption −0.02 eV; every active space in the details.
 
 Experiment. Absorption: band maximum in solution (Hu et al. 2016). Substituents: 3,5-bis(CF3)phenyl (CF3).
 
-REKS. Parent hydrocarbon without substituents, isolated molecule (gas phase); SI-SA-REKS(10,10)/BH\&HLYP/cc-pVTZ at the UCAM-B3LYP/6-31G\* geometries of Hu et al. (2016), not reoptimized; electronic energies without zero-point energy; absorption as a vertical energy.
+REKS. Parent hydrocarbon without substituents, isolated molecule (gas phase); SI-SA-REKS(10,10)/BH\&HLYP/cc-pVTZ at the UCAM-B3LYP/6-31G(d) geometries of Hu et al. (2016), not reoptimized; electronic energies without zero-point energy; absorption as a vertical energy.
 
 Tables, definitions and every active space
 
@@ -263,7 +263,7 @@ Absorption maximum / eV; REKS at (10,10)
 
 Solvent: CH<sub>2</sub>Cl<sub>2</sub>: IFD-CF3.
 
-The authors' TD-DFT (B3LYP/6-31G\*) assigns the band to HOMO→LUMO for IFD-CF3.
+The authors' TD-DFT (B3LYP/6-31G(d)) assigns the band to HOMO→LUMO for IFD-CF3.
 
 REKS along the active-space ladder / eV
 
@@ -281,7 +281,7 @@ Sources: Hu et al. 2016, Table 2 (IFD-CF3), [doi:10.1021/jacs.5b12532](https://d
 
 ## Calculations
 
-One entry per geometry and active space; the summary gives ΔE<sub>ST</sub>, ΔE<sub>SQ</sub> / kcal mol⁻¹ to 1 decimal. Inside: the run line, the SI states (f (length) of S0 → Sn; leading excitation patterns as a share of the listed configurations, given where these carry at least half of the state, else the listed share; ΔD entries with |ΔD| ≥ 0.15, as in the hover of the SI-state chart), the SA-REKS active orbitals and the input. Inputs as run; starting orbitals read from a seed file (RKS or ROHF orbitals; for HZ and HZD the orbitals of an earlier REKS(2,2) run), active pairs set per rung. Machines: PC-1 = 2 × 48-core AMD EPYC 9475F (Zen 5), 96 cores, 384 GB; PC-2 = 2 × 18-core Intel Xeon Gold 6240 (Cascade Lake), 36 cores, 754 GB; PC-3 = 2 × 18-core Intel Xeon Gold 6240 (Cascade Lake), 36 cores, 376 GB.
+One entry per geometry and active space; the summary gives ΔE<sub>ST</sub>, ΔE<sub>SQ</sub> / kcal mol⁻¹ to 1 decimal. Inside: the run line, the SI states (f (length) of S0 → Sn; leading excitation patterns as a share of the listed configurations, given where these carry at least half of the state, else the listed share; ΔD entries with |ΔD| ≥ 0.15, as in the hover of the SI-state chart), the SA-REKS active orbitals and the input. Inputs of the runs, option names updated; starting orbitals read from a seed file (RKS or ROHF orbitals; for HZ and HZD the orbitals of an earlier REKS(2,2) run), active pairs set per rung. Machines: PC-1 = 2 × 48-core AMD EPYC 9475F (Zen 5), 96 cores, 384 GB; PC-2 = 2 × 18-core Intel Xeon Gold 6240 (Cascade Lake), 36 cores, 754 GB; PC-3 = 2 × 18-core Intel Xeon Gold 6240 (Cascade Lake), 36 cores, 376 GB.
 
 Orbitals: one column per active pair as the code pairs them, frontier pair first, antibonding orbital above, bonding below. Contours ±0.01, ±0.02, ±0.04 a.u. in a plane 0.6 Å above the molecular plane; blue + / copper −.
 

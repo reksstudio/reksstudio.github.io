@@ -1,15 +1,15 @@
 # `REKS_DIIS_MON_CYCLE`
 
-HTML: <https://reksstudio.github.io/manual/reference/#gvb-diis-monitors-verdicts-expert>
+HTML: <https://reksstudio.github.io/manual/reference/#gvb-diis-monitors-expert>
 
-Chapter: [18. Option Table](https://reksstudio.github.io/manual/reference/index.md#option-table)
+Chapter: [17. Option Table](https://reksstudio.github.io/manual/reference/index.md#option-table)
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
 Default: `true`
 
-Meaning: Enables the GVB-DIIS no-progress / step-cap monitor, which restarts from the best iterate.
+Meaning: Enables the GVB-DIIS no-progress / step-cap monitor, which restarts the base map at the current orbitals.
 
 Used in: 

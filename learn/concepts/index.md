@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/learn/concepts/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -17,31 +17,6 @@ Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksst
 [`REKS [N, M]`](https://reksstudio.github.io/learn/reference/options/index.md#row-reks) places `N` active electrons in `M` active orbitals with fractional occupation. The other occupied orbitals form a doubly occupied core shared by every determinant; the orbitals above the active space are virtual.
 
 Used in: [P1. One pair](https://reksstudio.github.io/learn/path/p1/index.md#p1).
-
-### Unit {#unit}
-
-The active space is a list of units, one token each ([`REKS_GEMINAL_WIDTHS`](https://reksstudio.github.io/learn/reference/index.md#reks_geminal_widths)); $K$ is the width, the number of orbitals of the unit. An ordinary pair is the unit `2`: an electron geminal of width 2, two electrons in a bonding and an antibonding orbital, $n_a + n_b = 2$ ([Geminals](#geminals)).
-
-#### Width ≥ 3, holes, doublets {#unit-kinds}
-
-| Unit | Electron | Hole |
-| - | - | - |
-| Geminal | `K`, K ≥ 2: 2 electrons; FON n, Σ n = 2 | `"hK"`, K ≥ 3: 2K − 2 electrons; FON h = 2 − n, Σ h = 2 |
-| Doublet | `"dK"`, K ≥ 1: 1 electron; no FON | `"hdK"`, K ≥ 2: 2K − 1 electrons; no FON |
-
-A hole unit is the particle–hole mirror of the electron unit: a width-2 hole geminal would be the ordinary pair and a width-1 hole doublet the SOMO, hence K ≥ 3 and K ≥ 2. An active space holds at least one geminal and at most one doublet; for odd N without a doublet token the SOMO is the implicit `d1`.
-
-The PPS geminal over the slots $p_1, \dots, p_K$ of one electron geminal of width $K$:
-
-$$
-\Phi_0 = \sum_{k=1}^{K} s_k \sqrt{\tfrac{n_{p_k}}{2}}\;|p_k\bar p_k|, \qquad \sum_{k=1}^{K} n_{p_k} = 2, \qquad s = (+, -, \dots, -).
-$$
-
-For $K = 2$ this is $\Phi_0$ of [Geminals](#geminals). The anchor slot carries the + sign: the first slot of an electron geminal, default signs $(+, -, \dots, -)$; the last slot of a hole geminal, default signs $(-, \dots, -, +)$. For $K \ge 3$ the signs of the other $K - 1$ slots are variational: the FON solver compares the $2^{K-1}$ sign patterns, starting from the default, and keeps the lowest-energy one; the result is published as `REKS ROOT SIGNS` (`REKS M_ROOT SIGNS`, … for higher generations). A doublet carries no FON; its aufbau slot is the first orbital of an electron doublet, the last of a hole doublet.
-
-With HF and $\delta \to \infty$ ([`reks_fon_interp_delta`](https://reksstudio.github.io/learn/reference/options/index.md#row-reks_fon_interp_delta) $10^{10}$), $f(x) = \sqrt{x}$ ([Coupling Δ and factor f](#coupling)) and $E(\mathrm{PPS1})$ equals $\langle\Psi|H|\Psi\rangle$ of the product $\Psi$ of the geminals $\Phi_0$ in the converged orbitals, $H$ the Hamiltonian of the active space with the core frozen. A product of geminals is GVB, not CAS: it has no correlation between the geminals, so CASCI in the same orbitals is lower for two geminals; for one geminal CASCI equals $E(\mathrm{PPS1})$. Slots and seeds of each unit kind: [Slots of each unit kind](https://reksstudio.github.io/learn/procedure/index.md#unit-slots).
-
-Used in: [P1. One pair](https://reksstudio.github.io/learn/path/p1/index.md#p1), [Lone pair over three orbitals: BH, REKS(2,3) 3](https://reksstudio.github.io/learn/branch/units/index.md#case-wide-bh-23), [Hole geminal: REKS(4,3) h3](https://reksstudio.github.io/learn/branch/units/index.md#case-hole-43), [Electron doublet over two orbitals: REKS(3,4) 2 d2](https://reksstudio.github.io/learn/branch/units/index.md#case-doublet-34), [Implicit SOMO: REKS(3,3) 2 d1](https://reksstudio.github.io/learn/branch/units/index.md#case-odd-33).
 
 ### Ensemble Kohn–Sham reference and FONs {#ensemble-fons}
 
@@ -77,7 +52,7 @@ $$
 n_p + n_q = 2.
 $$
 
-There are six simplest geminals, three singlets and three triplets with $m = 0, \pm 1$:
+The pair has six geminals, three singlets and three triplets with $m = 0, \pm 1$:
 
 $$
 \begin{aligned} \Phi_0 &= \tfrac{1}{\sqrt2}\big(\sqrt{n_p}\,|p\bar p| - \sqrt{n_q}\,|q\bar q|\big) && \text{perfectly paired}\\ \Phi_2 &= \tfrac{1}{\sqrt2}\big(\sqrt{n_q}\,|p\bar p| + \sqrt{n_p}\,|q\bar q|\big) && \text{doubly excited}\\ \Phi_1 &= \tfrac{1}{\sqrt2}\big(|p\bar q| + |q\bar p|\big) && \text{open-shell singlet}\\ \Phi_{\mathrm{T0}} &= \tfrac{1}{\sqrt2}\big(|p\bar q| - |q\bar p|\big) && \text{triplet, } m = 0\\ \Phi_{\mathrm{T+}} &= |pq|, \quad \Phi_{\mathrm{T-}} = |\bar p\bar q| && \text{triplet, } m = \pm 1 \>. \end{aligned}
@@ -89,13 +64,13 @@ Used in: [P1. One pair](https://reksstudio.github.io/learn/path/p1/index.md#p1).
 
 ### Pairing scheme {#pairing-scheme}
 
-A pairing scheme partitions the `M` active orbitals into $P = N/2$ geminals. With pairs only (REKS(M,M)) each pair joins one orbital of the lower half with one of the upper half:
+A pairing scheme partitions the `M` active orbitals into $P$ geminals. In REKS(M,M) each geminal is a pair joining one orbital of the lower half with one of the upper half:
 
 $$
-P = M/2.
+P = N/2 = M/2.
 $$
 
-With [`REKS_GEMINAL_WIDTHS`](https://reksstudio.github.io/learn/reference/index.md#reks_geminal_widths) unit $i$ spans $K_i$ orbitals, $\sum_i K_i = M$: an electron geminal holds 2 electrons, a hole geminal $2K_i - 2$, a doublet unit 1 or $2K_i - 1$. `Pairing schemes` prints all orbitals of each unit.
+`Pairing schemes` prints the orbitals of each geminal.
 
 Scheme 0 pairs the active slots ($k = 0, 1, \dots$, labelled a, b, …) from the outside in: (2,2) (a,b); (4,4) (a,d) & (b,c); (6,6) (a,f) & (b,e) & (c,d):
 
@@ -103,7 +78,7 @@ $$
 (k,\; M-1-k), \qquad k = 0, \dots, P-1.
 $$
 
-REKS(M,M) with pairs has $P!$ schemes, numbered from 0: one for (2,2), two for (4,4), six for (6,6) ([Active space and catalog](https://reksstudio.github.io/learn/reference/index.md#catalog)).
+REKS(M,M) has $P!$ schemes, numbered from 0: one for (2,2), two for (4,4), six for (6,6) ([Active space and catalog](https://reksstudio.github.io/learn/reference/index.md#catalog)).
 
 Used in: [P4. Two pairs](https://reksstudio.github.io/learn/path/p4/index.md#p4).
 
@@ -118,10 +93,10 @@ $$
 One scheme carries $3^P$ singlet configurations, named by type ([Active space and catalog](https://reksstudio.github.io/learn/reference/index.md#catalog)). Its energy is a weighted sum of microstate energies, the coefficients being functions of the FONs ([Filatov et al., Phys. Chem. Chem. Phys. 2016, 18, 21040](#filatov2016-gvb-ansatz)):
 
 $$
-E^X = \sum_L C_L^X(\{n\})\,E_L, \qquad \sum_L C_L^X = S_{XX},
+E^X = \sum_L C_L^X(\{n\})\,E_L, \qquad \sum_L C_L^X = S_{XX} = 1,
 $$
 
-the FON normalizes the configuration to 1 for pairs, and possibly below 1 for a configuration with wider geminals ([SI Hamiltonian and overlap](#si-hamiltonian)).
+$S_{XX}$ the diagonal element of the overlap ([SI Hamiltonian and overlap](#si-hamiltonian)): the FONs of each pair normalize its geminal.
 
 Used in: [P2. Broken π bond](https://reksstudio.github.io/learn/path/p2/index.md#p2).
 
@@ -147,11 +122,13 @@ $E_{\mathrm{OSS}}$ and $E_{\mathrm{T}}$ carry no FON.
 
 As the closed-shell limit ($n_a \to 2$) is approached, the factor $f$ suppresses the $\Delta$ term, thereby avoiding the double-counting of correlation by both the formalism and the functional. At $n_a = n_b = 1$ it equals 1 ([Moreira et al., J. Chem. Theory Comput. 2007, 3, 764](#moreira2007-interpolation)). $\delta$ is [`REKS_FON_INTERP_DELTA`](https://reksstudio.github.io/learn/reference/options/index.md#row-reks_fon_interp_delta) (default 0.4, [Fractional occupation numbers (FONs)](https://reksstudio.github.io/learn/reference/run-control/index.md#fons)).
 
-Used in: [P2. Broken π bond](https://reksstudio.github.io/learn/path/p2/index.md#p2), [Lone pair over three orbitals: BH, REKS(2,3) 3](https://reksstudio.github.io/learn/branch/units/index.md#case-wide-bh-23).
+With Hartree–Fock and $\delta \to \infty$ ([`reks_fon_interp_delta`](https://reksstudio.github.io/learn/reference/options/index.md#row-reks_fon_interp_delta) $10^{10}$), $f(x) = \sqrt{x}$ and $E_{\mathrm{PPS1}}$ equals $\langle\Psi|H|\Psi\rangle$ of the product $\Psi$ of the geminals $\Phi_0$ in the converged orbitals, $H$ the Hamiltonian of the active space with the core frozen. A product of geminals is GVB, not CAS: it has no correlation between the geminals, so CASCI in the same orbitals is lower for two or more geminals; for one geminal CASCI equals $E_{\mathrm{PPS1}}$.
+
+Used in: [P2. Broken π bond](https://reksstudio.github.io/learn/path/p2/index.md#p2).
 
 ### FON set and generation {#fon-generation}
 
-The **generation** of a configuration is its number of open pairs: $\Phi_1$, and a triplet of geminals ($\Phi_{\mathrm{T+}}$, $\Phi_{\mathrm{T0}}$, $\Phi_{\mathrm{T-}}$) in a manifold of positive $2S$. A FON set keeps the FONs of one generation, pairing scheme, and run sector; all configurations of that set use the same FONs. $\Phi_0$ and $\Phi_2$ of one pair use the same FONs; $\Phi_1$ and $\Phi_{\mathrm{T0}}$ use none. FON-set labels: [FON sets](https://reksstudio.github.io/learn/reference/index.md#fon-sets).
+The **generation** of a configuration is its number of open pairs: $\Phi_1$, and a triplet of geminals ($\Phi_{\mathrm{T+}}$, $\Phi_{\mathrm{T0}}$, $\Phi_{\mathrm{T-}}$) in a manifold of positive $2S$. A FON set keeps the FONs of one generation, pairing scheme, and run sector. Within a set, the configurations that differ only in $\Phi_0$ or $\Phi_2$ of their closed pairs form a **family**, named after its root, the member with $\Phi_0$ in every closed pair. A family uses one set of FONs and shares it with no other family: in REKS(6,6), `OSS1` and `OSS2` both have the closed pair (c,d), each with its own FON. $\Phi_0$ and $\Phi_2$ of one pair use the same FONs; $\Phi_1$ and $\Phi_{\mathrm{T0}}$ use none. FON-set labels: [FON sets](https://reksstudio.github.io/learn/reference/index.md#fon-sets).
 
 Used in: [P4. Two pairs](https://reksstudio.github.io/learn/path/p4/index.md#p4).
 
@@ -185,13 +162,13 @@ Used in: [P3. Seed orbitals](https://reksstudio.github.io/learn/path/p3/index.md
 
 ### Spin-polarized configurations {#sps-configurations}
 
-In REKS(4,4) the double open-shell singlet (DOSS) and the doubly spin-polarized state (DSPS) both arise from two simultaneous OSS-type one-electron transitions between the active orbitals: DOSS couples two open-shell singlet pairs to an overall singlet, DSPS can be viewed as two triplet excitations coupled to an overall singlet, and the two are orthogonalized ([Filatov et al., J. Chem. Phys. 2017, 147, 064104](#filatov2017-extended-space)). Fully open configurations of different schemes overlap (overlap −½ for the two DOSS configurations of REKS(4,4)); the catalog replaces them by a set orthogonalized by sequential Gram–Schmidt procedure across schemes, the spin-polarized configurations (`SPS`) `DOSS_SPS_k`, `T_OSS_SPS_k`, …, in which each member $k$ after the first is orthogonal to the preceding members ([Komarov et al., ChemRxiv 2026](#komarov2026-reks-studio)). They carry no FON.
+In REKS(4,4) the double open-shell singlet (DOSS) and the doubly spin-polarized state (DSPS) both arise from two simultaneous OSS-type one-electron transitions between the active orbitals: DOSS couples two open-shell singlet pairs to an overall singlet, DSPS can be viewed as two triplet excitations coupled to an overall singlet, and the two are orthogonalized ([Filatov et al., J. Chem. Phys. 2017, 147, 064104](#filatov2017-extended-space)). Fully open configurations of different schemes overlap (overlap −½ for the two DOSS configurations of REKS(4,4)); the catalog replaces them by a set orthogonalized by sequential Gram–Schmidt procedure across schemes, the spin-polarized configurations (`SPS`) `DOSS_SPS_k`, `T_OSS_SPS_k`, …, in which each member $k$ after the first is orthogonal to the preceding members ([Komarov et al., ChemRxiv 2026](#2026_komarov_automated)). They carry no FON.
 
 Used in: [P4. Two pairs](https://reksstudio.github.io/learn/path/p4/index.md#p4).
 
 ### Spin manifold and run sector {#run-sector}
 
-A manifold is one total spin $2S$ of the catalog. The sectors of a run are the manifolds addressed by any SA block or SI group, in ascending $2S$, sector 0 being the lowest. Every configuration has the canonical total $M_S$ (0 for even `N`, 1/2 for odd `N`), so all sectors share one determinant space and one set of orbitals, and the molecular multiplicity remains canonical (1 for even `N`, 2 for odd `N`) ([Active space](https://reksstudio.github.io/learn/reference/index.md#active-space), [Spin manifolds (2S) and multi-manifold runs](https://reksstudio.github.io/learn/reference/index.md#spin-manifolds)).
+A manifold is one total spin $2S$ of the catalog. The sectors of a run are the manifolds addressed by any SA block or SI group, in ascending $2S$, sector 0 being the lowest. Every configuration has $M_S = 0$, so all sectors share one determinant space and one set of orbitals, and the molecular multiplicity of the input is 1 ([Active space](https://reksstudio.github.io/learn/reference/index.md#active-space), [Spin manifolds (2S) and multi-manifold runs](https://reksstudio.github.io/learn/reference/index.md#spin-manifolds)).
 
 A 2S = 2 configuration holds one $\Phi_{\mathrm{T0}}$. In 2S ≥ 4 (`TT_SPS_0`, `TTT_SPS_0`) the $n_T$ triplet geminals couple to $S = n_T$ through $\Phi_{\mathrm{T+}}$, $\Phi_{\mathrm{T0}}$, $\Phi_{\mathrm{T-}}$ with Clebsch–Gordan coefficients, e.g.
 
@@ -209,13 +186,13 @@ Used in: [P2. Broken π bond](https://reksstudio.github.io/learn/path/p2/index.m
 
 ### SI-only FONs {#si-only-fons}
 
-FONs that no SA configuration uses (higher generations, or schemes absent from the SA pool) are optimized once after the SCF, with the SA FONs held fixed. Each SI-only geminal belongs to its primary configuration $Y$, the lowest-index configuration of the cassette among those that use it. Its FONs minimize, at the microstate energies $E_L$ of the converged SA orbitals,
+The FONs of a family ([FON set and generation](#fon-generation)) without a member in the SA pool are optimized once after the SCF. They minimize the energy of the root $Y$ of the family at the microstate energies $E_L$ of the converged SA orbitals,
 
 $$
 E^Y = \sum_L C_L^Y(\{n\})\,E_L, \qquad \eta \le n_p \le 2 - \eta,
 $$
 
-for a pair; in a geminal of width $K$ each free FON is $\ge \eta$ and their sum $\le 2 - \eta$; $\eta$ = [`SI_REKS_FON_BOUND_MARGIN`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_fon_bound_margin) (default $10^{-8}$). A FON pushed past its bound stops on it and counts as converged there. `REKS_<L>_FON` does not apply. The geminals of one generation with the same $Y$ are solved jointly; Gauss–Seidel sweeps over these groups repeat until no FON changes by more than $10^{-7}$. Output: [FONs of the SI-only geminals](https://reksstudio.github.io/learn/reference/properties/index.md#si-fons).
+$n_p$ the free FON of the pair, $\eta$ = [`REKS_FON_MIN`](https://reksstudio.github.io/learn/reference/options/index.md#row-reks_fon_min) (default $10^{-8}$). The FONs of a family are solved jointly, from several starting points, the lowest $E^Y$ kept; no family depends on another. A FON pushed past its bound stops on it and counts as converged there. `REKS_<L>_FON` does not apply. A family with members in the SA pool keeps its SCF FONs in every configuration. Output: [FONs of the SI-only geminals](https://reksstudio.github.io/learn/reference/properties/index.md#si-fons).
 
 Used in: [P4. Two pairs](https://reksstudio.github.io/learn/path/p4/index.md#p4).
 
@@ -231,7 +208,7 @@ $$
 F^{\sigma}_L(pq) = h_{pq} + \sum_{c\,\in\,\text{core}}\big[2(pq|cc) - (pc|cq)\big] + \sum_{r\,\in\,L}\big[(pq|rr) - \delta_{\sigma_r\sigma}\,(pr|rq)\big],
 $$
 
-shown for HF; using a DFT functional, the exchange terms carry the exact-exchange fraction (the long-range fraction for the long-range part of a range-separated functional), and the spin-polarized XC potential of the microstate density (core included) is added. A spin-difference term takes the same mean of $\pm(F^{\alpha} - F^{\beta})$ over two microstates. $\mathbf{S}$ depends on the FONs only. Between configurations of pairs, it is diagonal within one scheme and non-diagonal across schemes; configurations of a wider geminal overlap within their scheme. Each cassette solves
+shown for HF; using a DFT functional, the exchange terms carry the exact-exchange fraction (the long-range fraction for the long-range part of a range-separated functional), and the spin-polarized XC potential of the microstate density (core included) is added. A spin-difference term takes the same mean of $\pm(F^{\alpha} - F^{\beta})$ over two microstates. $\mathbf{S}$ depends on the FONs only; it is diagonal within one scheme and non-diagonal across schemes. Each cassette solves
 
 $$
 \mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}.
@@ -272,10 +249,10 @@ In the basis left after the null modes (dimension $r$), each cassette solves the
 The catalogs shipped with Psi4 end at REKS(6,6) (161 singlet configurations), so `AUTO` runs `DIRECT` on them; a cassette above 4000 configurations, from a catalog in `PSI4_REKS_CATALOG` ([Active space and catalog](https://reksstudio.github.io/learn/reference/index.md#catalog)), runs `DAVIDSON`. Davidson computes
 
 $$
-k = \min\big(r,\ n_{\mathrm{req}} + \max(4, \lceil n_{\mathrm{req}}/4 \rceil)\big), \qquad n_{\mathrm{req}} = \min\big(r,\ \max(1,\ n_{\mathrm{store}},\ n_{\mathrm{print}},\ 1 + r_{\max})\big),
+k = \min\big(r,\ n_{\mathrm{req}} + \max(4, \lceil n_{\mathrm{req}}/4 \rceil)\big), \qquad n_{\mathrm{req}} = \min\big(r,\ \max(1,\ n_{\mathrm{store}},\ n_{\mathrm{report}},\ 1 + r_{\max})\big),
 $$
 
-$n_{\mathrm{store}}$, $n_{\mathrm{print}}$ the counts of [`SI_REKS_STORE_STATES`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_store_states) and [`SI_REKS_PRINT_STATES`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_print_states), $r_{\max}$ the highest root named in [`SI_REKS_GRAD`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_grad), [`SI_REKS_NAC`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_nac) or [`SI_REKS_PROPERTY_FOR`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_property_for); a count of `-1` stands for the 50 lowest roots. The search space holds up to
+$n_{\mathrm{store}}$, $n_{\mathrm{report}}$ the counts of [`SI_REKS_STORE_STATES`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_store_states) and [`SI_REKS_REPORT_STATES`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_report_states), $r_{\max}$ the highest root named in [`SI_REKS_GRAD`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_grad), [`SI_REKS_NAC`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_nac) or [`SI_REKS_PROPERTY_FOR`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_property_for); a count of `-1` stands for the 50 lowest roots. The search space holds up to
 
 $$
 m = \min\big(r,\ \max(40,\ 16k)\big)
@@ -294,7 +271,7 @@ $$
 \lVert(\mathbf A - \theta)\,\mathbf x\rVert_2 \le \tau, \qquad \tau = \texttt{SI\_REKS\_DAVIDSON\_R\_CONVERGENCE} = 10^{-12}\ E_{\mathrm h};
 $$
 
-a root whose residual stalls at the rounding level of its product is accepted there, and that level is printed. When the last computed root lies within [`REKS_GRAD_DEGEN_TOL`](https://reksstudio.github.io/learn/reference/options/index.md#row-reks_grad_degen_tol) of the last requested one, $k$ grows by the margin and the iteration continues. Roots above $k$ are not computed: `SSR ENERGIES K=e` holds the $k$ roots ($r$ when the whole space is solved). Hexatriene REKS(6,6), singlet and triplet cassettes (r = 115, 117): with the default counts $m = r$; with 3 stored and printed states $k = 7$, $m = 112$, $p = r$, and one iteration converges. Output: [SI Davidson solver](https://reksstudio.github.io/learn/reference/properties/index.md#si-davidson).
+a root whose residual stalls at the rounding level of its product is accepted there, and that level is printed. When roots each within [`REKS_GRAD_DEGEN_TOL`](https://reksstudio.github.io/learn/reference/options/index.md#row-reks_grad_degen_tol) of the next connect the last requested root to the last computed one, $k$ grows by the margin and the iteration continues. Roots above $k$ are not computed: `SSR TOTAL ENERGIES (IN CASSETTE e)` holds the $k$ roots ($r$ when the whole space is solved). Hexatriene REKS(6,6), singlet and triplet cassettes (r = 115, 117): with the default counts $m = r$; with 3 stored and printed states $k = 7$, $m = 112$, $p = r$, and one iteration converges. Output: [SI Davidson solver](https://reksstudio.github.io/learn/reference/properties/index.md#si-davidson).
 
 Used in: [Lowest roots of a large cassette: Davidson](https://reksstudio.github.io/learn/branch/solvers/index.md#case-davidson).
 
@@ -316,7 +293,7 @@ $$
 \mathbf{H}\mathbf{c}_k = E_k\,\mathbf{S}\mathbf{c}_k.
 $$
 
-Roots are 0-based and sorted by energy; they are labeled by the spin letter (`S`, `D`, `T`, `Qa`, `Q`, `Sx`, `Sp`, `Oc`, `N`, `De`, `U`, `Du`, `Tr` for $2S$ = 0 … 12), counted from 0 on the lowest manifold (`S0`, `D0`) and from 1 on every other (`T1`, `Q1`) ([Spin manifolds (2S) and multi-manifold runs](https://reksstudio.github.io/learn/reference/index.md#spin-manifolds)). Physical roots exclude the overlap null modes and ghost roots more than 100 $E_{\mathrm{h}}$ above the lowest root ([Ghost states and a collapsed SI spectrum](https://reksstudio.github.io/learn/diagnose/index.md#diag-ghost-states)); `SSR ENERGIES K=e` holds every physical root of cassette e, on the Davidson path its computed roots ([SI eigensolver](#si-solver), [SSR state energies](https://reksstudio.github.io/learn/reference/properties/index.md#ssr-energies)).
+Roots are 0-based and sorted by energy; they are labeled by the spin letter (`S`, `T`, `Q`, `Sp`, `N`, `U` for $2S$ = 0, 2, … 10), counted from 0 on the lowest manifold (`S0`) and from 1 on every other (`T1`, `Q1`) ([Spin manifolds (2S) and multi-manifold runs](https://reksstudio.github.io/learn/reference/index.md#spin-manifolds)). Physical roots exclude the overlap null modes and ghost roots more than 100 $E_{\mathrm{h}}$ above the lowest root ([Ghost states and a collapsed SI spectrum](https://reksstudio.github.io/learn/diagnose/index.md#diag-ghost-states)); `SSR TOTAL ENERGIES (IN CASSETTE e)` holds every physical root of cassette e, on the Davidson path its computed roots ([SI eigensolver](#si-solver), [SSR state energies](https://reksstudio.github.io/learn/reference/properties/index.md#ssr-energies)).
 
 Used in: [P2. Broken π bond](https://reksstudio.github.io/learn/path/p2/index.md#p2), [P5. Spin states](https://reksstudio.github.io/learn/path/p5/index.md#p5).
 
@@ -378,10 +355,21 @@ Method:
 * SSR (SI-SA-REKS): Huix-Rotllant, M.; Filatov, M.; Gozem, S.; Schapiro, I.; Olivucci, M.; Ferré, N. Assessment of density functional theory for describing the correlation effects on the ground and excited state potential energy surfaces of a retinal chromophore model. *J. Chem. Theory Comput.* **2013**, *9*, 3917–3932. [doi:10.1021/ct4003465](https://doi.org/10.1021/ct4003465)
 * Reference excitation energies (QUEST); References of the dissociation results (TBE of the vertical excitations of C₂H₄ and N₂ (paper text)): Véril, M.; Scemama, A.; Caffarel, M.; Lipparini, F.; Boggio-Pasqua, M.; Jacquemin, D.; Loos, P.-F. QUESTDB: A database of highly accurate excitation energies for the electronic structure community. *WIREs Comput. Mol. Sci.* **2021**, *11*, e1517. [doi:10.1002/wcms.1517](https://doi.org/10.1002/wcms.1517)
 * Geometries of the zethrenes results: Hu, P.; Lee, S.; Herng, T. S.; Aratani, N.; Gonçalves, T. P.; Qi, Q.; Shi, X.; Yamada, H.; Huang, K.-W.; Ding, J.; Kim, D.; Wu, J. Toward tetraradicaloid: The effect of fusion mode on radical character and chemical reactivity. *J. Am. Chem. Soc.* **2016**, *138*, 1065–1077. [doi:10.1021/jacs.5b12532](https://doi.org/10.1021/jacs.5b12532)
-* Every REKS run (catalog generator and engine); (6,6) active space, or SI on a sector 2S > 0 (primary source): Komarov, K.; Filatov, M.; Min, S. K. Automated Symbolic Derivation Enables Scalable Ensemble DFT for Strongly Correlated Molecules and Materials. *ChemRxiv* **2026**. [doi:10.26434/chemrxiv.15008475/v1](https://doi.org/10.26434/chemrxiv.15008475/v1)
+* Every REKS run (catalog generator and engine); (6,6) active space, or SI on a sector 2S > 0 (primary source): Komarov, K.; Filatov, M.; Min, S. K. Automated Symbolic Derivation Enables Scalable Ensemble DFT for Strongly Correlated Molecules and Materials. *ChemRxiv* **2026**. [doi:10.26434/chemrxiv.15008475/v2](https://doi.org/10.26434/chemrxiv.15008475/v2)
+* Every REKS run (REKS Studio module of Psi4): Komarov, K.; Filatov, M.; Min, S. K. REKS Studio: A Unified Framework for Ground and Excited States of Strongly Correlated Systems Enabled by Automated Symbolic Derivation of Ensemble DFT (REKS/SSR) Methods. *ChemRxiv* **2026**. [doi:10.26434/chemrxiv.15013232/v1](https://doi.org/10.26434/chemrxiv.15013232/v1)
 * BH\&HLYP functional (half-and-half mixing; the reference Libxc gives for HYB_GGA_XC_BHANDHLYP): Becke, A. D. A new mixing of Hartree–Fock and local density-functional theories. *J. Chem. Phys.* **1993**, *98*, 1372–1377. [doi:10.1063/1.464304](https://doi.org/10.1063/1.464304)
 * BH\&HLYP functional (B88 exchange): Becke, A. D. Density-functional exchange-energy approximation with correct asymptotic behavior. *Phys. Rev. A* **1988**, *38*, 3098–3100. [doi:10.1103/PhysRevA.38.3098](https://doi.org/10.1103/PhysRevA.38.3098)
 * BH\&HLYP functional (LYP correlation): Lee, C.; Yang, W.; Parr, R. G. Development of the Colle-Salvetti correlation-energy formula into a functional of the electron density. *Phys. Rev. B* **1988**, *37*, 785–789. [doi:10.1103/PhysRevB.37.785](https://doi.org/10.1103/PhysRevB.37.785)
+* M08-SO functional: Zhao, Y.; Truhlar, D. G. Exploring the limit of accuracy of the global hybrid meta density functional for main-group thermochemistry, kinetics, and noncovalent interactions. *J. Chem. Theory Comput.* **2008**, *4*, 1849–1868. [doi:10.1021/ct800246v](https://doi.org/10.1021/ct800246v)
+* ωB97X functional: Chai, J.-D.; Head-Gordon, M. Systematic optimization of long-range corrected hybrid density functionals. *J. Chem. Phys.* **2008**, *128*, 084106. [doi:10.1063/1.2834918](https://doi.org/10.1063/1.2834918)
+* Correlation-consistent basis sets (cc-pVXZ, H, B–Ne): Dunning, T. H., Jr. Gaussian basis sets for use in correlated molecular calculations. I. The atoms boron through neon and hydrogen. *J. Chem. Phys.* **1989**, *90*, 1007–1023. [doi:10.1063/1.456153](https://doi.org/10.1063/1.456153)
+* Correlation-consistent basis sets (diffuse functions, aug-): Kendall, R. A.; Dunning, T. H., Jr.; Harrison, R. J. Electron affinities of the first-row atoms revisited. Systematic basis sets and wave functions. *J. Chem. Phys.* **1992**, *96*, 6796–6806. [doi:10.1063/1.462569](https://doi.org/10.1063/1.462569)
+* Correlation-consistent basis sets (Al–Ar): Woon, D. E.; Dunning, T. H., Jr. Gaussian basis sets for use in correlated molecular calculations. III. The atoms aluminum through argon. *J. Chem. Phys.* **1993**, *98*, 1358–1371. [doi:10.1063/1.464303](https://doi.org/10.1063/1.464303)
+* Density fitting of J and K (JKFIT auxiliary basis sets): Weigend, F. A fully direct RI-HF algorithm: Implementation, optimised auxiliary basis sets, demonstration of accuracy and efficiency. *Phys. Chem. Chem. Phys.* **2002**, *4*, 4285–4291. [doi:10.1039/b204199p](https://doi.org/10.1039/b204199p)
+* SG-1 grid: Gill, P. M. W.; Johnson, B. G.; Pople, J. A. A standard grid for density functional calculations. *Chem. Phys. Lett.* **1993**, *209*, 506–512. [doi:10.1016/0009-2614(93)80125-9](https://doi.org/10.1016/0009-2614\(93\)80125-9)
+* Reference excitation energies (QUEST) (QUEST3): Loos, P.-F.; Lipparini, F.; Boggio-Pasqua, M.; Scemama, A.; Jacquemin, D. A mountaineering strategy to excited states: Highly accurate energies and benchmarks for medium sized molecules. *J. Chem. Theory Comput.* **2020**, *16*, 1711–1741. [doi:10.1021/acs.jctc.9b01216](https://doi.org/10.1021/acs.jctc.9b01216)
+* Reference excitation energies (QUEST) (QUEST6): Loos, P.-F.; Comin, M.; Blase, X.; Jacquemin, D. Reference energies for intramolecular charge-transfer excitations. *J. Chem. Theory Comput.* **2021**, *17*, 3666–3686. [doi:10.1021/acs.jctc.1c00226](https://doi.org/10.1021/acs.jctc.1c00226)
+* Reference excitation energies (QUEST) (QUEST7): Loos, P.-F.; Jacquemin, D. A mountaineering strategy to excited states: Highly accurate energies and benchmarks for bicyclic systems. *J. Phys. Chem. A* **2021**, *125*, 10174–10188. [doi:10.1021/acs.jpca.1c08524](https://doi.org/10.1021/acs.jpca.1c08524)
 
 Properties:
 
@@ -394,7 +382,7 @@ Properties:
 * References of the dissociation results (basis-set sensitivity of DFT (paper text)): Bursch, M.; Mewes, J.-M.; Hansen, A.; Grimme, S. Best-practice DFT protocols for basic molecular computational chemistry. *Angew. Chem. Int. Ed.* **2022**, *61*, e202205735. [doi:10.1002/anie.202205735](https://doi.org/10.1002/anie.202205735)
 * References of the dissociation results (C₂ bonding (paper text)): Shaik, S.; Rzepa, H. S.; Hoffmann, R. One molecule, two atoms, three views, four bonds?. *Angew. Chem. Int. Ed.* **2013**, *52*, 3020–3033. [doi:10.1002/anie.201208206](https://doi.org/10.1002/anie.201208206)
 * References of the dissociation results (Table III: C₂ X, a, A, B, HCI extrapolated to FCI, frozen core, cc-pV5Z): Holmes, A. A.; Umrigar, C. J.; Sharma, S. Excited states using semistochastic heat-bath configuration interaction. *J. Chem. Phys.* **2017**, *147*, 164111. [doi:10.1063/1.4998614](https://doi.org/10.1063/1.4998614)
-* Geometries of the large-molecules results (TNS); Experiment and models of the large-molecules results (TNS: IETS on Au(111) and models): Hieulle, J.; Castro, S.; Friedrich, N.; Vegliante, A.; Romero Lara, F.; Sanz, S.; Rey, D.; Corso, M.; Frederiksen, T.; Pascual, J. I.; Peña, D. On-surface synthesis and collective spin excitations of a triangulene-based nanostar. *Angew. Chem. Int. Ed.* **2021**, *60*, 25224–25229. [doi:10.1002/anie.202108301](https://doi.org/10.1002/anie.202108301)
+* References of the dissociation results (Table 1: C₂ states formed from two C(³P) atoms, X, a, A, B among them): Babb, J. F.; Smyth, R. T.; McLaughlin, B. M. Dicarbon formation in collisions of two carbon atoms. *Astrophys. J.* **2019**, *876*, 38. [doi:10.3847/1538-4357/ab1088](https://doi.org/10.3847/1538-4357/ab1088)
 * Geometries of the large-molecules results (TTR); Experiment and models of the large-molecules results (TTR: IETS on Au(111) and models): Song, S.; Pinar Solé, A.; Matěj, A.; Li, G.; Stetsovych, O.; Soler, D.; Yang, H.; Telychko, M.; Li, J.; Kumar, M.; Chen, Q.; Edalatmanesh, S.; Brabec, J.; Veis, L.; Wu, J.; Jelinek, P.; Lu, J. Highly entangled polyradical nanographene with coexisting strong correlation and topological frustration. *Nat. Chem.* **2024**, *16*, 938–944. [doi:10.1038/s41557-024-01453-9](https://doi.org/10.1038/s41557-024-01453-9)
 * Mayer bond index: Mayer, I. Charge, bond order and valence in the ab initio SCF theory. *Chem. Phys. Lett.* **1983**, *97*, 270–274. [doi:10.1016/0009-2614(83)80005-0](https://doi.org/10.1016/0009-2614\(83\)80005-0)
 * Odd and unpaired electrons (N_D, N_U, N_U,nl) (N_D): Takatsuka, K.; Fueno, T.; Yamaguchi, K. Distribution of odd electrons in ground-state molecules. *Theor. Chim. Acta* **1978**, *48*, 175–183. [doi:10.1007/BF00549017](https://doi.org/10.1007/BF00549017)
@@ -419,9 +407,7 @@ Solvers:
 * GVB-DIIS solvers (multishell Fock extrapolation): Muller, R. P.; Langlois, J.-M.; Ringnalda, M. N.; Friesner, R. A.; Goddard, W. A. A generalized direct inversion in the iterative subspace approach for generalized valence bond wave functions. *J. Chem. Phys.* **1994**, *100*, 1226–1235. [doi:10.1063/1.466653](https://doi.org/10.1063/1.466653)
 * GVB-DIIS solvers (orbital-rotation DIIS): Ionova, I. V.; Carter, E. A. Orbital-based direct inversion in the iterative subspace for the generalized valence bond method. *J. Chem. Phys.* **1995**, *102*, 1251–1256. [doi:10.1063/1.468912](https://doi.org/10.1063/1.468912)
 * GVB-DIIS solvers (r-GDIIS extension): Sethio, D.; Azzopardi, E.; Fdez. Galván, I.; Lindh, R. A story of three levels of sophistication in SCF/KS-DFT orbital optimization procedures. *J. Phys. Chem. A* **2024**, *128*, 2472–2486. [doi:10.1021/acs.jpca.3c07647](https://doi.org/10.1021/acs.jpca.3c07647)
-* Trust-region solver (TRAH) (Ch. 4 and 11): Nocedal, J.; Wright, S. J. *Numerical Optimization*, 2nd ed.; Springer: New York, 2006. ISBN 978-0-387-30303-1.
-* Trust-region solver (TRAH): Baker, J. An algorithm for the location of transition states. *J. Comput. Chem.* **1986**, *7*, 385–395. [doi:10.1002/jcc.540070402](https://doi.org/10.1002/jcc.540070402)
-* Trust-region solver (TRAH): Cerjan, C. J.; Miller, W. H. On finding transition states. *J. Chem. Phys.* **1981**, *75*, 2800–2806. [doi:10.1063/1.442352](https://doi.org/10.1063/1.442352)
+* Trust-region solver (TRAH): Conn, A. R.; Gould, N. I. M.; Toint, P. L. *Trust-Region Methods*; SIAM: Philadelphia, 2000. [doi:10.1137/1.9780898719857](https://doi.org/10.1137/1.9780898719857)
 * Trust-region solver (TRAH): Helmich-Paris, B. A trust-region augmented Hessian implementation for restricted and unrestricted Hartree–Fock and Kohn–Sham methods. *J. Chem. Phys.* **2021**, *154*, 164104. [doi:10.1063/5.0040798](https://doi.org/10.1063/5.0040798)
 * Trust-region solver (TRAH) (state-averaged form): Helmich-Paris, B. A trust-region augmented Hessian implementation for state-specific and state-averaged CASSCF wave functions. *J. Chem. Phys.* **2022**, *156*, 204104. [doi:10.1063/5.0090447](https://doi.org/10.1063/5.0090447)
 

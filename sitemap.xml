@@ -17,10 +17,8 @@
 <url><loc>https://reksstudio.github.io/main/results/dissociation/h8/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/dissociation/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/dissociation/n2/</loc></url>
-<url><loc>https://reksstudio.github.io/main/results/exactness/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/large-molecules/</loc></url>
-<url><loc>https://reksstudio.github.io/main/results/large-molecules/tns/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/large-molecules/ttr/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest3-acetone/</loc></url>
@@ -66,6 +64,7 @@
 <url><loc>https://reksstudio.github.io/main/results/quest/quest6-aminobenzonitrile/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest6-aniline/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest6-azulene/</loc></url>
+<url><loc>https://reksstudio.github.io/main/results/quest/quest6-benzonitrile/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest6-benzothiadiazole/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest6-dimethylaniline/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest6-dipeptide/</loc></url>
@@ -79,10 +78,14 @@
 <url><loc>https://reksstudio.github.io/main/results/quest/quest6-quinoxaline/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest6-tdmabn/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest6-twisted-n-phenylpyrrole/</loc></url>
+<url><loc>https://reksstudio.github.io/main/results/quest/quest7-azulene/</loc></url>
+<url><loc>https://reksstudio.github.io/main/results/quest/quest7-benzothiadiazole/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest7-benzoxadiazole/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest7-diketopyrrolopyrrole/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest7-furofuran/</loc></url>
+<url><loc>https://reksstudio.github.io/main/results/quest/quest7-phthalazine/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest7-pyrrolopyrrole/</loc></url>
+<url><loc>https://reksstudio.github.io/main/results/quest/quest7-quinoxaline/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest7-thienothiophene/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/quest/quest7-ttf/</loc></url>
 <url><loc>https://reksstudio.github.io/main/results/zethrenes/fp/</loc></url>
@@ -102,6 +105,6 @@
 <url><loc>https://reksstudio.github.io/manual/reference/</loc></url>
 <url><loc>https://reksstudio.github.io/manual/run-control/</loc></url>
 <url><loc>https://reksstudio.github.io/manual/setup/</loc></url>
-<url><loc>https://reksstudio.github.io/manual/wide-geminals/</loc></url>
+<url><loc>https://reksstudio.github.io/papers/</loc></url>
 <url><loc>https://reksstudio.github.io/team/</loc></url>
 </urlset>

@@ -1,676 +1,1249 @@
-quest	molecule	functional	state	active_space	tbe_irrep	tbe_eV	ssr_irrep	ssr_eV	delta_eV	used
-3	acetone	BHHLYP	S1	(4,4)	A2	4.47	A2	4.616	0.146	1
-3	acetone	M08-SO	S1	(4,4)	A2	4.47	A2	4.607	0.137	1
-3	acetone	wB97X	S1	(4,4)	A2	4.47	A2	4.671	0.201	1
-3	acetone	BHHLYP	T1	(4,4)	A2	4.13	A2	4.146	0.016	1
-3	acetone	M08-SO	T1	(4,4)	A2	4.13	A2	4.248	0.118	1
-3	acetone	wB97X	T1	(4,4)	A2	4.13	A2	4.198	0.068	1
-3	acetone	BHHLYP	T2	(2,2)	A1	6.25	A1	5.992	-0.258	1
-3	acetone	BHHLYP	T2	(4,4)	A1	6.25	A1	6.658	0.408	0
-3	acetone	M08-SO	T2	(2,2)	A1	6.25	A1	6.355	0.105	1
-3	acetone	M08-SO	T2	(4,4)	A1	6.25	A1	7.034	0.783	0
-3	acetone	wB97X	T2	(2,2)	A1	6.25	A1	6.215	-0.035	1
-3	acetone	wB97X	T2	(4,4)	A1	6.25	A1	6.959	0.709	0
-3	acrolein	BHHLYP	S1	(4,4)	A''	3.78	A''	4.076	0.296	1
-3	acrolein	M08-SO	S1	(4,4)	A''	3.78	A''	4.168	0.388	1
-3	acrolein	wB97X	S1	(4,4)	A''	3.78	A''	4.172	0.392	0
-3	acrolein	wB97X	S1	(8,8)	A''	3.78	A''	3.917	0.137	1
-3	acrolein	BHHLYP	S2	(2,2)	A'	6.69	A'	6.548	-0.142	1
-3	acrolein	BHHLYP	S2	(4,4)	A'	6.69	A'	6.525	-0.165	0
-3	acrolein	BHHLYP	S2	(8,8)	A'	6.69	A'	6.870	0.180	0
-3	acrolein	M08-SO	S2	(2,2)	A'	6.69	A'	6.364	-0.326	0
-3	acrolein	M08-SO	S2	(4,4)	A'	6.69	A'	6.909	0.219	1
-3	acrolein	M08-SO	S2	(8,8)	A'	6.69	A'	6.364	-0.326	0
-3	acrolein	wB97X	S2	(2,2)	A'	6.69	A'	6.566	-0.124	0
-3	acrolein	wB97X	S2	(4,4)	A'	6.69	A'	6.481	-0.209	0
-3	acrolein	wB97X	S2	(8,8)	A'	6.69	A'	6.662	-0.029	1
-3	acrolein	BHHLYP	T1	(4,4)	A''	3.51	A''	3.675	0.165	1
-3	acrolein	M08-SO	T1	(4,4)	A''	3.51	A''	3.902	0.393	1
-3	acrolein	wB97X	T1	(4,4)	A''	3.51	A''	3.781	0.271	0
-3	acrolein	wB97X	T1	(8,8)	A''	3.51	A''	3.539	0.029	1
-3	acrolein	BHHLYP	T2	(2,2)	A'	3.94	A'	3.849	-0.091	0
-3	acrolein	BHHLYP	T2	(4,4)	A'	3.94	A'	3.948	0.008	1
-3	acrolein	BHHLYP	T2	(8,8)	A'	3.94	A'	3.876	-0.064	0
-3	acrolein	M08-SO	T2	(2,2)	A'	3.94	A'	3.988	0.048	1
-3	acrolein	M08-SO	T2	(4,4)	A'	3.94	A'	4.032	0.092	0
-3	acrolein	M08-SO	T2	(8,8)	A'	3.94	A'	3.811	-0.129	0
-3	acrolein	wB97X	T2	(2,2)	A'	3.94	A'	3.970	0.030	0
-3	acrolein	wB97X	T2	(4,4)	A'	3.94	A'	4.008	0.068	0
-3	acrolein	wB97X	T2	(8,8)	A'	3.94	A'	3.946	0.006	1
-3	benzene	BHHLYP	S1	(4,4)	B2u	5.06	B3u	5.881	0.821	0
-3	benzene	BHHLYP	S1	(6,6)	B2u	5.06	B3u	5.413	0.353	1
-3	benzene	BHHLYP	S1	(8,8)	B2u	5.06	B3u	5.452	0.392	0
-3	benzene	M08-SO	S1	(4,4)	B2u	5.06	B3u	5.772	0.712	0
-3	benzene	M08-SO	S1	(6,6)	B2u	5.06	B3u	5.370	0.310	1
-3	benzene	M08-SO	S1	(8,8)	B2u	5.06	B3u	5.401	0.341	0
-3	benzene	wB97X	S1	(4,4)	B2u	5.06	B3u	5.970	0.910	0
-3	benzene	wB97X	S1	(6,6)	B2u	5.06	B3u	5.497	0.437	1
-3	benzene	wB97X	S1	(8,8)	B2u	5.06	B3u	5.530	0.470	0
-3	benzene	BHHLYP	S2	(4,4)	B1u	6.45	B2u	6.258	-0.192	0
-3	benzene	BHHLYP	S2	(6,6)	B1u	6.45	B2u	6.205	-0.245	0
-3	benzene	BHHLYP	S2	(8,8)	B1u	6.45	B2u	6.306	-0.144	1
-3	benzene	M08-SO	S2	(4,4)	B1u	6.45	B2u	5.843	-0.607	1
-3	benzene	M08-SO	S2	(6,6)	B1u	6.45	B2u	5.772	-0.678	0
-3	benzene	M08-SO	S2	(8,8)	B1u	6.45	B2u	5.843	-0.607	0
-3	benzene	wB97X	S2	(4,4)	B1u	6.45	B2u	6.176	-0.274	0
-3	benzene	wB97X	S2	(6,6)	B1u	6.45	B2u	6.110	-0.340	0
-3	benzene	wB97X	S2	(8,8)	B1u	6.45	B2u	6.181	-0.269	1
-3	benzene	BHHLYP	T1	(4,4)	B1u	4.16	B2u	4.458	0.298	0
-3	benzene	BHHLYP	T1	(6,6)	B1u	4.16	B2u	4.235	0.075	1
-3	benzene	BHHLYP	T1	(8,8)	B1u	4.16	B2u	4.235	0.075	0
-3	benzene	M08-SO	T1	(4,4)	B1u	4.16	B2u	4.626	0.466	0
-3	benzene	M08-SO	T1	(6,6)	B1u	4.16	B2u	4.384	0.224	0
-3	benzene	M08-SO	T1	(8,8)	B1u	4.16	B2u	4.372	0.212	1
-3	benzene	wB97X	T1	(4,4)	B1u	4.16	B2u	4.559	0.399	0
-3	benzene	wB97X	T1	(6,6)	B1u	4.16	B2u	4.314	0.154	1
-3	benzene	wB97X	T1	(8,8)	B1u	4.16	B2u	4.322	0.162	0
-3	benzene	BHHLYP	T2	(4,4)	E1u	4.85	B2u	5.072	0.222	0
-3	benzene	BHHLYP	T2	(6,6)	E1u	4.85	B2u	4.837	-0.013	1
-3	benzene	BHHLYP	T2	(8,8)	E1u	4.85	B2u	4.866	0.016	0
-3	benzene	M08-SO	T2	(4,4)	E1u	4.85	B2u	5.221	0.371	0
-3	benzene	M08-SO	T2	(6,6)	E1u	4.85	B2u	5.016	0.166	1
-3	benzene	M08-SO	T2	(8,8)	E1u	4.85	B2u	5.044	0.194	0
-3	benzene	wB97X	T2	(4,4)	E1u	4.85	B2u	5.193	0.343	0
-3	benzene	wB97X	T2	(6,6)	E1u	4.85	B2u	4.958	0.108	1
-3	benzene	wB97X	T2	(8,8)	E1u	4.85	B2u	4.988	0.138	0
-3	butadiene	BHHLYP	S1	(2,2)	Bu	6.22	Bu	5.776	-0.444	0
-3	butadiene	BHHLYP	S1	(4,4)	Bu	6.22	Bu	5.916	-0.304	0
-3	butadiene	BHHLYP	S1	(6,6)	Bu	6.22	Bu	6.077	-0.143	1
-3	butadiene	M08-SO	S1	(2,2)	Bu	6.22	Bu	5.529	-0.691	0
-3	butadiene	M08-SO	S1	(4,4)	Bu	6.22	Bu	5.677	-0.543	0
-3	butadiene	M08-SO	S1	(6,6)	Bu	6.22	Bu	5.772	-0.448	1
-3	butadiene	wB97X	S1	(2,2)	Bu	6.22	Bu	5.954	-0.267	0
-3	butadiene	wB97X	S1	(4,4)	Bu	6.22	Bu	6.085	-0.135	0
-3	butadiene	wB97X	S1	(6,6)	Bu	6.22	Bu	6.248	0.028	1
-3	butadiene	BHHLYP	S2	(4,4)	Ag	6.50	Ag	6.321	-0.179	0
-3	butadiene	BHHLYP	S2	(6,6)	Ag	6.50	Ag	6.341	-0.159	1
-3	butadiene	M08-SO	S2	(4,4)	Ag	6.50	Ag	6.262	-0.238	0
-3	butadiene	M08-SO	S2	(6,6)	Ag	6.50	Ag	6.274	-0.226	1
-3	butadiene	wB97X	S2	(4,4)	Ag	6.50	Ag	6.212	-0.288	1
-3	butadiene	wB97X	S2	(6,6)	Ag	6.50	Ag	6.230	-0.270	0
-3	butadiene	BHHLYP	T1	(2,2)	Bu	3.36	Bu	3.534	0.174	0
-3	butadiene	BHHLYP	T1	(4,4)	Bu	3.36	Bu	3.356	-0.004	1
-3	butadiene	BHHLYP	T1	(6,6)	Bu	3.36	Bu	3.394	0.034	0
-3	butadiene	M08-SO	T1	(2,2)	Bu	3.36	Bu	3.710	0.350	0
-3	butadiene	M08-SO	T1	(4,4)	Bu	3.36	Bu	3.513	0.153	1
-3	butadiene	M08-SO	T1	(6,6)	Bu	3.36	Bu	3.551	0.192	0
-3	butadiene	wB97X	T1	(2,2)	Bu	3.36	Bu	3.707	0.347	0
-3	butadiene	wB97X	T1	(4,4)	Bu	3.36	Bu	3.513	0.153	1
-3	butadiene	wB97X	T1	(6,6)	Bu	3.36	Bu	3.558	0.198	0
-3	butadiene	BHHLYP	T2	(4,4)	Ag	5.20	Ag	5.087	-0.113	1
-3	butadiene	BHHLYP	T2	(6,6)	Ag	5.20	Ag	5.045	-0.155	0
-3	butadiene	M08-SO	T2	(4,4)	Ag	5.20	Ag	5.159	-0.041	1
-3	butadiene	M08-SO	T2	(6,6)	Ag	5.20	Ag	5.143	-0.057	0
-3	butadiene	wB97X	T2	(4,4)	Ag	5.20	Ag	5.245	0.044	0
-3	butadiene	wB97X	T2	(6,6)	Ag	5.20	Ag	5.236	0.036	1
-3	cyanoacetylene	BHHLYP	S1	(4,4)	Sigma-	5.80	A2	5.446	-0.354	1
-3	cyanoacetylene	BHHLYP	S1	(8,8)	Sigma-	5.80	A2	5.362	-0.439	0
-3	cyanoacetylene	M08-SO	S1	(4,4)	Sigma-	5.80	A2	5.703	-0.097	1
-3	cyanoacetylene	M08-SO	S1	(8,8)	Sigma-	5.80	A2	5.646	-0.154	0
-3	cyanoacetylene	wB97X	S1	(4,4)	Sigma-	5.80	A2	5.639	-0.161	1
-3	cyanoacetylene	wB97X	S1	(8,8)	Sigma-	5.80	A2	5.538	-0.262	0
-3	cyanoacetylene	BHHLYP	S2	(4,4)	Delta	6.07	A1	5.450	-0.620	1
-3	cyanoacetylene	BHHLYP	S2	(8,8)	Delta	6.07	A1	5.422	-0.648	0
-3	cyanoacetylene	M08-SO	S2	(4,4)	Delta	6.07	A1	5.056	-1.014	1
-3	cyanoacetylene	M08-SO	S2	(8,8)	Delta	6.07	A1	5.007	-1.063	0
-3	cyanoacetylene	wB97X	S2	(4,4)	Delta	6.07	A1	5.356	-0.714	1
-3	cyanoacetylene	wB97X	S2	(8,8)	Delta	6.07	A1	5.294	-0.776	0
-3	cyanoacetylene	BHHLYP	T1	(4,4)	Sigma+	4.44	A1	4.576	0.136	0
-3	cyanoacetylene	BHHLYP	T1	(8,8)	Sigma+	4.44	A1	4.571	0.131	1
-3	cyanoacetylene	M08-SO	T1	(4,4)	Sigma+	4.44	A1	4.874	0.434	0
-3	cyanoacetylene	M08-SO	T1	(8,8)	Sigma+	4.44	A1	4.843	0.403	1
-3	cyanoacetylene	wB97X	T1	(4,4)	Sigma+	4.44	A1	4.748	0.308	0
-3	cyanoacetylene	wB97X	T1	(8,8)	Sigma+	4.44	A1	4.731	0.291	1
-3	cyanoacetylene	BHHLYP	T2	(4,4)	Delta	5.21	A1	4.943	-0.267	0
-3	cyanoacetylene	BHHLYP	T2	(8,8)	Delta	5.21	A1	4.970	-0.240	1
-3	cyanoacetylene	M08-SO	T2	(4,4)	Delta	5.21	A1	5.240	0.030	0
-3	cyanoacetylene	M08-SO	T2	(8,8)	Delta	5.21	A1	5.181	-0.029	1
-3	cyanoacetylene	wB97X	T2	(4,4)	Delta	5.21	A1	5.123	-0.087	0
-3	cyanoacetylene	wB97X	T2	(8,8)	Delta	5.21	A1	5.124	-0.086	1
-3	cyanoformaldehyde	BHHLYP	S1	(4,4)	A''	3.81	A''	3.954	0.144	1
-3	cyanoformaldehyde	BHHLYP	S1	(6,6)	A''	3.81	A''	6.624	2.814	0
-3	cyanoformaldehyde	BHHLYP	S1	(8,8)	A''	3.81	A''	6.772	2.962	0
-3	cyanoformaldehyde	M08-SO	S1	(4,4)	A''	3.81	A''	4.088	0.278	1
-3	cyanoformaldehyde	wB97X	S1	(4,4)	A''	3.81	A''	4.103	0.293	1
-3	cyanoformaldehyde	wB97X	S1	(6,6)	A''	3.81	A''	6.782	2.972	0
-3	cyanoformaldehyde	BHHLYP	T1	(4,4)	A''	3.44	A''	3.451	0.011	1
-3	cyanoformaldehyde	BHHLYP	T1	(6,6)	A''	3.44	A''	6.227	2.787	0
-3	cyanoformaldehyde	BHHLYP	T1	(8,8)	A''	3.44	A''	6.351	2.911	0
-3	cyanoformaldehyde	M08-SO	T1	(4,4)	A''	3.44	A''	3.732	0.292	1
-3	cyanoformaldehyde	M08-SO	T1	(6,6)	A''	3.44	A''	6.348	2.908	0
-3	cyanoformaldehyde	M08-SO	T1	(8,8)	A''	3.44	A''	6.424	2.984	0
-3	cyanoformaldehyde	wB97X	T1	(4,4)	A''	3.44	A''	3.611	0.171	1
-3	cyanoformaldehyde	wB97X	T1	(6,6)	A''	3.44	A''	6.303	2.863	0
-3	cyanoformaldehyde	BHHLYP	T2	(2,2)	A'	5.01	A'	4.889	-0.121	1
-3	cyanoformaldehyde	BHHLYP	T2	(4,4)	A'	5.01	A'	4.815	-0.195	0
-3	cyanoformaldehyde	BHHLYP	T2	(6,6)	A'	5.01	A'	4.781	-0.229	0
-3	cyanoformaldehyde	BHHLYP	T2	(8,8)	A'	5.01	A'	4.805	-0.205	0
-3	cyanoformaldehyde	M08-SO	T2	(2,2)	A'	5.01	A'	5.264	0.254	0
-3	cyanoformaldehyde	M08-SO	T2	(4,4)	A'	5.01	A'	5.067	0.057	0
-3	cyanoformaldehyde	M08-SO	T2	(6,6)	A'	5.01	A'	5.031	0.021	1
-3	cyanoformaldehyde	M08-SO	T2	(8,8)	A'	5.01	A'	5.079	0.069	0
-3	cyanoformaldehyde	wB97X	T2	(2,2)	A'	5.01	A'	5.131	0.121	0
-3	cyanoformaldehyde	wB97X	T2	(4,4)	A'	5.01	A'	4.897	-0.113	0
-3	cyanoformaldehyde	wB97X	T2	(6,6)	A'	5.01	A'	4.892	-0.118	0
-3	cyanoformaldehyde	wB97X	T2	(8,8)	A'	5.01	A'	4.917	-0.093	1
-3	cyanogen	BHHLYP	S1	(4,4)	Sigma_u-	6.39	Au	5.967	-0.423	0
-3	cyanogen	BHHLYP	S1	(6,6)	Sigma_u-	6.39	Au	6.180	-0.210	1
-3	cyanogen	BHHLYP	S1	(8,8)	Sigma_u-	6.39	Au	5.819	-0.571	0
-3	cyanogen	M08-SO	S1	(4,4)	Sigma_u-	6.39	Au	6.304	-0.086	0
-3	cyanogen	M08-SO	S1	(6,6)	Sigma_u-	6.39	Au	6.474	0.084	1
-3	cyanogen	M08-SO	S1	(8,8)	Sigma_u-	6.39	Au	6.117	-0.273	0
-3	cyanogen	wB97X	S1	(4,4)	Sigma_u-	6.39	Au	6.204	-0.186	0
-3	cyanogen	wB97X	S1	(6,6)	Sigma_u-	6.39	Au	6.391	0.001	1
-3	cyanogen	wB97X	S1	(8,8)	Sigma_u-	6.39	Au	5.999	-0.391	0
-3	cyanogen	BHHLYP	S2	(4,4)	Delta_u	6.66	B1u	5.972	-0.688	0
-3	cyanogen	BHHLYP	S2	(6,6)	Delta_u	6.66	B1u	6.153	-0.507	1
-3	cyanogen	BHHLYP	S2	(8,8)	Delta_u	6.66	B1u	5.801	-0.859	0
-3	cyanogen	M08-SO	S2	(4,4)	Delta_u	6.66	B1u	5.616	-1.044	0
-3	cyanogen	M08-SO	S2	(6,6)	Delta_u	6.66	B1u	5.791	-0.869	1
-3	cyanogen	M08-SO	S2	(8,8)	Delta_u	6.66	B1u	5.369	-1.291	0
-3	cyanogen	wB97X	S2	(4,4)	Delta_u	6.66	B1u	5.716	-0.944	0
-3	cyanogen	wB97X	S2	(6,6)	Delta_u	6.66	B1u	5.915	-0.745	1
-3	cyanogen	wB97X	S2	(8,8)	Delta_u	6.66	B1u	5.478	-1.182	0
-3	cyanogen	BHHLYP	T1	(4,4)	Sigma_u+	4.91	B1u	5.024	0.114	0
-3	cyanogen	BHHLYP	T1	(6,6)	Sigma_u+	4.91	B1u	5.272	0.362	0
-3	cyanogen	BHHLYP	T1	(8,8)	Sigma_u+	4.91	B1u	4.839	-0.071	1
-3	cyanogen	M08-SO	T1	(4,4)	Sigma_u+	4.91	B1u	5.416	0.506	0
-3	cyanogen	M08-SO	T1	(6,6)	Sigma_u+	4.91	B1u	5.622	0.713	0
-3	cyanogen	M08-SO	T1	(8,8)	Sigma_u+	4.91	B1u	5.150	0.240	1
-3	cyanogen	wB97X	T1	(4,4)	Sigma_u+	4.91	B1u	5.270	0.360	0
-3	cyanogen	wB97X	T1	(6,6)	Sigma_u+	4.91	B1u	5.489	0.579	0
-3	cyanogen	wB97X	T1	(8,8)	Sigma_u+	4.91	B1u	4.976	0.066	1
-3	cyclopentadiene	BHHLYP	S1	(2,2)	B2	5.54	B2	5.282	-0.258	0
-3	cyclopentadiene	BHHLYP	S1	(4,4)	B2	5.54	B2	5.388	-0.152	0
-3	cyclopentadiene	BHHLYP	S1	(6,6)	B2	5.54	B2	5.505	-0.035	1
-3	cyclopentadiene	M08-SO	S1	(2,2)	B2	5.54	B2	4.975	-0.565	0
-3	cyclopentadiene	M08-SO	S1	(4,4)	B2	5.54	B2	5.105	-0.435	0
-3	cyclopentadiene	M08-SO	S1	(6,6)	B2	5.54	B2	5.162	-0.378	1
-3	cyclopentadiene	wB97X	S1	(2,2)	B2	5.54	B2	5.196	-0.344	0
-3	cyclopentadiene	wB97X	S1	(4,4)	B2	5.54	B2	5.329	-0.211	0
-3	cyclopentadiene	wB97X	S1	(6,6)	B2	5.54	B2	5.408	-0.132	1
-3	cyclopentadiene	BHHLYP	S2	(2,2)	A1	6.52	A1	9.169	2.649	0
-3	cyclopentadiene	BHHLYP	S2	(4,4)	A1	6.52	A1	6.215	-0.305	1
-3	cyclopentadiene	BHHLYP	S2	(6,6)	A1	6.52	A1	6.201	-0.319	0
-3	cyclopentadiene	M08-SO	S2	(2,2)	A1	6.52	A1	8.939	2.419	0
-3	cyclopentadiene	M08-SO	S2	(4,4)	A1	6.52	A1	6.171	-0.349	1
-3	cyclopentadiene	M08-SO	S2	(6,6)	A1	6.52	A1	6.138	-0.382	0
-3	cyclopentadiene	wB97X	S2	(2,2)	A1	6.52	A1	9.158	2.638	0
-3	cyclopentadiene	wB97X	S2	(4,4)	A1	6.52	A1	6.178	-0.342	1
-3	cyclopentadiene	wB97X	S2	(6,6)	A1	6.52	A1	6.172	-0.348	0
-3	cyclopentadiene	BHHLYP	T1	(2,2)	B2	3.31	B2	3.353	0.043	0
-3	cyclopentadiene	BHHLYP	T1	(4,4)	B2	3.31	B2	3.262	-0.048	0
-3	cyclopentadiene	BHHLYP	T1	(6,6)	B2	3.31	B2	3.269	-0.041	1
-3	cyclopentadiene	M08-SO	T1	(2,2)	B2	3.31	B2	3.546	0.236	0
-3	cyclopentadiene	M08-SO	T1	(4,4)	B2	3.31	B2	3.485	0.175	0
-3	cyclopentadiene	M08-SO	T1	(6,6)	B2	3.31	B2	3.452	0.142	1
-3	cyclopentadiene	wB97X	T1	(2,2)	B2	3.31	B2	3.504	0.194	0
-3	cyclopentadiene	wB97X	T1	(4,4)	B2	3.31	B2	3.411	0.101	1
-3	cyclopentadiene	wB97X	T1	(6,6)	B2	3.31	B2	3.413	0.103	0
-3	cyclopentadiene	BHHLYP	T2	(4,4)	A1	5.11	A1	5.002	-0.108	1
-3	cyclopentadiene	BHHLYP	T2	(6,6)	A1	5.11	A1	4.981	-0.129	0
-3	cyclopentadiene	M08-SO	T2	(4,4)	A1	5.11	A1	5.110	-0.000	1
-3	cyclopentadiene	M08-SO	T2	(6,6)	A1	5.11	A1	5.085	-0.025	0
-3	cyclopentadiene	wB97X	T2	(4,4)	A1	5.11	A1	5.065	-0.045	0
-3	cyclopentadiene	wB97X	T2	(6,6)	A1	5.11	A1	5.071	-0.039	1
-3	cyclopropenethione	BHHLYP	S1	(4,4)	A2	3.41	A2	3.700	0.289	1
-3	cyclopropenethione	M08-SO	S1	(4,4)	A2	3.41	A2	3.835	0.425	1
-3	cyclopropenethione	wB97X	S1	(4,4)	A2	3.41	A2	3.758	0.348	1
-3	cyclopropenethione	BHHLYP	S2	(4,4)	B1	3.45	B1	3.332	-0.118	1
-3	cyclopropenethione	M08-SO	S2	(4,4)	B1	3.45	B1	3.431	-0.019	1
-3	cyclopropenethione	wB97X	S2	(4,4)	B1	3.45	B1	3.372	-0.078	1
-3	cyclopropenethione	BHHLYP	T1	(4,4)	A2	3.28	A2	3.475	0.196	1
-3	cyclopropenethione	M08-SO	T1	(4,4)	A2	3.28	A2	3.543	0.263	1
-3	cyclopropenethione	wB97X	T1	(4,4)	A2	3.28	A2	3.508	0.228	1
-3	cyclopropenethione	BHHLYP	T2	(4,4)	B1	3.32	B1	3.198	-0.122	1
-3	cyclopropenethione	M08-SO	T2	(4,4)	B1	3.32	B1	3.270	-0.050	1
-3	cyclopropenethione	wB97X	T2	(4,4)	B1	3.32	B1	3.228	-0.092	1
-3	cyclopropenone	BHHLYP	S1	(4,4)	B1	4.26	B1	4.712	0.452	0
-3	cyclopropenone	BHHLYP	S1	(6,6)	B1	4.26	B1	4.311	0.051	1
-3	cyclopropenone	M08-SO	S1	(4,4)	B1	4.26	B1	4.755	0.495	0
-3	cyclopropenone	M08-SO	S1	(6,6)	B1	4.26	B1	4.381	0.121	1
-3	cyclopropenone	wB97X	S1	(4,4)	B1	4.26	B1	4.650	0.390	0
-3	cyclopropenone	wB97X	S1	(6,6)	B1	4.26	B1	4.272	0.013	1
-3	cyclopropenone	BHHLYP	S2	(4,4)	A2	5.55	A2	6.342	0.792	1
-3	cyclopropenone	BHHLYP	S2	(6,6)	A2	5.55	A2	6.429	0.879	0
-3	cyclopropenone	M08-SO	S2	(4,4)	A2	5.55	A2	6.403	0.853	1
-3	cyclopropenone	M08-SO	S2	(6,6)	A2	5.55	A2	6.485	0.935	0
-3	cyclopropenone	wB97X	S2	(4,4)	A2	5.55	A2	6.395	0.845	1
-3	cyclopropenone	wB97X	S2	(6,6)	A2	5.55	A2	6.506	0.957	0
-3	cyclopropenone	BHHLYP	T1	(4,4)	B1	3.93	B1	4.331	0.401	0
-3	cyclopropenone	BHHLYP	T1	(6,6)	B1	3.93	B1	3.994	0.064	1
-3	cyclopropenone	M08-SO	T1	(4,4)	B1	3.93	B1	4.327	0.397	0
-3	cyclopropenone	M08-SO	T1	(6,6)	B1	3.93	B1	4.011	0.081	1
-3	cyclopropenone	wB97X	T1	(4,4)	B1	3.93	B1	4.258	0.328	0
-3	cyclopropenone	wB97X	T1	(6,6)	B1	3.93	B1	3.938	0.008	1
-3	cyclopropenone	BHHLYP	T2	(2,2)	B2	4.88	B2	4.759	-0.121	1
-3	cyclopropenone	BHHLYP	T2	(4,4)	B2	4.88	B2	4.620	-0.261	0
-3	cyclopropenone	BHHLYP	T2	(6,6)	B2	4.88	B2	4.513	-0.367	0
-3	cyclopropenone	M08-SO	T2	(2,2)	B2	4.88	B2	5.012	0.132	0
-3	cyclopropenone	M08-SO	T2	(4,4)	B2	4.88	B2	4.885	0.005	1
-3	cyclopropenone	M08-SO	T2	(6,6)	B2	4.88	B2	4.804	-0.076	0
-3	cyclopropenone	wB97X	T2	(2,2)	B2	4.88	B2	4.876	-0.004	1
-3	cyclopropenone	wB97X	T2	(4,4)	B2	4.88	B2	4.777	-0.103	0
-3	cyclopropenone	wB97X	T2	(6,6)	B2	4.88	B2	4.692	-0.188	0
-3	diacetylene	BHHLYP	S1	(4,4)	Sigma_u-	5.33	Au	5.032	-0.298	0
-3	diacetylene	BHHLYP	S1	(6,6)	Sigma_u-	5.33	Au	5.063	-0.267	1
-3	diacetylene	BHHLYP	S1	(8,8)	Sigma_u-	5.33	Au	4.991	-0.339	0
-3	diacetylene	M08-SO	S1	(4,4)	Sigma_u-	5.33	Au	5.278	-0.052	0
-3	diacetylene	M08-SO	S1	(6,6)	Sigma_u-	5.33	Au	5.296	-0.034	1
-3	diacetylene	M08-SO	S1	(8,8)	Sigma_u-	5.33	Au	5.209	-0.121	0
-3	diacetylene	wB97X	S1	(4,4)	Sigma_u-	5.33	Au	5.217	-0.113	0
-3	diacetylene	wB97X	S1	(6,6)	Sigma_u-	5.33	Au	5.272	-0.058	1
-3	diacetylene	wB97X	S1	(8,8)	Sigma_u-	5.33	Au	5.109	-0.221	0
-3	diacetylene	BHHLYP	S2	(4,4)	Delta_u	5.61	B1u	5.013	-0.597	0
-3	diacetylene	BHHLYP	S2	(6,6)	Delta_u	5.61	B1u	5.022	-0.588	1
-3	diacetylene	BHHLYP	S2	(8,8)	Delta_u	5.61	B1u	4.975	-0.635	0
-3	diacetylene	M08-SO	S2	(4,4)	Delta_u	5.61	B1u	4.638	-0.972	0
-3	diacetylene	M08-SO	S2	(6,6)	Delta_u	5.61	B1u	4.640	-0.970	1
-3	diacetylene	M08-SO	S2	(8,8)	Delta_u	5.61	B1u	4.527	-1.083	0
-3	diacetylene	wB97X	S2	(4,4)	Delta_u	5.61	B1u	5.083	-0.527	0
-3	diacetylene	wB97X	S2	(6,6)	Delta_u	5.61	B1u	5.092	-0.518	1
-3	diacetylene	wB97X	S2	(8,8)	Delta_u	5.61	B1u	4.981	-0.629	0
-3	diacetylene	BHHLYP	T1	(4,4)	Sigma_u+	4.10	B1u	4.280	0.180	0
-3	diacetylene	BHHLYP	T1	(6,6)	Sigma_u+	4.10	B1u	4.315	0.215	0
-3	diacetylene	BHHLYP	T1	(8,8)	Sigma_u+	4.10	B1u	4.215	0.115	1
-3	diacetylene	M08-SO	T1	(4,4)	Sigma_u+	4.10	B1u	4.567	0.467	0
-3	diacetylene	M08-SO	T1	(6,6)	Sigma_u+	4.10	B1u	4.585	0.485	0
-3	diacetylene	M08-SO	T1	(8,8)	Sigma_u+	4.10	B1u	4.440	0.340	1
-3	diacetylene	wB97X	T1	(4,4)	Sigma_u+	4.10	B1u	4.445	0.345	0
-3	diacetylene	wB97X	T1	(6,6)	Sigma_u+	4.10	B1u	4.502	0.402	0
-3	diacetylene	wB97X	T1	(8,8)	Sigma_u+	4.10	B1u	4.351	0.251	1
-3	diacetylene	BHHLYP	T2	(4,4)	Delta_u	4.78	B1u	4.611	-0.169	0
-3	diacetylene	BHHLYP	T2	(6,6)	Delta_u	4.78	B1u	4.630	-0.150	1
-3	diacetylene	BHHLYP	T2	(8,8)	Delta_u	4.78	B1u	4.553	-0.227	0
-3	diacetylene	M08-SO	T2	(4,4)	Delta_u	4.78	Au	4.858	0.078	0
-3	diacetylene	M08-SO	T2	(6,6)	Delta_u	4.78	Au	4.888	0.107	0
-3	diacetylene	M08-SO	T2	(8,8)	Delta_u	4.78	B1u	4.735	-0.045	1
-3	diacetylene	wB97X	T2	(4,4)	Delta_u	4.78	B1u	4.774	-0.006	1
-3	diacetylene	wB97X	T2	(6,6)	Delta_u	4.78	B1u	4.823	0.043	0
-3	diacetylene	wB97X	T2	(8,8)	Delta_u	4.78	B1u	4.697	-0.083	0
-3	furan	BHHLYP	S1	(4,4)	A1	6.56	A1	6.339	-0.221	1
-3	furan	BHHLYP	S1	(6,6)	A1	6.56	A1	6.245	-0.315	0
-3	furan	M08-SO	S1	(4,4)	A1	6.56	A1	6.349	-0.211	0
-3	furan	M08-SO	S1	(6,6)	A1	6.56	A1	6.249	-0.311	1
-3	furan	wB97X	S1	(4,4)	A1	6.56	A1	6.294	-0.266	1
-3	furan	wB97X	S1	(6,6)	A1	6.56	A1	6.207	-0.353	0
-3	furan	BHHLYP	S2	(2,2)	B2	6.37	B2	6.254	-0.116	0
-3	furan	BHHLYP	S2	(4,4)	B2	6.37	B2	6.456	0.086	1
-3	furan	BHHLYP	S2	(6,6)	B2	6.37	B2	6.608	0.238	0
-3	furan	M08-SO	S2	(2,2)	B2	6.37	B2	5.970	-0.400	0
-3	furan	M08-SO	S2	(4,4)	B2	6.37	B2	6.211	-0.159	0
-3	furan	M08-SO	S2	(6,6)	B2	6.37	B2	6.280	-0.089	1
-3	furan	wB97X	S2	(2,2)	B2	6.37	B2	6.233	-0.137	0
-3	furan	wB97X	S2	(4,4)	B2	6.37	B2	6.470	0.100	1
-3	furan	wB97X	S2	(6,6)	B2	6.37	B2	6.557	0.187	0
-3	furan	BHHLYP	T1	(2,2)	B2	4.20	B2	4.212	0.012	1
-3	furan	BHHLYP	T1	(4,4)	B2	4.20	B2	4.288	0.088	0
-3	furan	BHHLYP	T1	(6,6)	B2	4.20	B2	4.264	0.064	0
-3	furan	M08-SO	T1	(2,2)	B2	4.20	B2	4.395	0.195	0
-3	furan	M08-SO	T1	(4,4)	B2	4.20	B2	4.229	0.029	1
-3	furan	M08-SO	T1	(6,6)	B2	4.20	B2	4.481	0.281	0
-3	furan	wB97X	T1	(2,2)	B2	4.20	B2	4.382	0.182	0
-3	furan	wB97X	T1	(4,4)	B2	4.20	B2	4.359	0.160	1
-3	furan	wB97X	T1	(6,6)	B2	4.20	B2	4.489	0.289	0
-3	furan	BHHLYP	T2	(4,4)	A1	5.46	A1	5.404	-0.056	1
-3	furan	BHHLYP	T2	(6,6)	A1	5.46	A1	5.367	-0.093	0
-3	furan	M08-SO	T2	(4,4)	A1	5.46	A1	5.587	0.127	0
-3	furan	M08-SO	T2	(6,6)	A1	5.46	A1	5.545	0.085	1
-3	furan	wB97X	T2	(4,4)	A1	5.46	A1	5.538	0.078	0
-3	furan	wB97X	T2	(6,6)	A1	5.46	A1	5.518	0.058	1
-3	glyoxal	BHHLYP	S1	(4,4)	Au	2.88	Au	3.531	0.651	1
-3	glyoxal	M08-SO	S1	(4,4)	Au	2.88	Au	3.565	0.685	1
-3	glyoxal	wB97X	S1	(4,4)	Au	2.88	Au	3.674	0.794	1
-3	glyoxal	BHHLYP	T1	(4,4)	Au	2.49	Au	3.040	0.550	1
-3	glyoxal	M08-SO	T1	(4,4)	Au	2.49	Au	3.278	0.788	1
-3	glyoxal	wB97X	T1	(4,4)	Au	2.49	Au	3.189	0.699	1
-3	glyoxal	BHHLYP	T2	(4,4)	Ag	6.30	Ag	5.988	-0.312	1
-3	glyoxal	BHHLYP	T2	(6,6)	Ag	6.30	Ag	5.949	-0.351	0
-3	glyoxal	M08-SO	T2	(4,4)	Ag	6.30	Ag	6.121	-0.179	1
-3	glyoxal	M08-SO	T2	(6,6)	Ag	6.30	Ag	6.107	-0.193	0
-3	glyoxal	wB97X	T2	(4,4)	Ag	6.30	Ag	6.039	-0.261	1
-3	glyoxal	wB97X	T2	(6,6)	Ag	6.30	Ag	6.025	-0.275	0
-3	imidazole	BHHLYP	S1	(4,4)	A''	6.50	A''	6.912	0.412	1
-3	imidazole	BHHLYP	S1	(6,6)	A''	6.50	A''	6.756	0.256	0
-3	imidazole	BHHLYP	S1	(8,8)	A''	6.50	A''	5.965	-0.535	0
-3	imidazole	M08-SO	S1	(4,4)	A''	6.50	A''	6.995	0.495	0
-3	imidazole	M08-SO	S1	(6,6)	A''	6.50	A''	6.899	0.399	0
-3	imidazole	M08-SO	S1	(8,8)	A''	6.50	A''	6.189	-0.311	1
-3	imidazole	wB97X	S1	(4,4)	A''	6.50	A''	7.030	0.530	0
-3	imidazole	wB97X	S1	(6,6)	A''	6.50	A''	7.374	0.874	0
-3	imidazole	wB97X	S1	(8,8)	A''	6.50	A''	6.404	-0.096	1
-3	imidazole	BHHLYP	S2	(2,2)	A'	6.41	A'	6.619	0.209	0
-3	imidazole	BHHLYP	S2	(4,4)	A'	6.41	A'	6.404	-0.006	1
-3	imidazole	BHHLYP	S2	(6,6)	A'	6.41	A'	6.543	0.133	0
-3	imidazole	BHHLYP	S2	(8,8)	A'	6.41	A'	6.744	0.334	0
-3	imidazole	M08-SO	S2	(2,2)	A'	6.41	A'	6.395	-0.015	1
-3	imidazole	M08-SO	S2	(4,4)	A'	6.41	A'	6.238	-0.172	0
-3	imidazole	M08-SO	S2	(6,6)	A'	6.41	A'	6.495	0.085	0
-3	imidazole	M08-SO	S2	(8,8)	A'	6.41	A'	6.589	0.179	0
-3	imidazole	wB97X	S2	(2,2)	A'	6.41	A'	6.670	0.260	0
-3	imidazole	wB97X	S2	(4,4)	A'	6.41	A'	6.350	-0.060	0
-3	imidazole	wB97X	S2	(6,6)	A'	6.41	A'	6.413	0.004	1
-3	imidazole	wB97X	S2	(8,8)	A'	6.41	A'	6.626	0.216	0
-3	imidazole	BHHLYP	T1	(2,2)	A'	4.73	A'	4.729	-0.002	1
-3	imidazole	BHHLYP	T1	(4,4)	A'	4.73	A'	4.834	0.104	0
-3	imidazole	BHHLYP	T1	(6,6)	A'	4.73	A'	4.821	0.091	0
-3	imidazole	BHHLYP	T1	(8,8)	A'	4.73	A'	4.853	0.123	0
-3	imidazole	M08-SO	T1	(2,2)	A'	4.73	A'	4.889	0.159	1
-3	imidazole	M08-SO	T1	(4,4)	A'	4.73	A'	5.000	0.270	0
-3	imidazole	M08-SO	T1	(6,6)	A'	4.73	A'	5.012	0.282	0
-3	imidazole	M08-SO	T1	(8,8)	A'	4.73	A'	5.039	0.309	0
-3	imidazole	wB97X	T1	(2,2)	A'	4.73	A'	4.840	0.110	1
-3	imidazole	wB97X	T1	(4,4)	A'	4.73	A'	4.968	0.238	0
-3	imidazole	wB97X	T1	(6,6)	A'	4.73	A'	4.996	0.266	0
-3	imidazole	wB97X	T1	(8,8)	A'	4.73	A'	5.047	0.317	0
-3	imidazole	BHHLYP	T2	(4,4)	A''	6.31	A''	6.256	-0.054	1
-3	imidazole	BHHLYP	T2	(6,6)	A''	6.31	A''	6.723	0.413	0
-3	imidazole	BHHLYP	T2	(8,8)	A''	6.31	A''	5.944	-0.366	0
-3	imidazole	M08-SO	T2	(4,4)	A''	6.31	A''	6.465	0.155	1
-3	imidazole	M08-SO	T2	(6,6)	A''	6.31	A''	6.867	0.557	0
-3	imidazole	M08-SO	T2	(8,8)	A''	6.31	A''	6.088	-0.222	0
-3	imidazole	wB97X	T2	(4,4)	A''	6.31	A''	6.404	0.094	1
-3	imidazole	wB97X	T2	(6,6)	A''	6.31	A''	7.377	1.067	0
-3	imidazole	wB97X	T2	(8,8)	A''	6.31	A''	6.459	0.149	0
-3	isobutene	BHHLYP	T1	(2,2)	A1	4.53	A1	4.476	-0.054	0
-3	isobutene	BHHLYP	T1	(4,4)	A1	4.53	A1	4.696	0.166	0
-3	isobutene	BHHLYP	T1	(6,6)	A1	4.53	A1	4.539	0.009	1
-3	isobutene	BHHLYP	T1	(8,8)	A1	4.53	A1	4.689	0.159	0
-3	isobutene	M08-SO	T1	(2,2)	A1	4.53	A1	4.575	0.045	1
-3	isobutene	M08-SO	T1	(4,4)	A1	4.53	MIXED	4.324	-0.206	0
-3	isobutene	M08-SO	T1	(6,6)	A1	4.53	A1	4.656	0.126	0
-3	isobutene	M08-SO	T1	(8,8)	A1	4.53	A1	4.784	0.254	0
-3	isobutene	wB97X	T1	(2,2)	A1	4.53	A1	4.565	0.035	1
-3	isobutene	wB97X	T1	(4,4)	A1	4.53	MIXED	4.332	-0.198	0
-3	isobutene	wB97X	T1	(6,6)	A1	4.53	A1	4.719	0.189	0
-3	isobutene	wB97X	T1	(8,8)	A1	4.53	A1	4.856	0.327	0
-3	methylenecyclopropene	BHHLYP	S1	(2,2)	B2	4.28	B2	4.244	-0.036	0
-3	methylenecyclopropene	BHHLYP	S1	(4,4)	B2	4.28	B2	4.655	0.375	0
-3	methylenecyclopropene	BHHLYP	S1	(6,6)	B2	4.28	B2	4.256	-0.024	1
-3	methylenecyclopropene	BHHLYP	S1	(8,8)	B2	4.28	B2	4.772	0.492	0
-3	methylenecyclopropene	M08-SO	S1	(2,2)	B2	4.28	B2	4.268	-0.012	1
-3	methylenecyclopropene	M08-SO	S1	(4,4)	B2	4.28	B2	4.656	0.376	0
-3	methylenecyclopropene	M08-SO	S1	(6,6)	B2	4.28	B2	4.243	-0.037	0
-3	methylenecyclopropene	M08-SO	S1	(8,8)	B2	4.28	B2	4.693	0.413	0
-3	methylenecyclopropene	wB97X	S1	(2,2)	B2	4.28	B2	4.345	0.065	1
-3	methylenecyclopropene	wB97X	S1	(4,4)	B2	4.28	B2	4.769	0.489	0
-3	methylenecyclopropene	wB97X	S1	(6,6)	B2	4.28	B2	4.371	0.091	0
-3	methylenecyclopropene	wB97X	S1	(8,8)	B2	4.28	B2	4.812	0.532	0
-3	methylenecyclopropene	BHHLYP	S2	(4,4)	A1	6.12	A1	6.170	0.050	1
-3	methylenecyclopropene	BHHLYP	S2	(6,6)	A1	6.12	A1	6.922	0.802	0
-3	methylenecyclopropene	BHHLYP	S2	(8,8)	A1	6.12	A1	7.346	1.226	0
-3	methylenecyclopropene	M08-SO	S2	(4,4)	A1	6.12	A1	6.102	-0.018	1
-3	methylenecyclopropene	M08-SO	S2	(6,6)	A1	6.12	A1	6.727	0.607	0
-3	methylenecyclopropene	M08-SO	S2	(8,8)	A1	6.12	A1	7.082	0.962	0
-3	methylenecyclopropene	wB97X	S2	(4,4)	A1	6.12	A1	6.408	0.288	1
-3	methylenecyclopropene	wB97X	S2	(6,6)	A1	6.12	A1	6.995	0.875	0
-3	methylenecyclopropene	wB97X	S2	(8,8)	A1	6.12	A1	7.270	1.150	0
-3	methylenecyclopropene	BHHLYP	T1	(2,2)	B2	3.49	B2	3.136	-0.354	0
-3	methylenecyclopropene	BHHLYP	T1	(4,4)	B2	3.49	B2	3.424	-0.066	1
-3	methylenecyclopropene	BHHLYP	T1	(6,6)	B2	3.49	B2	3.178	-0.312	0
-3	methylenecyclopropene	BHHLYP	T1	(8,8)	B2	3.49	B2	3.303	-0.187	0
-3	methylenecyclopropene	M08-SO	T1	(2,2)	B2	3.49	B2	3.452	-0.038	0
-3	methylenecyclopropene	M08-SO	T1	(4,4)	B2	3.49	B2	3.669	0.179	0
-3	methylenecyclopropene	M08-SO	T1	(6,6)	B2	3.49	B2	3.462	-0.028	1
-3	methylenecyclopropene	M08-SO	T1	(8,8)	B2	3.49	B2	3.626	0.136	0
-3	methylenecyclopropene	wB97X	T1	(2,2)	B2	3.49	B2	3.311	-0.179	0
-3	methylenecyclopropene	wB97X	T1	(4,4)	B2	3.49	B2	3.518	0.028	0
-3	methylenecyclopropene	wB97X	T1	(6,6)	B2	3.49	B2	3.368	-0.122	0
-3	methylenecyclopropene	wB97X	T1	(8,8)	B2	3.49	B2	3.511	0.021	1
-3	methylenecyclopropene	BHHLYP	T2	(4,4)	A1	4.74	A1	4.264	-0.475	0
-3	methylenecyclopropene	BHHLYP	T2	(6,6)	A1	4.74	A1	4.256	-0.484	0
-3	methylenecyclopropene	BHHLYP	T2	(8,8)	A1	4.74	A1	4.484	-0.256	1
-3	methylenecyclopropene	M08-SO	T2	(4,4)	A1	4.74	A1	4.398	-0.342	0
-3	methylenecyclopropene	M08-SO	T2	(6,6)	A1	4.74	A1	4.378	-0.362	0
-3	methylenecyclopropene	M08-SO	T2	(8,8)	A1	4.74	A1	4.619	-0.121	1
-3	methylenecyclopropene	wB97X	T2	(4,4)	A1	4.74	A1	4.474	-0.266	0
-3	methylenecyclopropene	wB97X	T2	(6,6)	A1	4.74	A1	4.468	-0.272	0
-3	methylenecyclopropene	wB97X	T2	(8,8)	A1	4.74	A1	4.652	-0.088	1
-3	propynal	BHHLYP	S1	(4,4)	A''	3.80	A''	4.021	0.222	0
-3	propynal	BHHLYP	S1	(6,6)	A''	3.80	A''	5.704	1.904	0
-3	propynal	BHHLYP	S1	(8,8)	A''	3.80	A''	3.966	0.166	1
-3	propynal	M08-SO	S1	(4,4)	A''	3.80	A''	4.133	0.333	0
-3	propynal	M08-SO	S1	(6,6)	A''	3.80	A''	5.793	1.993	0
-3	propynal	M08-SO	S1	(8,8)	A''	3.80	A''	3.791	-0.009	1
-3	propynal	wB97X	S1	(4,4)	A''	3.80	A''	4.150	0.350	0
-3	propynal	wB97X	S1	(6,6)	A''	3.80	A''	5.719	1.919	0
-3	propynal	wB97X	S1	(8,8)	A''	3.80	A''	3.891	0.091	1
-3	propynal	BHHLYP	T1	(4,4)	A''	3.47	A''	3.543	0.073	1
-3	propynal	BHHLYP	T1	(6,6)	A''	3.47	A''	5.450	1.980	0
-3	propynal	BHHLYP	T1	(8,8)	A''	3.47	A''	3.551	0.081	0
-3	propynal	M08-SO	T1	(4,4)	A''	3.47	A''	3.793	0.323	0
-3	propynal	M08-SO	T1	(6,6)	A''	3.47	A''	5.449	1.979	0
-3	propynal	M08-SO	T1	(8,8)	A''	3.47	A''	3.569	0.099	1
-3	propynal	wB97X	T1	(4,4)	A''	3.47	A''	3.677	0.207	0
-3	propynal	wB97X	T1	(6,6)	A''	3.47	A''	5.422	1.952	0
-3	propynal	wB97X	T1	(8,8)	A''	3.47	A''	3.491	0.021	1
-3	propynal	BHHLYP	T2	(2,2)	A'	4.47	A'	4.222	-0.248	0
-3	propynal	BHHLYP	T2	(4,4)	A'	4.47	A'	4.363	-0.107	0
-3	propynal	BHHLYP	T2	(6,6)	A'	4.47	A'	4.338	-0.132	0
-3	propynal	BHHLYP	T2	(8,8)	A'	4.47	A'	4.498	0.028	1
-3	propynal	M08-SO	T2	(2,2)	A'	4.47	A'	4.483	0.013	1
-3	propynal	M08-SO	T2	(4,4)	A'	4.47	A'	4.563	0.093	0
-3	propynal	M08-SO	T2	(6,6)	A'	4.47	A'	4.566	0.096	0
-3	propynal	M08-SO	T2	(8,8)	A'	4.47	A'	4.712	0.242	0
-3	propynal	wB97X	T2	(2,2)	A'	4.47	A'	4.398	-0.072	0
-3	propynal	wB97X	T2	(4,4)	A'	4.47	A'	4.502	0.032	0
-3	propynal	wB97X	T2	(6,6)	A'	4.47	A'	4.497	0.027	1
-3	propynal	wB97X	T2	(8,8)	A'	4.47	A'	4.612	0.142	0
-3	pyrazine	BHHLYP	S1	(4,4)	B3u	4.15	MIXED	4.299	0.149	1
-3	pyrazine	M08-SO	S1	(4,4)	B3u	4.15	B3u	4.162	0.012	1
-3	pyrazine	wB97X	S1	(4,4)	B3u	4.15	B3u	4.137	-0.013	1
-3	pyrazine	BHHLYP	S2	(4,4)	B1u	6.88	MIXED	6.958	0.078	0
-3	pyrazine	BHHLYP	S2	(6,6)	B1u	6.88	B1u	6.702	-0.177	0
-3	pyrazine	BHHLYP	S2	(8,8)	B1u	6.88	B1u	6.854	-0.026	1
-3	pyrazine	M08-SO	S2	(4,4)	Au	4.98	Au	5.639	0.659	1
-3	pyrazine	wB97X	S2	(4,4)	B2g	5.71	MIXED	5.639	-0.071	1
-3	pyrazine	BHHLYP	T1	(4,4)	B3u	3.59	MIXED	3.836	0.246	1
-3	pyrazine	M08-SO	T1	(4,4)	B3u	3.59	B3u	3.802	0.212	1
-3	pyrazine	wB97X	T1	(4,4)	B3u	3.59	B3u	3.714	0.124	1
-3	pyrazine	BHHLYP	T2	(4,4)	B1u	4.35	B1u	4.631	0.281	0
-3	pyrazine	BHHLYP	T2	(6,6)	B1u	4.35	B1u	4.456	0.106	0
-3	pyrazine	BHHLYP	T2	(8,8)	B1u	4.35	B1u	4.431	0.081	1
-3	pyrazine	M08-SO	T2	(4,4)	B1u	4.35	B1u	4.836	0.486	0
-3	pyrazine	M08-SO	T2	(6,6)	B1u	4.35	B1u	4.661	0.311	0
-3	pyrazine	M08-SO	T2	(8,8)	B1u	4.35	B1u	4.642	0.292	1
-3	pyrazine	wB97X	T2	(4,4)	B1u	4.35	B1u	4.723	0.373	0
-3	pyrazine	wB97X	T2	(6,6)	B1u	4.35	B1u	4.514	0.164	0
-3	pyrazine	wB97X	T2	(8,8)	B1u	4.35	B1u	4.506	0.156	1
-3	pyridazine	BHHLYP	S1	(4,4)	B1	3.83	B1	4.145	0.315	1
-3	pyridazine	M08-SO	S1	(4,4)	B1	3.83	B1	3.987	0.157	1
-3	pyridazine	wB97X	S1	(4,4)	B1	3.83	B1	3.978	0.148	1
-3	pyridazine	BHHLYP	S2	(4,4)	A2	4.37	A2	4.784	0.414	1
-3	pyridazine	M08-SO	S2	(4,4)	A2	4.37	A2	4.654	0.284	1
-3	pyridazine	wB97X	S2	(4,4)	A2	4.37	A2	4.674	0.304	1
-3	pyridazine	BHHLYP	T1	(4,4)	B1	3.19	B1	3.455	0.265	1
-3	pyridazine	M08-SO	T1	(4,4)	B1	3.19	B1	3.403	0.213	1
-3	pyridazine	wB97X	T1	(4,4)	B1	3.19	B1	3.358	0.168	1
-3	pyridazine	BHHLYP	T2	(4,4)	A2	4.11	A2	4.614	0.504	1
-3	pyridazine	M08-SO	T2	(4,4)	A2	4.11	A2	4.490	0.381	1
-3	pyridazine	wB97X	T2	(4,4)	A2	4.11	A2	4.490	0.380	1
-3	pyridine	BHHLYP	S1	(4,4)	B1	4.95	MIXED	4.826	-0.124	1
-3	pyridine	BHHLYP	S1	(8,8)	B1	4.95	B1	7.314	2.364	0
-3	pyridine	M08-SO	S1	(4,4)	B1	4.95	MIXED	4.781	-0.169	1
-3	pyridine	M08-SO	S1	(8,8)	B1	4.95	B1	7.500	2.550	0
-3	pyridine	wB97X	S1	(4,4)	B1	4.95	MIXED	4.737	-0.213	1
-3	pyridine	BHHLYP	S2	(2,2)	B2	5.14	B2	5.937	0.797	0
-3	pyridine	BHHLYP	S2	(4,4)	B2	5.14	B2	5.943	0.803	0
-3	pyridine	BHHLYP	S2	(6,6)	B2	5.14	B2	5.727	0.587	0
-3	pyridine	BHHLYP	S2	(8,8)	B2	5.14	B2	5.602	0.462	1
-3	pyridine	M08-SO	S2	(2,2)	B2	5.14	B2	5.936	0.796	0
-3	pyridine	M08-SO	S2	(4,4)	B2	5.14	B2	5.867	0.727	0
-3	pyridine	M08-SO	S2	(6,6)	B2	5.14	B2	5.606	0.466	0
-3	pyridine	M08-SO	S2	(8,8)	B2	5.14	B2	5.527	0.387	1
-3	pyridine	wB97X	S2	(2,2)	B2	5.14	B2	6.055	0.915	0
-3	pyridine	wB97X	S2	(4,4)	B2	5.14	B2	6.027	0.886	0
-3	pyridine	wB97X	S2	(6,6)	B2	5.14	B2	5.714	0.574	0
-3	pyridine	wB97X	S2	(8,8)	B2	5.14	B2	5.616	0.476	1
-3	pyridine	BHHLYP	T1	(4,4)	A1	4.30	MIXED	4.275	-0.025	1
-3	pyridine	BHHLYP	T1	(6,6)	A1	4.30	A1	4.532	0.232	0
-3	pyridine	BHHLYP	T1	(8,8)	A1	4.30	A1	4.434	0.134	0
-3	pyridine	M08-SO	T1	(4,4)	A1	4.30	MIXED	4.326	0.026	1
-3	pyridine	M08-SO	T1	(6,6)	A1	4.30	A1	4.706	0.406	0
-3	pyridine	M08-SO	T1	(8,8)	A1	4.30	A1	4.617	0.317	0
-3	pyridine	wB97X	T1	(4,4)	A1	4.30	MIXED	4.231	-0.069	1
-3	pyridine	wB97X	T1	(6,6)	A1	4.30	A1	4.559	0.259	0
-3	pyridine	wB97X	T1	(8,8)	A1	4.30	A1	4.473	0.173	0
-3	pyridine	BHHLYP	T2	(4,4)	B1	4.46	MIXED	4.502	0.042	1
-3	pyridine	BHHLYP	T2	(8,8)	B1	4.46	B1	7.290	2.830	0
-3	pyridine	M08-SO	T2	(4,4)	B1	4.46	MIXED	4.602	0.142	1
-3	pyridine	M08-SO	T2	(8,8)	B1	4.46	B1	7.442	2.982	0
-3	pyridine	wB97X	T2	(4,4)	B1	4.46	MIXED	4.517	0.057	1
-3	pyrimidine	BHHLYP	S1	(4,4)	B1	4.44	B1	4.993	0.553	1
-3	pyrimidine	M08-SO	S1	(4,4)	B1	4.44	B1	4.834	0.394	1
-3	pyrimidine	wB97X	S1	(4,4)	B1	4.44	B1	4.874	0.434	1
-3	pyrimidine	BHHLYP	S2	(4,4)	A2	4.85	A2	5.726	0.876	1
-3	pyrimidine	M08-SO	S2	(4,4)	A2	4.85	A2	5.597	0.747	1
-3	pyrimidine	wB97X	S2	(4,4)	A2	4.85	A2	5.628	0.778	1
-3	pyrimidine	BHHLYP	T1	(4,4)	B1	4.09	B1	4.684	0.594	1
-3	pyrimidine	M08-SO	T1	(4,4)	B1	4.09	B1	4.607	0.517	1
-3	pyrimidine	wB97X	T1	(4,4)	B1	4.09	B1	4.573	0.483	1
-3	pyrimidine	BHHLYP	T2	(4,4)	A1	4.51	A1	4.853	0.343	0
-3	pyrimidine	BHHLYP	T2	(6,6)	A1	4.51	A1	4.746	0.236	1
-3	pyrimidine	BHHLYP	T2	(8,8)	A1	4.51	A1	4.754	0.244	0
-3	pyrimidine	M08-SO	T2	(4,4)	A1	4.51	A1	5.062	0.552	0
-3	pyrimidine	M08-SO	T2	(6,6)	A1	4.51	A1	4.904	0.394	1
-3	pyrimidine	M08-SO	T2	(8,8)	A1	4.51	A1	4.920	0.410	0
-3	pyrimidine	wB97X	T2	(4,4)	A1	4.51	A1	4.947	0.437	0
-3	pyrimidine	wB97X	T2	(6,6)	A1	4.51	A1	4.746	0.236	1
-3	pyrimidine	wB97X	T2	(8,8)	A1	4.51	A1	4.766	0.256	0
-3	pyrrole	BHHLYP	S1	(4,4)	A1	6.30	A1	6.218	-0.082	1
-3	pyrrole	BHHLYP	S1	(6,6)	A1	6.30	A1	6.148	-0.152	0
-3	pyrrole	BHHLYP	S1	(8,8)	A1	6.30	A1	6.140	-0.160	0
-3	pyrrole	M08-SO	S1	(4,4)	A1	6.30	A1	6.213	-0.087	1
-3	pyrrole	M08-SO	S1	(6,6)	A1	6.30	A1	6.139	-0.161	0
-3	pyrrole	M08-SO	S1	(8,8)	A1	6.30	A1	6.137	-0.163	0
-3	pyrrole	wB97X	S1	(4,4)	A1	6.30	A1	6.199	-0.101	1
-3	pyrrole	wB97X	S1	(6,6)	A1	6.30	A1	6.140	-0.160	0
-3	pyrrole	wB97X	S1	(8,8)	A1	6.30	A1	6.127	-0.173	0
-3	pyrrole	BHHLYP	S2	(2,2)	B2	6.26	B2	6.374	0.114	0
-3	pyrrole	BHHLYP	S2	(4,4)	B2	6.26	B2	6.536	0.276	1
-3	pyrrole	BHHLYP	S2	(6,6)	B2	6.26	B2	6.646	0.387	0
-3	pyrrole	BHHLYP	S2	(8,8)	B2	6.26	B2	6.790	0.530	0
-3	pyrrole	M08-SO	S2	(2,2)	B2	6.26	B2	6.168	-0.092	0
-3	pyrrole	M08-SO	S2	(4,4)	B2	6.26	B2	6.343	0.083	1
-3	pyrrole	M08-SO	S2	(6,6)	B2	6.26	B2	6.361	0.101	0
-3	pyrrole	M08-SO	S2	(8,8)	B2	6.26	B2	6.457	0.197	0
-3	pyrrole	wB97X	S2	(2,2)	B2	6.26	B2	6.478	0.218	0
-3	pyrrole	wB97X	S2	(4,4)	B2	6.26	B2	6.647	0.387	1
-3	pyrrole	wB97X	S2	(6,6)	B2	6.26	B2	6.663	0.403	0
-3	pyrrole	wB97X	S2	(8,8)	B2	6.26	B2	6.752	0.492	0
-3	pyrrole	BHHLYP	T1	(2,2)	B2	4.51	B2	4.562	0.052	1
-3	pyrrole	BHHLYP	T1	(4,4)	B2	4.51	B2	4.394	-0.116	0
-3	pyrrole	BHHLYP	T1	(6,6)	B2	4.51	B2	4.622	0.112	0
-3	pyrrole	BHHLYP	T1	(8,8)	B2	4.51	B2	4.658	0.148	0
-3	pyrrole	M08-SO	T1	(2,2)	B2	4.51	B2	4.701	0.191	0
-3	pyrrole	M08-SO	T1	(4,4)	B2	4.51	B2	4.553	0.043	1
-3	pyrrole	M08-SO	T1	(6,6)	B2	4.51	B2	4.820	0.310	0
-3	pyrrole	M08-SO	T1	(8,8)	B2	4.51	B2	4.848	0.338	0
-3	pyrrole	wB97X	T1	(2,2)	B2	4.51	B2	4.677	0.167	1
-3	pyrrole	wB97X	T1	(4,4)	B2	4.51	B2	4.762	0.252	0
-3	pyrrole	wB97X	T1	(6,6)	B2	4.51	B2	4.828	0.318	0
-3	pyrrole	wB97X	T1	(8,8)	B2	4.51	B2	4.856	0.346	0
-3	pyrrole	BHHLYP	T2	(4,4)	A1	5.45	A1	5.509	0.059	0
-3	pyrrole	BHHLYP	T2	(6,6)	A1	5.45	A1	5.437	-0.013	0
-3	pyrrole	BHHLYP	T2	(8,8)	A1	5.45	A1	5.453	0.003	1
-3	pyrrole	M08-SO	T2	(4,4)	A1	5.45	A1	5.692	0.242	0
-3	pyrrole	M08-SO	T2	(6,6)	A1	5.45	A1	5.644	0.194	1
-3	pyrrole	M08-SO	T2	(8,8)	A1	5.45	A1	5.651	0.201	0
-3	pyrrole	wB97X	T2	(4,4)	A1	5.45	A1	5.652	0.202	0
-3	pyrrole	wB97X	T2	(6,6)	A1	5.45	A1	5.616	0.166	1
-3	pyrrole	wB97X	T2	(8,8)	A1	5.45	A1	5.628	0.178	0
-3	tetrazine	BHHLYP	S1	(4,4)	B3u	2.47	B3u	2.761	0.291	1
-3	tetrazine	M08-SO	S1	(4,4)	B3u	2.47	B3u	2.591	0.121	1
-3	tetrazine	wB97X	S1	(4,4)	B3u	2.47	B3u	2.554	0.084	1
-3	tetrazine	BHHLYP	S2	(4,4)	Au	3.69	Au	4.366	0.676	1
-3	tetrazine	M08-SO	S2	(4,4)	Au	3.69	Au	4.122	0.432	1
-3	tetrazine	wB97X	S2	(4,4)	Au	3.69	Au	4.103	0.413	1
-3	tetrazine	BHHLYP	T1	(4,4)	B3u	1.85	B3u	2.262	0.412	1
-3	tetrazine	M08-SO	T1	(4,4)	B3u	1.85	B3u	2.163	0.312	1
-3	tetrazine	wB97X	T1	(4,4)	B3u	1.85	B3u	2.095	0.245	1
-3	tetrazine	BHHLYP	T2	(4,4)	Au	3.45	Au	4.142	0.692	1
-3	tetrazine	M08-SO	T2	(4,4)	Au	3.45	Au	3.903	0.453	1
-3	tetrazine	wB97X	T2	(4,4)	Au	3.45	Au	3.875	0.425	1
-3	thioacetone	BHHLYP	S1	(4,4)	A2	2.53	A2	2.793	0.263	1
-3	thioacetone	M08-SO	S1	(4,4)	A2	2.53	A2	2.942	0.412	1
-3	thioacetone	wB97X	S1	(4,4)	A2	2.53	A2	2.864	0.334	1
-3	thioacetone	BHHLYP	T1	(4,4)	A2	2.33	A2	2.449	0.119	1
-3	thioacetone	M08-SO	T1	(4,4)	A2	2.33	A2	2.597	0.267	1
-3	thioacetone	wB97X	T1	(4,4)	A2	2.33	A2	2.521	0.191	1
-3	thioacetone	BHHLYP	T2	(2,2)	A1	3.45	A1	3.260	-0.190	0
-3	thioacetone	BHHLYP	T2	(4,4)	A1	3.45	A1	3.381	-0.069	1
-3	thioacetone	BHHLYP	T2	(6,6)	A1	3.45	A1	3.619	0.169	0
-3	thioacetone	M08-SO	T2	(2,2)	A1	3.45	A1	3.451	0.001	1
-3	thioacetone	M08-SO	T2	(4,4)	A1	3.45	A1	3.590	0.140	0
-3	thioacetone	M08-SO	T2	(6,6)	A1	3.45	A1	3.844	0.394	0
-3	thioacetone	wB97X	T2	(2,2)	A1	3.45	A1	3.335	-0.115	0
-3	thioacetone	wB97X	T2	(4,4)	A1	3.45	A1	3.455	0.005	1
-3	thioacetone	wB97X	T2	(6,6)	A1	3.45	A1	3.724	0.274	0
-3	thiophene	BHHLYP	S1	(4,4)	A1	5.64	A1	5.962	0.322	1
-3	thiophene	BHHLYP	S1	(6,6)	A1	5.64	A1	6.015	0.375	0
-3	thiophene	BHHLYP	S1	(8,8)	A1	5.64	A1	6.096	0.456	0
-3	thiophene	M08-SO	S1	(4,4)	A1	5.64	A1	5.912	0.272	1
-3	thiophene	M08-SO	S1	(6,6)	A1	5.64	A1	5.933	0.293	0
-3	thiophene	M08-SO	S1	(8,8)	A1	5.64	A1	5.992	0.352	0
-3	thiophene	wB97X	S1	(4,4)	A1	5.64	A1	5.998	0.358	1
-3	thiophene	wB97X	S1	(6,6)	A1	5.64	A1	6.045	0.405	0
-3	thiophene	wB97X	S1	(8,8)	A1	5.64	A1	6.136	0.496	0
-3	thiophene	BHHLYP	S2	(2,2)	B2	5.98	B2	6.042	0.062	1
-3	thiophene	BHHLYP	S2	(4,4)	B2	5.98	B2	6.146	0.166	0
-3	thiophene	BHHLYP	S2	(6,6)	B2	5.98	B2	6.198	0.218	0
-3	thiophene	BHHLYP	S2	(8,8)	B2	5.98	B2	6.207	0.227	0
-3	thiophene	M08-SO	S2	(2,2)	B2	5.98	B2	5.710	-0.270	0
-3	thiophene	M08-SO	S2	(4,4)	B2	5.98	B2	5.846	-0.134	1
-3	thiophene	M08-SO	S2	(6,6)	B2	5.98	B2	5.822	-0.158	0
-3	thiophene	M08-SO	S2	(8,8)	B2	5.98	B2	5.804	-0.175	0
-3	thiophene	wB97X	S2	(2,2)	B2	5.98	B2	5.958	-0.022	1
-3	thiophene	wB97X	S2	(4,4)	B2	5.98	B2	6.056	0.076	0
-3	thiophene	wB97X	S2	(6,6)	B2	5.98	B2	6.101	0.121	0
-3	thiophene	wB97X	S2	(8,8)	B2	5.98	B2	6.090	0.110	0
-3	thiophene	BHHLYP	T1	(2,2)	B2	3.97	B2	3.957	-0.013	1
-3	thiophene	BHHLYP	T1	(4,4)	B2	3.97	B2	4.093	0.123	0
-3	thiophene	BHHLYP	T1	(6,6)	B2	3.97	B2	4.124	0.154	0
-3	thiophene	BHHLYP	T1	(8,8)	B2	3.97	B2	4.087	0.117	0
-3	thiophene	M08-SO	T1	(2,2)	B2	3.97	B2	4.159	0.189	1
-3	thiophene	M08-SO	T1	(4,4)	B2	3.97	B2	4.282	0.312	0
-3	thiophene	M08-SO	T1	(6,6)	B2	3.97	B2	4.320	0.350	0
-3	thiophene	M08-SO	T1	(8,8)	B2	3.97	B2	4.273	0.303	0
-3	thiophene	wB97X	T1	(2,2)	B2	3.97	B2	4.083	0.113	1
-3	thiophene	wB97X	T1	(4,4)	B2	3.97	B2	4.232	0.262	0
-3	thiophene	wB97X	T1	(6,6)	B2	3.97	B2	4.266	0.296	0
-3	thiophene	wB97X	T1	(8,8)	B2	3.97	B2	4.240	0.270	0
-3	thiophene	BHHLYP	T2	(4,4)	A1	4.76	A1	4.890	0.130	1
-3	thiophene	BHHLYP	T2	(6,6)	A1	4.76	A1	4.985	0.225	0
-3	thiophene	BHHLYP	T2	(8,8)	A1	4.76	A1	5.103	0.343	0
-3	thiophene	M08-SO	T2	(4,4)	A1	4.76	A1	5.016	0.256	1
-3	thiophene	M08-SO	T2	(6,6)	A1	4.76	A1	5.096	0.337	0
-3	thiophene	M08-SO	T2	(8,8)	A1	4.76	A1	5.218	0.458	0
-3	thiophene	wB97X	T2	(4,4)	A1	4.76	A1	4.994	0.234	1
-3	thiophene	wB97X	T2	(6,6)	A1	4.76	A1	5.083	0.323	0
-3	thiophene	wB97X	T2	(8,8)	A1	4.76	A1	5.215	0.455	0
-3	thiopropynal	BHHLYP	S1	(4,4)	A''	2.03	A''	2.218	0.188	1
-3	thiopropynal	BHHLYP	S1	(6,6)	A''	2.03	A''	4.904	2.874	0
-3	thiopropynal	BHHLYP	S1	(8,8)	A''	2.03	A''	4.695	2.665	0
-3	thiopropynal	M08-SO	S1	(4,4)	A''	2.03	A''	2.457	0.426	1
-3	thiopropynal	M08-SO	S1	(8,8)	A''	2.03	A''	4.939	2.909	0
-3	thiopropynal	wB97X	S1	(4,4)	A''	2.03	A''	2.267	0.237	1
-3	thiopropynal	wB97X	S1	(8,8)	A''	2.03	A''	4.812	2.782	0
-3	thiopropynal	BHHLYP	T1	(4,4)	A''	1.80	A''	1.843	0.043	1
-3	thiopropynal	BHHLYP	T1	(6,6)	A''	1.80	A''	4.713	2.913	0
-3	thiopropynal	BHHLYP	T1	(8,8)	A''	1.80	A''	4.510	2.710	0
-3	thiopropynal	M08-SO	T1	(4,4)	A''	1.80	A''	2.075	0.275	1
-3	thiopropynal	M08-SO	T1	(8,8)	A''	1.80	A''	4.618	2.818	0
-3	thiopropynal	wB97X	T1	(4,4)	A''	1.80	A''	1.893	0.093	1
-3	thiopropynal	wB97X	T1	(8,8)	A''	1.80	A''	4.583	2.783	0
-3	triazine	BHHLYP	S1	(4,4)	A1''	4.72	A2	5.536	0.816	1
-3	triazine	M08-SO	S1	(4,4)	A1''	4.72	A2	5.408	0.688	1
-3	triazine	wB97X	S1	(4,4)	A1''	4.72	A2	5.399	0.679	1
-3	triazine	BHHLYP	S2	(4,4)	A2''	4.75	B1	5.222	0.472	1
-3	triazine	M08-SO	S2	(4,4)	A2''	4.75	B1	5.058	0.308	1
-3	triazine	wB97X	S2	(4,4)	A2''	4.75	B1	5.096	0.346	1
-3	triazine	BHHLYP	T1	(4,4)	A2''	4.33	B1	4.910	0.580	1
-3	triazine	M08-SO	T1	(4,4)	A2''	4.33	B1	4.754	0.424	1
-3	triazine	wB97X	T1	(4,4)	A2''	4.33	B1	4.760	0.430	1
-3	triazine	BHHLYP	T2	(4,4)	E''	4.51	B1	4.935	0.425	1
-3	triazine	M08-SO	T2	(4,4)	E''	4.51	B1	4.843	0.333	1
-3	triazine	wB97X	T2	(4,4)	E''	4.51	B1	4.823	0.313	1
+quest	molecule	functional	state	active_space	tbe_irrep	tbe_eV	ssr_irrep	ssr_state	ssr_eV	delta_eV	character	w_character	q_transferred_e	used
+3	acetone	BHHLYP	S1	(2,2)	A2	4.47	A2	S1	4.145	-0.325	n->pi*	1.0		0
+3	acetone	BHHLYP	S1	(4,4)	A2	4.47	A2	S1	4.585	0.115	n->pi*	1.0		1
+3	acetone	BHHLYP	S1	(6,6)	A2	4.47	A2	S1	4.596	0.126	n->pi*	1.0		0
+3	acetone	BHHLYP	S1	(8,8)	A2	4.47	A2	S1	4.303	-0.167	n->pi*	1.0		0
+3	acetone	M08-SO	S1	(2,2)	A2	4.47	A2	S1	4.311	-0.159	n->pi*	1.0		0
+3	acetone	M08-SO	S1	(4,4)	A2	4.47	A2	S1	4.534	0.064	n->pi*	1.0		1
+3	acetone	M08-SO	S1	(6,6)	A2	4.47	A2	S1	4.567	0.098	n->pi*	1.0		0
+3	acetone	M08-SO	S1	(8,8)	A2	4.47	A2	S1	4.337	-0.133	n->pi*	1.0		0
+3	acetone	wB97X	S1	(2,2)	A2	4.47	A2	S1	4.356	-0.114	n->pi*	1.0		0
+3	acetone	wB97X	S1	(4,4)	A2	4.47	A2	S1	4.519	0.049	n->pi*	1.0		1
+3	acetone	wB97X	S1	(6,6)	A2	4.47	A2	S1	4.621	0.151	n->pi*	1.0		0
+3	acetone	wB97X	S1	(8,8)	A2	4.47	A2	S1	4.617	0.147	n->pi*	0.96		0
+3	acetone	BHHLYP	S2	(2,2)	B2	6.46	B2	S1	5.964	-0.496	n->R	1.0		0
+3	acetone	BHHLYP	S2	(4,4)	B2	6.46	B2	S2	6.463	0.003	n->R	0.95		1
+3	acetone	BHHLYP	S2	(6,6)	B2	6.46	B2	S2	6.075	-0.385	n->R	0.97		0
+3	acetone	BHHLYP	S2	(8,8)	B2	6.46	B2	S2	6.583	0.123	n->R	0.91		0
+3	acetone	M08-SO	S2	(2,2)	B2	6.46	B2	S1	6.079	-0.381	n->R	1.0		0
+3	acetone	M08-SO	S2	(4,4)	B2	6.46	B2	S2	6.471	0.011	n->R	0.94		1
+3	acetone	M08-SO	S2	(6,6)	B2	6.46	B2	S2	5.909	-0.551	n->R	0.96		0
+3	acetone	M08-SO	S2	(8,8)	B2	6.46	B2	S2	7.067	0.607	n->R	0.91		0
+3	acetone	wB97X	S2	(2,2)	B2	6.46	B2	S1	6.422	-0.038	n->R	1.0		0
+3	acetone	wB97X	S2	(4,4)	B2	6.46	B2	S2	6.315	-0.145	n->R	0.98		0
+3	acetone	wB97X	S2	(6,6)	B2	6.46	B2	S2	6.267	-0.193	n->R	0.96		0
+3	acetone	wB97X	S2	(8,8)	B2	6.46	B2	S2	6.457	-0.003	n->R	0.96		1
+3	acetone	BHHLYP	T1	(2,2)	A2	4.13	A2	T1	3.730	-0.400	n->pi*	1.0		0
+3	acetone	BHHLYP	T1	(4,4)	A2	4.13	A2	T1	4.146	0.016	n->pi*	1.0		1
+3	acetone	BHHLYP	T1	(6,6)	A2	4.13	A2	T1	4.107	-0.023	n->pi*	1.0		0
+3	acetone	BHHLYP	T1	(8,8)	A2	4.13	A2	T1	4.326	0.196	n->pi*	1.0		0
+3	acetone	M08-SO	T1	(2,2)	A2	4.13	A2	T1	4.014	-0.116	n->pi*	1.0		0
+3	acetone	M08-SO	T1	(4,4)	A2	4.13	A2	T1	4.192	0.062	n->pi*	1.0		0
+3	acetone	M08-SO	T1	(6,6)	A2	4.13	A2	T1	4.191	0.061	n->pi*	1.0		1
+3	acetone	M08-SO	T1	(8,8)	A2	4.13	A2	T1	3.989	-0.141	n->pi*	1.0		0
+3	acetone	wB97X	T1	(2,2)	A2	4.13	A2	T1	3.929	-0.201	n->pi*	1.0		0
+3	acetone	wB97X	T1	(4,4)	A2	4.13	A2	T1	4.160	0.030	n->pi*	1.0		0
+3	acetone	wB97X	T1	(6,6)	A2	4.13	A2	T1	4.131	0.001	n->pi*	1.0		1
+3	acetone	wB97X	T1	(8,8)	A2	4.13	A2	T1	4.165	0.035	n->pi*	0.96		0
+3	acetone	BHHLYP	T2	(2,2)	A1	6.25	A1	T1	5.992	-0.258	pi->pi*	1.0		0
+3	acetone	BHHLYP	T2	(4,4)	A1	6.25	A1	T3	6.496	0.246	pi->pi*	1.0		0
+3	acetone	BHHLYP	T2	(6,6)	A1	6.25	A1	T2	6.300	0.050	pi->pi*	1.0		1
+3	acetone	BHHLYP	T2	(8,8)	A1	6.25	A1	T3	6.542	0.292	pi->pi*	1.0		0
+3	acetone	M08-SO	T2	(2,2)	A1	6.25	A1	T1	6.161	-0.089	pi->pi*	1.0		1
+3	acetone	M08-SO	T2	(4,4)	A1	6.25	A1	T1	7.033	0.783	pi->pi*	1.0		0
+3	acetone	M08-SO	T2	(6,6)	A1	6.25	A1	T2	6.698	0.448	pi->pi*	1.0		0
+3	acetone	M08-SO	T2	(8,8)	A1	6.25	A1	T2	6.817	0.567	pi->pi*	0.84		0
+3	acetone	wB97X	T2	(2,2)	A1	6.25	A1	T1	6.215	-0.035	pi->pi*	1.0		1
+3	acetone	wB97X	T2	(4,4)	A1	6.25	A1	T3	6.915	0.665	pi->pi*	1.0		0
+3	acetone	wB97X	T2	(6,6)	A1	6.25	A1	T2	6.587	0.337	pi->pi*	1.0		0
+3	acetone	wB97X	T2	(8,8)	A1	6.25	A1	T2	6.479	0.229	pi->pi*	1.0		0
+3	acrolein	BHHLYP	S1	(2,2)	A''	3.78	A''	S1	3.522	-0.258	n->pi*	1.0		0
+3	acrolein	BHHLYP	S1	(4,4)	A''	3.78	A''	S1	3.846	0.066	n->pi*	0.98		1
+3	acrolein	BHHLYP	S1	(6,6)	A''	3.78	A''	S1	4.424	0.644	n->pi*	0.98		0
+3	acrolein	BHHLYP	S1	(8,8)	A''	3.78	A''	S1	3.595	-0.185	n->pi*	0.97		0
+3	acrolein	M08-SO	S1	(2,2)	A''	3.78	A''	S1	3.652	-0.128	n->pi*	1.0		0
+3	acrolein	M08-SO	S1	(4,4)	A''	3.78	A''	S1	3.697	-0.083	n->pi*	0.99		1
+3	acrolein	M08-SO	S1	(6,6)	A''	3.78	A''	S1	4.326	0.546	n->pi*	0.99		0
+3	acrolein	M08-SO	S1	(8,8)	A''	3.78	A''	S1	3.666	-0.114	n->pi*	0.98		0
+3	acrolein	wB97X	S1	(2,2)	A''	3.78	A''	S1	3.675	-0.105	n->pi*	1.0		0
+3	acrolein	wB97X	S1	(4,4)	A''	3.78	A''	S1	4.171	0.391	n->pi*	0.97		0
+3	acrolein	wB97X	S1	(6,6)	A''	3.78	A''	S1	4.381	0.601	n->pi*	0.98		0
+3	acrolein	wB97X	S1	(8,8)	A''	3.78	A''	S1	3.857	0.077	n->pi*	0.96		1
+3	acrolein	BHHLYP	S2	(2,2)	A'	6.69	A'	S1	6.658	-0.032	pi->pi*	1.0		1
+3	acrolein	BHHLYP	S2	(4,4)	A'	6.69	A'	S1	6.597	-0.093	pi->pi*	0.96		0
+3	acrolein	BHHLYP	S2	(6,6)	A'	6.69	A'	S1	6.529	-0.161	pi->pi*	0.98		0
+3	acrolein	BHHLYP	S2	(8,8)	A'	6.69	A'	S1	6.969	0.279	pi->pi*	0.94		0
+3	acrolein	M08-SO	S2	(2,2)	A'	6.69	A'	S1	6.421	-0.269	pi->pi*	1.0		0
+3	acrolein	M08-SO	S2	(4,4)	A'	6.69	A'	S2	6.899	0.209	pi->pi*	0.99		0
+3	acrolein	M08-SO	S2	(6,6)	A'	6.69	A'	S2	6.790	0.100	pi->pi*	0.91		1
+3	acrolein	M08-SO	S2	(8,8)	A'	6.69	A'	S1	6.805	0.115	pi->pi*	0.95		0
+3	acrolein	wB97X	S2	(2,2)	A'	6.69	A'	S1	6.637	-0.053	pi->pi*	1.0		0
+3	acrolein	wB97X	S2	(4,4)	A'	6.69	A'	S1	6.543	-0.147	pi->pi*	0.98		0
+3	acrolein	wB97X	S2	(6,6)	A'	6.69	A'	S1	6.408	-0.282	pi->pi*	0.98		0
+3	acrolein	wB97X	S2	(8,8)	A'	6.69	A'	S2	6.681	-0.009	pi->pi*	0.84		1
+3	acrolein	BHHLYP	T1	(2,2)	A''	3.51	A''	T1	3.124	-0.386	n->pi*	1.0		0
+3	acrolein	BHHLYP	T1	(4,4)	A''	3.51	A''	T1	3.429	-0.081	n->pi*	0.98		1
+3	acrolein	BHHLYP	T1	(6,6)	A''	3.51	A''	T2	3.974	0.464	n->pi*	0.98		0
+3	acrolein	BHHLYP	T1	(8,8)	A''	3.51	A''	T1	3.171	-0.339	n->pi*	0.97		0
+3	acrolein	M08-SO	T1	(2,2)	A''	3.51	A''	T1	3.387	-0.123	n->pi*	1.0		0
+3	acrolein	M08-SO	T1	(4,4)	A''	3.51	A''	T1	3.425	-0.085	n->pi*	0.99		1
+3	acrolein	M08-SO	T1	(6,6)	A''	3.51	A''	T2	4.045	0.535	n->pi*	0.99		0
+3	acrolein	M08-SO	T1	(8,8)	A''	3.51	A''	T1	3.363	-0.147	n->pi*	0.98		0
+3	acrolein	wB97X	T1	(2,2)	A''	3.51	A''	T1	3.276	-0.234	n->pi*	1.0		0
+3	acrolein	wB97X	T1	(4,4)	A''	3.51	A''	T1	3.780	0.270	n->pi*	0.98		0
+3	acrolein	wB97X	T1	(6,6)	A''	3.51	A''	T2	3.947	0.437	n->pi*	0.99		0
+3	acrolein	wB97X	T1	(8,8)	A''	3.51	A''	T1	3.536	0.026	n->pi*	0.96		1
+3	acrolein	BHHLYP	T2	(2,2)	A'	3.94	A'	T1	3.848	-0.092	pi->pi*	1.0		0
+3	acrolein	BHHLYP	T2	(4,4)	A'	3.94	A'	T1	3.950	0.010	pi->pi*	0.97		0
+3	acrolein	BHHLYP	T2	(6,6)	A'	3.94	A'	T1	3.468	-0.472	pi->pi*	0.97		0
+3	acrolein	BHHLYP	T2	(8,8)	A'	3.94	A'	T1	3.947	0.007	pi->pi*	0.97		1
+3	acrolein	M08-SO	T2	(2,2)	A'	3.94	A'	T1	3.906	-0.034	pi->pi*	1.0		0
+3	acrolein	M08-SO	T2	(4,4)	A'	3.94	A'	T1	3.949	0.009	pi->pi*	0.95		1
+3	acrolein	M08-SO	T2	(6,6)	A'	3.94	A'	T1	3.791	-0.149	pi->pi*	0.99		0
+3	acrolein	M08-SO	T2	(8,8)	A'	3.94	A'	T1	4.043	0.103	pi->pi*	0.96		0
+3	acrolein	wB97X	T2	(2,2)	A'	3.94	A'	T1	3.970	0.030	pi->pi*	1.0		0
+3	acrolein	wB97X	T2	(4,4)	A'	3.94	A'	T1	3.928	-0.012	pi->pi*	0.96		1
+3	acrolein	wB97X	T2	(6,6)	A'	3.94	A'	T1	3.612	-0.328	pi->pi*	0.97		0
+3	acrolein	wB97X	T2	(8,8)	A'	3.94	A'	T2	3.958	0.018	pi->pi*	0.94		0
+3	benzene	BHHLYP	S1	(2,2)	B2u	5.06	B3u	S1	6.270	1.210	pi->pi*	1.0		0
+3	benzene	BHHLYP	S1	(4,4)	B2u	5.06	B3u	S1	5.881	0.821	pi->pi*	1.0		0
+3	benzene	BHHLYP	S1	(6,6)	B2u	5.06	B3u	S1	5.272	0.212	pi->pi*	0.95		1
+3	benzene	BHHLYP	S1	(8,8)	B2u	5.06	B3u	S1	5.351	0.291	pi->pi*	0.95		0
+3	benzene	M08-SO	S1	(2,2)	B2u	5.06	B3u	S1	6.192	1.132	pi->pi*	1.0		0
+3	benzene	M08-SO	S1	(4,4)	B2u	5.06	B3u	S1	5.772	0.712	pi->pi*	1.0		0
+3	benzene	M08-SO	S1	(6,6)	B2u	5.06	B3u	S1	5.292	0.232	pi->pi*	0.96		1
+3	benzene	M08-SO	S1	(8,8)	B2u	5.06	B3u	S1	5.347	0.287	pi->pi*	0.96		0
+3	benzene	wB97X	S1	(2,2)	B2u	5.06	B3u	S1	6.364	1.304	pi->pi*	1.0		0
+3	benzene	wB97X	S1	(4,4)	B2u	5.06	B3u	S1	5.970	0.910	pi->pi*	1.0		0
+3	benzene	wB97X	S1	(6,6)	B2u	5.06	B3u	S1	5.374	0.314	pi->pi*	0.96		1
+3	benzene	wB97X	S1	(8,8)	B2u	5.06	B3u	S1	5.435	0.375	pi->pi*	0.96		0
+3	benzene	BHHLYP	S2	(2,2)	B1u	6.45	B2u	S1	6.764	0.314	pi->pi*	1.0		0
+3	benzene	BHHLYP	S2	(4,4)	B1u	6.45	B2u	S2	6.323	-0.127	pi->pi*	1.0		0
+3	benzene	BHHLYP	S2	(6,6)	B1u	6.45	B2u	S2	6.444	-0.006	pi->pi*	0.99		1
+3	benzene	BHHLYP	S2	(8,8)	B1u	6.45	B2u	S2	6.442	-0.008	pi->pi*	0.99		0
+3	benzene	M08-SO	S2	(2,2)	B1u	6.45	B2u	S1	6.426	-0.024	pi->pi*	1.0		1
+3	benzene	M08-SO	S2	(4,4)	B1u	6.45	B2u	S2	5.911	-0.539	pi->pi*	1.0		0
+3	benzene	M08-SO	S2	(6,6)	B1u	6.45	B2u	S2	5.940	-0.510	pi->pi*	0.99		0
+3	benzene	M08-SO	S2	(8,8)	B1u	6.45	B2u	S2	6.078	-0.372	pi->pi*	0.99		0
+3	benzene	wB97X	S2	(2,2)	B1u	6.45	B2u	S1	6.715	0.264	pi->pi*	1.0		0
+3	benzene	wB97X	S2	(4,4)	B1u	6.45	B2u	S2	6.227	-0.223	pi->pi*	1.0		0
+3	benzene	wB97X	S2	(6,6)	B1u	6.45	B2u	S2	6.266	-0.184	pi->pi*	0.99		0
+3	benzene	wB97X	S2	(8,8)	B1u	6.45	B2u	S2	6.399	-0.051	pi->pi*	0.99		1
+3	benzene	BHHLYP	T1	(2,2)	B1u	4.16	B2u	T1	4.656	0.496	pi->pi*	1.0		0
+3	benzene	BHHLYP	T1	(4,4)	B1u	4.16	B2u	T1	4.418	0.258	pi->pi*	0.99		0
+3	benzene	BHHLYP	T1	(6,6)	B1u	4.16	B2u	T1	4.158	-0.002	pi->pi*	0.97		1
+3	benzene	BHHLYP	T1	(8,8)	B1u	4.16	B2u	T1	4.152	-0.008	pi->pi*	0.97		0
+3	benzene	M08-SO	T1	(2,2)	B1u	4.16	B2u	T1	4.809	0.649	pi->pi*	1.0		0
+3	benzene	M08-SO	T1	(4,4)	B1u	4.16	B2u	T1	4.596	0.436	pi->pi*	0.99		0
+3	benzene	M08-SO	T1	(6,6)	B1u	4.16	B2u	T1	4.289	0.129	pi->pi*	0.98		1
+3	benzene	M08-SO	T1	(8,8)	B1u	4.16	B2u	T1	4.301	0.141	pi->pi*	0.98		0
+3	benzene	wB97X	T1	(2,2)	B1u	4.16	B2u	T1	4.739	0.579	pi->pi*	1.0		0
+3	benzene	wB97X	T1	(4,4)	B1u	4.16	B2u	T1	4.527	0.367	pi->pi*	0.99		0
+3	benzene	wB97X	T1	(6,6)	B1u	4.16	B2u	T1	4.230	0.070	pi->pi*	0.97		1
+3	benzene	wB97X	T1	(8,8)	B1u	4.16	B2u	T1	4.255	0.095	pi->pi*	0.97		0
+3	benzene	BHHLYP	T2	(2,2)	E1u	4.85	B2u	T1	4.687	-0.163	pi->pi*	1.0		0
+3	benzene	BHHLYP	T2	(4,4)	E1u	4.85	B2u	T2	5.048	0.198	pi->pi*	1.0		0
+3	benzene	BHHLYP	T2	(6,6)	E1u	4.85	B2u	T2	4.851	0.001	pi->pi*	0.96		1
+3	benzene	BHHLYP	T2	(8,8)	E1u	4.85	B2u	T2	4.856	0.006	pi->pi*	0.96		0
+3	benzene	M08-SO	T2	(2,2)	E1u	4.85	B2u	T1	4.803	-0.047	pi->pi*	1.0		1
+3	benzene	M08-SO	T2	(4,4)	E1u	4.85	B2u	T2	5.196	0.346	pi->pi*	1.0		0
+3	benzene	M08-SO	T2	(6,6)	E1u	4.85	B2u	T2	4.960	0.110	pi->pi*	0.98		0
+3	benzene	M08-SO	T2	(8,8)	E1u	4.85	B2u	T2	5.001	0.151	pi->pi*	0.97		0
+3	benzene	wB97X	T2	(2,2)	E1u	4.85	B2u	T1	4.780	-0.070	pi->pi*	1.0		0
+3	benzene	wB97X	T2	(4,4)	E1u	4.85	B2u	T2	5.165	0.315	pi->pi*	1.0		0
+3	benzene	wB97X	T2	(6,6)	E1u	4.85	B2u	T2	4.868	0.018	pi->pi*	0.97		1
+3	benzene	wB97X	T2	(8,8)	E1u	4.85	B2u	T2	4.920	0.070	pi->pi*	0.97		0
+3	butadiene	BHHLYP	S1	(2,2)	Bu	6.22	Bu	S1	5.776	-0.444	pi->pi*	1.0		0
+3	butadiene	BHHLYP	S1	(4,4)	Bu	6.22	Bu	S2	6.305	0.085	pi->pi*	1.0		0
+3	butadiene	BHHLYP	S1	(6,6)	Bu	6.22	Bu	S1	6.163	-0.057	pi->pi*	1.0		1
+3	butadiene	BHHLYP	S1	(8,8)	Bu	6.22	Bu	S1	6.308	0.088	pi->pi*	1.0		0
+3	butadiene	M08-SO	S1	(2,2)	Bu	6.22	Bu	S1	5.529	-0.691	pi->pi*	1.0		0
+3	butadiene	M08-SO	S1	(4,4)	Bu	6.22	Bu	S1	5.984	-0.236	pi->pi*	1.0		0
+3	butadiene	M08-SO	S1	(6,6)	Bu	6.22	Bu	S1	5.891	-0.329	pi->pi*	1.0		0
+3	butadiene	M08-SO	S1	(8,8)	Bu	6.22	Bu	S1	6.000	-0.220	pi->pi*	1.0		1
+3	butadiene	wB97X	S1	(2,2)	Bu	6.22	Bu	S1	5.954	-0.266	pi->pi*	1.0		0
+3	butadiene	wB97X	S1	(4,4)	Bu	6.22	Bu	S2	6.165	-0.055	pi->pi*	1.0		0
+3	butadiene	wB97X	S1	(6,6)	Bu	6.22	Bu	S2	6.248	0.029	pi->pi*	1.0		1
+3	butadiene	wB97X	S1	(8,8)	Bu	6.22	Bu	S2	6.409	0.189	pi->pi*	1.0		0
+3	butadiene	BHHLYP	S2	(2,2)	Bg	6.33	Bg	S1	6.316	-0.014	pi->R	1.0		1
+3	butadiene	BHHLYP	S2	(4,4)	Bg	6.33	Bg	S1	5.700	-0.630	pi->R	0.98		0
+3	butadiene	BHHLYP	S2	(6,6)	Bg	6.33	Bg	S6	9.084	2.754	pi->R	0.98		0
+3	butadiene	BHHLYP	S2	(8,8)	Bg	6.33	Bg	S2	6.652	0.322	pi->R	0.97		0
+3	butadiene	M08-SO	S2	(2,2)	Bg	6.33	Bg	S1	6.337	0.007	pi->R	1.0		1
+3	butadiene	M08-SO	S2	(4,4)	Bg	6.33	Bg	S1	5.850	-0.480	pi->R	0.98		0
+3	butadiene	M08-SO	S2	(6,6)	Bg	6.33	Bg	S1	6.143	-0.187	pi->R	0.98		0
+3	butadiene	M08-SO	S2	(8,8)	Bg	6.33	Bg	S1	6.082	-0.248	pi->R	0.98		0
+3	butadiene	wB97X	S2	(2,2)	Bg	6.33	Bg	S1	6.309	-0.021	pi->R	1.0		1
+3	butadiene	wB97X	S2	(4,4)	Bg	6.33	Bg	S1	6.152	-0.178	pi->R	0.98		0
+3	butadiene	wB97X	S2	(6,6)	Bg	6.33	Bg	S2	6.473	0.143	pi->R	0.97		0
+3	butadiene	wB97X	S2	(8,8)	Bg	6.33	Bg	S1	6.236	-0.094	pi->R	0.97		0
+3	butadiene	BHHLYP	T1	(2,2)	Bu	3.36	Bu	T1	3.534	0.174	pi->pi*	1.0		0
+3	butadiene	BHHLYP	T1	(4,4)	Bu	3.36	Bu	T1	3.361	0.001	pi->pi*	1.0		1
+3	butadiene	BHHLYP	T1	(6,6)	Bu	3.36	Bu	T1	3.365	0.005	pi->pi*	1.0		0
+3	butadiene	BHHLYP	T1	(8,8)	Bu	3.36	Bu	T1	3.414	0.054	pi->pi*	0.99		0
+3	butadiene	M08-SO	T1	(2,2)	Bu	3.36	Bu	T1	3.710	0.350	pi->pi*	1.0		0
+3	butadiene	M08-SO	T1	(4,4)	Bu	3.36	Bu	T1	3.376	0.016	pi->pi*	1.0		1
+3	butadiene	M08-SO	T1	(6,6)	Bu	3.36	Bu	T1	3.454	0.094	pi->pi*	1.0		0
+3	butadiene	M08-SO	T1	(8,8)	Bu	3.36	Bu	T1	3.582	0.222	pi->pi*	1.0		0
+3	butadiene	wB97X	T1	(2,2)	Bu	3.36	Bu	T1	3.707	0.347	pi->pi*	1.0		0
+3	butadiene	wB97X	T1	(4,4)	Bu	3.36	Bu	T1	3.358	-0.002	pi->pi*	1.0		1
+3	butadiene	wB97X	T1	(6,6)	Bu	3.36	Bu	T1	3.557	0.197	pi->pi*	1.0		0
+3	butadiene	wB97X	T1	(8,8)	Bu	3.36	Bu	T1	3.616	0.256	pi->pi*	1.0		0
+3	butadiene	BHHLYP	T2	(2,2)	Ag	5.20	Ag	T1	6.226	1.026	pi->pi*	1.0		0
+3	butadiene	BHHLYP	T2	(4,4)	Ag	5.20	Ag	T2	5.087	-0.113	pi->pi*	0.99		0
+3	butadiene	BHHLYP	T2	(6,6)	Ag	5.20	Ag	T2	5.045	-0.155	pi->pi*	0.99		0
+3	butadiene	BHHLYP	T2	(8,8)	Ag	5.20	Ag	T2	5.221	0.021	pi->pi*	0.99		1
+3	butadiene	M08-SO	T2	(2,2)	Ag	5.20	Ag	T1	6.320	1.120	pi->pi*	1.0		0
+3	butadiene	M08-SO	T2	(4,4)	Ag	5.20	Ag	T2	5.175	-0.025	pi->pi*	0.99		0
+3	butadiene	M08-SO	T2	(6,6)	Ag	5.20	Ag	T2	5.187	-0.013	pi->pi*	0.99		1
+3	butadiene	M08-SO	T2	(8,8)	Ag	5.20	Ag	T2	5.218	0.018	pi->pi*	0.99		0
+3	butadiene	wB97X	T2	(2,2)	Ag	5.20	Ag	T1	6.432	1.232	pi->pi*	1.0		0
+3	butadiene	wB97X	T2	(4,4)	Ag	5.20	Ag	T2	5.245	0.045	pi->pi*	0.99		0
+3	butadiene	wB97X	T2	(6,6)	Ag	5.20	Ag	T2	5.236	0.036	pi->pi*	0.99		1
+3	butadiene	wB97X	T2	(8,8)	Ag	5.20	Ag	T2	5.291	0.091	pi->pi*	0.99		0
+3	cyanoacetylene	BHHLYP	S1	(2,2)	Sigma-	5.80	A2	S1	5.275	-0.525	pi->pi*	1.0		0
+3	cyanoacetylene	BHHLYP	S1	(4,4)	Sigma-	5.80	A2	S3	5.655	-0.145	pi->pi*	1.0		0
+3	cyanoacetylene	BHHLYP	S1	(6,6)	Sigma-	5.80	A2	S3	5.785	-0.014	pi->pi*	1.0		1
+3	cyanoacetylene	BHHLYP	S1	(8,8)	Sigma-	5.80	A2	S3	5.755	-0.045	pi->pi*	0.96		0
+3	cyanoacetylene	M08-SO	S1	(2,2)	Sigma-	5.80	A2	S1	5.546	-0.254	pi->pi*	1.0		0
+3	cyanoacetylene	M08-SO	S1	(4,4)	Sigma-	5.80	A2	S3	5.894	0.094	pi->pi*	1.0		0
+3	cyanoacetylene	M08-SO	S1	(6,6)	Sigma-	5.80	A2	S2	5.824	0.024	pi->pi*	1.0		1
+3	cyanoacetylene	M08-SO	S1	(8,8)	Sigma-	5.80	A2	S3	5.708	-0.092	pi->pi*	0.96		0
+3	cyanoacetylene	wB97X	S1	(2,2)	Sigma-	5.80	A2	S1	5.485	-0.315	pi->pi*	1.0		0
+3	cyanoacetylene	wB97X	S1	(4,4)	Sigma-	5.80	A2	S3	5.794	-0.006	pi->pi*	1.0		1
+3	cyanoacetylene	wB97X	S1	(6,6)	Sigma-	5.80	A2	S2	5.767	-0.033	pi->pi*	1.0		0
+3	cyanoacetylene	wB97X	S1	(8,8)	Sigma-	5.80	A2	S3	5.725	-0.075	pi->pi*	0.95		0
+3	cyanoacetylene	BHHLYP	S2	(2,2)	Delta	6.07	A2	S1	5.275	-0.795	pi->pi*	1.0		0
+3	cyanoacetylene	BHHLYP	S2	(4,4)	Delta	6.07	A1	S2	5.442	-0.628	pi->pi*	1.0		0
+3	cyanoacetylene	BHHLYP	S2	(6,6)	Delta	6.07	A2	S2	5.593	-0.477	pi->pi*	1.0		1
+3	cyanoacetylene	BHHLYP	S2	(8,8)	Delta	6.07	A1	S2	5.421	-0.649	pi->pi*	0.96		0
+3	cyanoacetylene	M08-SO	S2	(2,2)	Delta	6.07	A2	S1	5.546	-0.524	pi->pi*	1.0		0
+3	cyanoacetylene	M08-SO	S2	(4,4)	Delta	6.07	A2	S3	5.967	-0.103	pi->pi*	1.0		0
+3	cyanoacetylene	M08-SO	S2	(6,6)	Delta	6.07	A2	S3	6.037	-0.033	pi->pi*	1.0		1
+3	cyanoacetylene	M08-SO	S2	(8,8)	Delta	6.07	A2	S3	5.992	-0.079	pi->pi*	0.92		0
+3	cyanoacetylene	wB97X	S2	(2,2)	Delta	6.07	A2	S1	5.485	-0.585	pi->pi*	1.0		0
+3	cyanoacetylene	wB97X	S2	(4,4)	Delta	6.07	A2	S2	5.636	-0.434	pi->pi*	1.0		0
+3	cyanoacetylene	wB97X	S2	(6,6)	Delta	6.07	A2	S3	5.961	-0.109	pi->pi*	1.0		1
+3	cyanoacetylene	wB97X	S2	(8,8)	Delta	6.07	A2	S2	5.536	-0.534	pi->pi*	0.95		0
+3	cyanoacetylene	BHHLYP	T1	(2,2)	Sigma+	4.44	A1	T1	4.720	0.280	pi->pi*	1.0		0
+3	cyanoacetylene	BHHLYP	T1	(4,4)	Sigma+	4.44	A1	T1	4.537	0.097	pi->pi*	0.99		0
+3	cyanoacetylene	BHHLYP	T1	(6,6)	Sigma+	4.44	A1	T1	4.645	0.205	pi->pi*	0.99		0
+3	cyanoacetylene	BHHLYP	T1	(8,8)	Sigma+	4.44	A1	T1	4.528	0.088	pi->pi*	0.94		1
+3	cyanoacetylene	M08-SO	T1	(2,2)	Sigma+	4.44	A1	T1	4.996	0.556	pi->pi*	1.0		0
+3	cyanoacetylene	M08-SO	T1	(4,4)	Sigma+	4.44	A1	T1	4.844	0.404	pi->pi*	1.0		0
+3	cyanoacetylene	M08-SO	T1	(6,6)	Sigma+	4.44	A1	T1	4.926	0.486	pi->pi*	0.99		0
+3	cyanoacetylene	M08-SO	T1	(8,8)	Sigma+	4.44	A1	T1	4.523	0.083	pi->pi*	0.94		1
+3	cyanoacetylene	wB97X	T1	(2,2)	Sigma+	4.44	A1	T1	4.885	0.445	pi->pi*	1.0		0
+3	cyanoacetylene	wB97X	T1	(4,4)	Sigma+	4.44	A1	T1	4.710	0.270	pi->pi*	1.0		0
+3	cyanoacetylene	wB97X	T1	(6,6)	Sigma+	4.44	A1	T1	4.794	0.354	pi->pi*	0.99		0
+3	cyanoacetylene	wB97X	T1	(8,8)	Sigma+	4.44	A1	T1	4.442	0.002	pi->pi*	0.94		1
+3	cyanoacetylene	BHHLYP	T2	(2,2)	Delta	5.21	A2	T1	5.030	-0.179	pi->pi*	1.0		0
+3	cyanoacetylene	BHHLYP	T2	(4,4)	Delta	5.21	A2	T3	5.083	-0.127	pi->pi*	1.0		0
+3	cyanoacetylene	BHHLYP	T2	(6,6)	Delta	5.21	A2	T3	5.239	0.029	pi->pi*	1.0		1
+3	cyanoacetylene	BHHLYP	T2	(8,8)	Delta	5.21	A2	T3	5.042	-0.168	pi->pi*	0.94		0
+3	cyanoacetylene	M08-SO	T2	(2,2)	Delta	5.21	A1	T1	4.996	-0.214	pi->pi*	1.0		0
+3	cyanoacetylene	M08-SO	T2	(4,4)	Delta	5.21	A1	T2	5.206	-0.004	pi->pi*	1.0		1
+3	cyanoacetylene	M08-SO	T2	(6,6)	Delta	5.21	A1	T2	5.245	0.035	pi->pi*	1.0		0
+3	cyanoacetylene	M08-SO	T2	(8,8)	Delta	5.21	A1	T2	5.173	-0.037	pi->pi*	0.91		0
+3	cyanoacetylene	wB97X	T2	(2,2)	Delta	5.21	A2	T1	5.187	-0.023	pi->pi*	1.0		0
+3	cyanoacetylene	wB97X	T2	(4,4)	Delta	5.21	A2	T3	5.213	0.003	pi->pi*	1.0		1
+3	cyanoacetylene	wB97X	T2	(6,6)	Delta	5.21	A1	T2	5.231	0.021	pi->pi*	1.0		0
+3	cyanoacetylene	wB97X	T2	(8,8)	Delta	5.21	A2	T3	5.155	-0.055	pi->pi*	0.95		0
+3	cyanoformaldehyde	BHHLYP	S1	(2,2)	A''	3.81	A''	S1	3.417	-0.393	n->pi*	1.0		0
+3	cyanoformaldehyde	BHHLYP	S1	(4,4)	A''	3.81	A''	S1	3.765	-0.045	n->pi*	1.0		1
+3	cyanoformaldehyde	BHHLYP	S1	(6,6)	A''	3.81	A''	S1	3.386	-0.424	n->pi*	0.97		0
+3	cyanoformaldehyde	BHHLYP	S1	(8,8)	A''	3.81	A''	S1	3.311	-0.499	n->pi*	0.97		0
+3	cyanoformaldehyde	M08-SO	S1	(2,2)	A''	3.81	A''	S1	3.649	-0.161	n->pi*	1.0		0
+3	cyanoformaldehyde	M08-SO	S1	(4,4)	A''	3.81	A''	S1	3.842	0.032	n->pi*	1.0		1
+3	cyanoformaldehyde	M08-SO	S1	(6,6)	A''	3.81	A''	S1	3.662	-0.148	n->pi*	0.98		0
+3	cyanoformaldehyde	M08-SO	S1	(8,8)	A''	3.81	A''	S1	3.452	-0.358	n->pi*	0.98		0
+3	cyanoformaldehyde	wB97X	S1	(2,2)	A''	3.81	A''	S1	3.646	-0.164	n->pi*	1.0		0
+3	cyanoformaldehyde	wB97X	S1	(4,4)	A''	3.81	A''	S1	3.859	0.049	n->pi*	1.0		1
+3	cyanoformaldehyde	wB97X	S1	(6,6)	A''	3.81	A''	S1	3.668	-0.142	n->pi*	0.97		0
+3	cyanoformaldehyde	wB97X	S1	(8,8)	A''	3.81	A''	S1	3.490	-0.320	n->pi*	0.97		0
+3	cyanoformaldehyde	BHHLYP	S2	(2,2)	A''	6.46	A''	S1	5.664	-0.796	pi->pi*	1.0		0
+3	cyanoformaldehyde	BHHLYP	S2	(4,4)	A''	6.46	A''	S1	6.023	-0.437	pi->pi*	1.0		0
+3	cyanoformaldehyde	BHHLYP	S2	(6,6)	A''	6.46	A''	S2	6.498	0.038	pi->pi*	0.99		1
+3	cyanoformaldehyde	BHHLYP	S2	(8,8)	A''	6.46	A''	S2	6.764	0.304	pi->pi*	0.98		0
+3	cyanoformaldehyde	M08-SO	S2	(2,2)	A''	6.46	A''	S1	5.992	-0.468	pi->pi*	1.0		0
+3	cyanoformaldehyde	M08-SO	S2	(4,4)	A''	6.46	A''	S2	6.315	-0.145	pi->pi*	1.0		0
+3	cyanoformaldehyde	M08-SO	S2	(6,6)	A''	6.46	A''	S2	6.385	-0.075	pi->pi*	0.99		1
+3	cyanoformaldehyde	M08-SO	S2	(8,8)	A''	6.46	A''	S2	6.989	0.529	pi->pi*	0.97		0
+3	cyanoformaldehyde	wB97X	S2	(2,2)	A''	6.46	A''	S1	5.927	-0.533	pi->pi*	1.0		0
+3	cyanoformaldehyde	wB97X	S2	(4,4)	A''	6.46	A''	S2	6.248	-0.212	pi->pi*	1.0		0
+3	cyanoformaldehyde	wB97X	S2	(6,6)	A''	6.46	A''	S2	6.427	-0.033	pi->pi*	0.99		1
+3	cyanoformaldehyde	wB97X	S2	(8,8)	A''	6.46	A''	S2	6.888	0.428	pi->pi*	0.97		0
+3	cyanoformaldehyde	BHHLYP	T1	(2,2)	A''	3.44	A''	T1	2.948	-0.492	n->pi*	1.0		0
+3	cyanoformaldehyde	BHHLYP	T1	(4,4)	A''	3.44	A''	T1	3.451	0.011	n->pi*	1.0		1
+3	cyanoformaldehyde	BHHLYP	T1	(6,6)	A''	3.44	A''	T1	2.923	-0.517	n->pi*	0.97		0
+3	cyanoformaldehyde	BHHLYP	T1	(8,8)	A''	3.44	A''	T1	2.854	-0.586	n->pi*	0.96		0
+3	cyanoformaldehyde	M08-SO	T1	(2,2)	A''	3.44	A''	T1	3.315	-0.125	n->pi*	1.0		0
+3	cyanoformaldehyde	M08-SO	T1	(4,4)	A''	3.44	A''	T1	3.512	0.072	n->pi*	1.0		1
+3	cyanoformaldehyde	M08-SO	T1	(6,6)	A''	3.44	A''	T1	3.328	-0.112	n->pi*	0.98		0
+3	cyanoformaldehyde	M08-SO	T1	(8,8)	A''	3.44	A''	T1	3.113	-0.327	n->pi*	0.98		0
+3	cyanoformaldehyde	wB97X	T1	(2,2)	A''	3.44	A''	T1	3.177	-0.263	n->pi*	1.0		0
+3	cyanoformaldehyde	wB97X	T1	(4,4)	A''	3.44	A''	T1	3.469	0.029	n->pi*	1.0		1
+3	cyanoformaldehyde	wB97X	T1	(6,6)	A''	3.44	A''	T1	3.200	-0.240	n->pi*	0.98		0
+3	cyanoformaldehyde	wB97X	T1	(8,8)	A''	3.44	A''	T1	3.017	-0.423	n->pi*	0.98		0
+3	cyanoformaldehyde	BHHLYP	T2	(2,2)	A'	5.01	A'	T1	4.888	-0.122	pi->pi*	1.0		1
+3	cyanoformaldehyde	BHHLYP	T2	(4,4)	A'	5.01	A'	T1	4.851	-0.159	pi->pi*	1.0		0
+3	cyanoformaldehyde	BHHLYP	T2	(6,6)	A'	5.01	A'	T1	4.778	-0.232	pi->pi*	0.98		0
+3	cyanoformaldehyde	BHHLYP	T2	(8,8)	A'	5.01	A'	T1	4.803	-0.207	pi->pi*	0.97		0
+3	cyanoformaldehyde	M08-SO	T2	(2,2)	A'	5.01	A'	T1	5.264	0.254	pi->pi*	1.0		0
+3	cyanoformaldehyde	M08-SO	T2	(4,4)	A'	5.01	A'	T1	5.070	0.060	pi->pi*	1.0		0
+3	cyanoformaldehyde	M08-SO	T2	(6,6)	A'	5.01	A'	T1	5.041	0.031	pi->pi*	0.98		1
+3	cyanoformaldehyde	M08-SO	T2	(8,8)	A'	5.01	A'	T1	5.066	0.056	pi->pi*	0.98		0
+3	cyanoformaldehyde	wB97X	T2	(2,2)	A'	5.01	A'	T1	5.011	0.001	pi->pi*	1.0		1
+3	cyanoformaldehyde	wB97X	T2	(4,4)	A'	5.01	A'	T1	5.019	0.009	pi->pi*	1.0		0
+3	cyanoformaldehyde	wB97X	T2	(6,6)	A'	5.01	A'	T1	4.896	-0.114	pi->pi*	0.98		0
+3	cyanoformaldehyde	wB97X	T2	(8,8)	A'	5.01	A'	T1	4.945	-0.065	pi->pi*	0.98		0
+3	cyanogen	BHHLYP	S1	(2,2)	Sigma_u-	6.39	Au	S1	5.833	-0.557	pi->pi*	1.0		0
+3	cyanogen	BHHLYP	S1	(4,4)	Sigma_u-	6.39	Au	S3	6.141	-0.249	pi->pi*	1.0		0
+3	cyanogen	BHHLYP	S1	(6,6)	Sigma_u-	6.39	Au	S3	6.387	-0.003	pi->pi*	1.0		1
+3	cyanogen	BHHLYP	S1	(8,8)	Sigma_u-	6.39	Au	S3	6.052	-0.338	pi->pi*	0.96		0
+3	cyanogen	M08-SO	S1	(2,2)	Sigma_u-	6.39	Au	S1	6.188	-0.202	pi->pi*	1.0		0
+3	cyanogen	M08-SO	S1	(4,4)	Sigma_u-	6.39	Au	S2	6.311	-0.079	pi->pi*	1.0		0
+3	cyanogen	M08-SO	S1	(6,6)	Sigma_u-	6.39	Au	S2	6.474	0.084	pi->pi*	1.0		0
+3	cyanogen	M08-SO	S1	(8,8)	Sigma_u-	6.39	Au	S3	6.362	-0.027	pi->pi*	0.96		1
+3	cyanogen	wB97X	S1	(2,2)	Sigma_u-	6.39	Au	S1	6.098	-0.292	pi->pi*	1.0		0
+3	cyanogen	wB97X	S1	(4,4)	Sigma_u-	6.39	Au	S3	6.392	0.002	pi->pi*	1.0		0
+3	cyanogen	wB97X	S1	(6,6)	Sigma_u-	6.39	Au	S2	6.391	0.001	pi->pi*	1.0		1
+3	cyanogen	wB97X	S1	(8,8)	Sigma_u-	6.39	Au	S3	6.223	-0.167	pi->pi*	0.96		0
+3	cyanogen	BHHLYP	S2	(2,2)	Delta_u	6.66	Au	S1	5.833	-0.827	pi->pi*	1.0		0
+3	cyanogen	BHHLYP	S2	(4,4)	Delta_u	6.66	Au	S2	5.956	-0.704	pi->pi*	1.0		0
+3	cyanogen	BHHLYP	S2	(6,6)	Delta_u	6.66	Au	S2	6.207	-0.453	pi->pi*	1.0		1
+3	cyanogen	BHHLYP	S2	(8,8)	Delta_u	6.66	Au	S2	5.818	-0.842	pi->pi*	0.96		0
+3	cyanogen	M08-SO	S2	(2,2)	Delta_u	6.66	Au	S1	6.188	-0.472	pi->pi*	1.0		0
+3	cyanogen	M08-SO	S2	(4,4)	Delta_u	6.66	Au	S3	6.508	-0.152	pi->pi*	1.0		0
+3	cyanogen	M08-SO	S2	(6,6)	Delta_u	6.66	Au	S3	6.711	0.051	pi->pi*	1.0		1
+3	cyanogen	M08-SO	S2	(8,8)	Delta_u	6.66	Au	S2	6.122	-0.538	pi->pi*	0.96		0
+3	cyanogen	wB97X	S2	(2,2)	Delta_u	6.66	Au	S1	6.098	-0.562	pi->pi*	1.0		0
+3	cyanogen	wB97X	S2	(4,4)	Delta_u	6.66	Au	S2	6.200	-0.460	pi->pi*	1.0		0
+3	cyanogen	wB97X	S2	(6,6)	Delta_u	6.66	Au	S3	6.620	-0.040	pi->pi*	1.0		1
+3	cyanogen	wB97X	S2	(8,8)	Delta_u	6.66	Au	S2	5.998	-0.662	pi->pi*	0.96		0
+3	cyanogen	BHHLYP	T1	(2,2)	Sigma_u+	4.91	B1u	T1	5.217	0.307	pi->pi*	1.0		0
+3	cyanogen	BHHLYP	T1	(4,4)	Sigma_u+	4.91	B1u	T1	5.075	0.165	pi->pi*	1.0		0
+3	cyanogen	BHHLYP	T1	(6,6)	Sigma_u+	4.91	B1u	T1	5.145	0.235	pi->pi*	0.99		0
+3	cyanogen	BHHLYP	T1	(8,8)	Sigma_u+	4.91	B1u	T1	4.838	-0.072	pi->pi*	0.96		1
+3	cyanogen	M08-SO	T1	(2,2)	Sigma_u+	4.91	B1u	T1	5.571	0.661	pi->pi*	1.0		0
+3	cyanogen	M08-SO	T1	(4,4)	Sigma_u+	4.91	B1u	T1	5.460	0.550	pi->pi*	1.0		0
+3	cyanogen	M08-SO	T1	(6,6)	Sigma_u+	4.91	B1u	T1	5.621	0.711	pi->pi*	1.0		0
+3	cyanogen	M08-SO	T1	(8,8)	Sigma_u+	4.91	B1u	T1	5.008	0.098	pi->pi*	0.95		1
+3	cyanogen	wB97X	T1	(2,2)	Sigma_u+	4.91	B1u	T1	5.438	0.528	pi->pi*	1.0		0
+3	cyanogen	wB97X	T1	(4,4)	Sigma_u+	4.91	B1u	T1	5.298	0.388	pi->pi*	1.0		0
+3	cyanogen	wB97X	T1	(6,6)	Sigma_u+	4.91	B1u	T1	5.487	0.577	pi->pi*	1.0		0
+3	cyanogen	wB97X	T1	(8,8)	Sigma_u+	4.91	B1u	T1	4.897	-0.013	pi->pi*	0.95		1
+3	cyclopentadiene	BHHLYP	S1	(2,2)	B2	5.54	B2	S1	5.282	-0.258	pi->pi*	1.0		0
+3	cyclopentadiene	BHHLYP	S1	(4,4)	B2	5.54	B2	S1	5.508	-0.032	pi->pi*	1.0		0
+3	cyclopentadiene	BHHLYP	S1	(6,6)	B2	5.54	B2	S1	5.529	-0.011	pi->pi*	1.0		1
+3	cyclopentadiene	BHHLYP	S1	(8,8)	B2	5.54	B2	S1	5.991	0.451	pi->pi*	1.0		0
+3	cyclopentadiene	M08-SO	S1	(2,2)	B2	5.54	B2	S1	4.975	-0.565	pi->pi*	1.0		0
+3	cyclopentadiene	M08-SO	S1	(4,4)	B2	5.54	B2	S1	5.104	-0.436	pi->pi*	1.0		0
+3	cyclopentadiene	M08-SO	S1	(6,6)	B2	5.54	B2	S2	5.530	-0.010	pi->pi*	1.0		1
+3	cyclopentadiene	M08-SO	S1	(8,8)	B2	5.54	B2	S1	5.518	-0.022	pi->pi*	0.99		0
+3	cyclopentadiene	wB97X	S1	(2,2)	B2	5.54	B2	S1	5.196	-0.344	pi->pi*	1.0		0
+3	cyclopentadiene	wB97X	S1	(4,4)	B2	5.54	B2	S1	5.367	-0.173	pi->pi*	1.0		0
+3	cyclopentadiene	wB97X	S1	(6,6)	B2	5.54	B2	S1	5.501	-0.039	pi->pi*	1.0		1
+3	cyclopentadiene	wB97X	S1	(8,8)	B2	5.54	B2	S1	5.585	0.045	pi->pi*	0.99		0
+3	cyclopentadiene	BHHLYP	S2	(2,2)	A2	5.78	A2	S1	5.230	-0.550	pi->R	1.0		0
+3	cyclopentadiene	BHHLYP	S2	(4,4)	A2	5.78	A2	S1	5.197	-0.583	pi->R	0.99		0
+3	cyclopentadiene	BHHLYP	S2	(6,6)	A2	5.78	A2	S2	5.801	0.021	pi->R	0.99		1
+3	cyclopentadiene	BHHLYP	S2	(8,8)	A2	5.78	A2	S3	7.486	1.705	pi->R	0.98		0
+3	cyclopentadiene	M08-SO	S2	(2,2)	A2	5.78	A2	S1	5.380	-0.400	pi->R	1.0		0
+3	cyclopentadiene	M08-SO	S2	(4,4)	A2	5.78	A2	S2	5.364	-0.416	pi->R	0.99		0
+3	cyclopentadiene	M08-SO	S2	(6,6)	A2	5.78	A2	S2	5.630	-0.150	pi->R	0.99		1
+3	cyclopentadiene	M08-SO	S2	(8,8)	A2	5.78	A2	S3	6.545	0.765	pi->R	0.97		0
+3	cyclopentadiene	wB97X	S2	(2,2)	A2	5.78	A2	S1	5.690	-0.090	pi->R	1.0		0
+3	cyclopentadiene	wB97X	S2	(4,4)	A2	5.78	A2	S1	5.679	-0.101	pi->R	1.0		0
+3	cyclopentadiene	wB97X	S2	(6,6)	A2	5.78	A2	S2	5.752	-0.028	pi->R	0.99		1
+3	cyclopentadiene	wB97X	S2	(8,8)	A2	5.78	A2	S1	5.658	-0.122	pi->R	0.98		0
+3	cyclopentadiene	BHHLYP	T1	(2,2)	B2	3.31	B2	T1	3.353	0.043	pi->pi*	1.0		0
+3	cyclopentadiene	BHHLYP	T1	(4,4)	B2	3.31	B2	T1	3.289	-0.021	pi->pi*	1.0		1
+3	cyclopentadiene	BHHLYP	T1	(6,6)	B2	3.31	B2	T1	3.283	-0.027	pi->pi*	1.0		0
+3	cyclopentadiene	BHHLYP	T1	(8,8)	B2	3.31	B2	T1	3.357	0.047	pi->pi*	0.99		0
+3	cyclopentadiene	M08-SO	T1	(2,2)	B2	3.31	B2	T1	3.546	0.236	pi->pi*	1.0		0
+3	cyclopentadiene	M08-SO	T1	(4,4)	B2	3.31	B2	T1	3.329	0.018	pi->pi*	0.64		1
+3	cyclopentadiene	M08-SO	T1	(6,6)	B2	3.31	B2	T1	3.361	0.051	pi->pi*	1.0		0
+3	cyclopentadiene	M08-SO	T1	(8,8)	B2	3.31	B2	T1	3.461	0.151	pi->pi*	1.0		0
+3	cyclopentadiene	wB97X	T1	(2,2)	B2	3.31	B2	T1	3.504	0.194	pi->pi*	1.0		0
+3	cyclopentadiene	wB97X	T1	(4,4)	B2	3.31	B2	T1	3.331	0.021	pi->pi*	1.0		0
+3	cyclopentadiene	wB97X	T1	(6,6)	B2	3.31	B2	T1	3.302	-0.008	pi->pi*	1.0		1
+3	cyclopentadiene	wB97X	T1	(8,8)	B2	3.31	B2	T1	3.439	0.129	pi->pi*	1.0		0
+3	cyclopentadiene	BHHLYP	T2	(2,2)	A1	5.11	A1	T1	5.958	0.848	pi->pi*	1.0		0
+3	cyclopentadiene	BHHLYP	T2	(4,4)	A1	5.11	A1	T2	5.049	-0.061	pi->pi*	0.99		0
+3	cyclopentadiene	BHHLYP	T2	(6,6)	A1	5.11	A1	T2	4.998	-0.112	pi->pi*	0.99		0
+3	cyclopentadiene	BHHLYP	T2	(8,8)	A1	5.11	A1	T2	5.059	-0.051	pi->pi*	0.98		1
+3	cyclopentadiene	M08-SO	T2	(2,2)	A1	5.11	A1	T1	5.986	0.876	pi->pi*	1.0		0
+3	cyclopentadiene	M08-SO	T2	(4,4)	A1	5.11	A1	T2	5.109	-0.001	pi->pi*	0.99		1
+3	cyclopentadiene	M08-SO	T2	(6,6)	A1	5.11	A1	T2	5.094	-0.016	pi->pi*	0.99		0
+3	cyclopentadiene	M08-SO	T2	(8,8)	A1	5.11	A1	T2	5.163	0.053	pi->pi*	0.99		0
+3	cyclopentadiene	wB97X	T2	(2,2)	A1	5.11	A1	T1	6.035	0.925	pi->pi*	1.0		0
+3	cyclopentadiene	wB97X	T2	(4,4)	A1	5.11	A1	T2	5.065	-0.045	pi->pi*	0.99		0
+3	cyclopentadiene	wB97X	T2	(6,6)	A1	5.11	A1	T2	5.072	-0.038	pi->pi*	0.99		0
+3	cyclopentadiene	wB97X	T2	(8,8)	A1	5.11	A1	T2	5.120	0.010	pi->pi*	0.99		1
+3	cyclopropenethione	BHHLYP	S1	(2,2)	A2	3.41	A2	S1	3.255	-0.155	n->pi*	1.0		0
+3	cyclopropenethione	BHHLYP	S1	(4,4)	A2	3.41	A2	S2	3.451	0.041	n->pi*	1.0		1
+3	cyclopropenethione	BHHLYP	S1	(6,6)	A2	3.41	A2	S2	3.790	0.380	n->pi*	1.0		0
+3	cyclopropenethione	BHHLYP	S1	(8,8)	A2	3.41	A2	S2	3.861	0.451	n->pi*	0.99		0
+3	cyclopropenethione	M08-SO	S1	(2,2)	A2	3.41	A2	S1	3.412	0.002	n->pi*	1.0		1
+3	cyclopropenethione	M08-SO	S1	(4,4)	A2	3.41	A2	S1	3.424	0.014	n->pi*	0.99		0
+3	cyclopropenethione	M08-SO	S1	(6,6)	A2	3.41	A2	S2	3.878	0.468	n->pi*	1.0		0
+3	cyclopropenethione	M08-SO	S1	(8,8)	A2	3.41	A2	S2	3.813	0.403	n->pi*	1.0		0
+3	cyclopropenethione	wB97X	S1	(2,2)	A2	3.41	A2	S1	3.312	-0.098	n->pi*	1.0		0
+3	cyclopropenethione	wB97X	S1	(4,4)	A2	3.41	A2	S1	3.510	0.100	n->pi*	0.99		0
+3	cyclopropenethione	wB97X	S1	(6,6)	A2	3.41	A2	S2	3.821	0.411	n->pi*	1.0		0
+3	cyclopropenethione	wB97X	S1	(8,8)	A2	3.41	A2	S1	3.505	0.095	n->pi*	0.99		1
+3	cyclopropenethione	BHHLYP	S2	(2,2)	B1	3.45	B1	S1	3.022	-0.429	n->pi*	1.0		0
+3	cyclopropenethione	BHHLYP	S2	(4,4)	B1	3.45	B1	S1	3.529	0.079	n->pi*	0.93		1
+3	cyclopropenethione	BHHLYP	S2	(6,6)	B1	3.45	B1	S1	3.157	-0.293	n->pi*	0.91		0
+3	cyclopropenethione	BHHLYP	S2	(8,8)	B1	3.45	B1	S1	3.543	0.093	n->pi*	0.72		0
+3	cyclopropenethione	M08-SO	S2	(2,2)	B1	3.45	B1	S1	3.155	-0.295	n->pi*	1.0		0
+3	cyclopropenethione	M08-SO	S2	(4,4)	B1	3.45	B1	S1	3.431	-0.019	n->pi*	0.89		1
+3	cyclopropenethione	M08-SO	S2	(6,6)	B1	3.45	B1	S1	3.308	-0.142	n->pi*	0.92		0
+3	cyclopropenethione	M08-SO	S2	(8,8)	B1	3.45	B1	S1	3.661	0.211	n->pi*	0.8		0
+3	cyclopropenethione	wB97X	S2	(2,2)	B1	3.45	B1	S1	3.080	-0.370	n->pi*	1.0		0
+3	cyclopropenethione	wB97X	S2	(4,4)	B1	3.45	B1	S1	3.469	0.019	n->pi*	0.87		1
+3	cyclopropenethione	wB97X	S2	(6,6)	B1	3.45	B1	S1	3.272	-0.178	n->pi*	0.92		0
+3	cyclopropenethione	wB97X	S2	(8,8)	B1	3.45	B1	S1	3.515	0.065	n->pi*	0.72		0
+3	cyclopropenethione	BHHLYP	T1	(2,2)	A2	3.28	A2	T1	3.069	-0.211	n->pi*	1.0		0
+3	cyclopropenethione	BHHLYP	T1	(4,4)	A2	3.28	A2	T2	3.238	-0.042	n->pi*	1.0		1
+3	cyclopropenethione	BHHLYP	T1	(6,6)	A2	3.28	A2	T3	3.555	0.275	n->pi*	1.0		0
+3	cyclopropenethione	BHHLYP	T1	(8,8)	A2	3.28	A2	T2	3.648	0.368	n->pi*	0.99		0
+3	cyclopropenethione	M08-SO	T1	(2,2)	A2	3.28	A2	T1	3.182	-0.098	n->pi*	1.0		0
+3	cyclopropenethione	M08-SO	T1	(4,4)	A2	3.28	A2	T2	3.341	0.062	n->pi*	1.0		1
+3	cyclopropenethione	M08-SO	T1	(6,6)	A2	3.28	A2	T2	3.590	0.310	n->pi*	1.0		0
+3	cyclopropenethione	M08-SO	T1	(8,8)	A2	3.28	A2	T2	3.546	0.267	n->pi*	1.0		0
+3	cyclopropenethione	wB97X	T1	(2,2)	A2	3.28	A2	T1	3.106	-0.174	n->pi*	1.0		0
+3	cyclopropenethione	wB97X	T1	(4,4)	A2	3.28	A2	T1	3.267	-0.013	n->pi*	0.99		1
+3	cyclopropenethione	wB97X	T1	(6,6)	A2	3.28	A2	T3	3.564	0.284	n->pi*	1.0		0
+3	cyclopropenethione	wB97X	T1	(8,8)	A2	3.28	A2	T1	3.298	0.018	n->pi*	1.0		0
+3	cyclopropenethione	BHHLYP	T2	(2,2)	B1	3.32	B1	T1	2.858	-0.462	n->pi*	1.0		0
+3	cyclopropenethione	BHHLYP	T2	(4,4)	B1	3.32	B1	T1	3.376	0.056	n->pi*	0.93		1
+3	cyclopropenethione	BHHLYP	T2	(6,6)	B1	3.32	B1	T1	2.988	-0.332	n->pi*	0.91		0
+3	cyclopropenethione	BHHLYP	T2	(8,8)	B1	3.32	B1	T1	3.394	0.074	n->pi*	0.72		0
+3	cyclopropenethione	M08-SO	T2	(2,2)	B1	3.32	B1	T1	2.962	-0.358	n->pi*	1.0		0
+3	cyclopropenethione	M08-SO	T2	(4,4)	B1	3.32	B1	T1	3.317	-0.003	n->pi*	0.88		1
+3	cyclopropenethione	M08-SO	T2	(6,6)	B1	3.32	B1	T1	3.114	-0.206	n->pi*	0.92		0
+3	cyclopropenethione	M08-SO	T2	(8,8)	B1	3.32	B1	T1	3.470	0.150	n->pi*	0.8		0
+3	cyclopropenethione	wB97X	T2	(2,2)	B1	3.32	B1	T1	2.904	-0.416	n->pi*	1.0		0
+3	cyclopropenethione	wB97X	T2	(4,4)	B1	3.32	B1	T1	3.318	-0.002	n->pi*	0.87		1
+3	cyclopropenethione	wB97X	T2	(6,6)	B1	3.32	B1	T1	3.091	-0.228	n->pi*	0.92		0
+3	cyclopropenethione	wB97X	T2	(8,8)	B1	3.32	B1	T1	3.419	0.099	n->pi*	0.81		0
+3	cyclopropenone	BHHLYP	S1	(2,2)	B1	4.26	B1	S1	4.088	-0.172	n->pi*	1.0		0
+3	cyclopropenone	BHHLYP	S1	(4,4)	B1	4.26	B1	S1	4.711	0.451	n->pi*	0.97		0
+3	cyclopropenone	BHHLYP	S1	(6,6)	B1	4.26	B1	S1	4.262	0.002	n->pi*	0.97		1
+3	cyclopropenone	BHHLYP	S1	(8,8)	B1	4.26	B1	S1	4.574	0.314	n->pi*	0.95		0
+3	cyclopropenone	M08-SO	S1	(2,2)	B1	4.26	B1	S1	4.152	-0.108	n->pi*	1.0		0
+3	cyclopropenone	M08-SO	S1	(4,4)	B1	4.26	B1	S1	4.753	0.493	n->pi*	0.97		0
+3	cyclopropenone	M08-SO	S1	(6,6)	B1	4.26	B1	S1	4.340	0.080	n->pi*	0.97		1
+3	cyclopropenone	M08-SO	S1	(8,8)	B1	4.26	B1	S1	4.697	0.437	n->pi*	0.95		0
+3	cyclopropenone	wB97X	S1	(2,2)	B1	4.26	B1	S1	4.066	-0.194	n->pi*	1.0		0
+3	cyclopropenone	wB97X	S1	(4,4)	B1	4.26	B1	S1	4.647	0.387	n->pi*	0.96		0
+3	cyclopropenone	wB97X	S1	(6,6)	B1	4.26	B1	S1	4.270	0.010	n->pi*	0.96		1
+3	cyclopropenone	wB97X	S1	(8,8)	B1	4.26	B1	S1	4.686	0.426	n->pi*	0.96		0
+3	cyclopropenone	BHHLYP	S2	(2,2)	A2	5.55	A2	S1	5.454	-0.096	n->pi*	1.0		0
+3	cyclopropenone	BHHLYP	S2	(4,4)	A2	5.55	A2	S2	5.575	0.025	n->pi*	0.99		1
+3	cyclopropenone	BHHLYP	S2	(6,6)	A2	5.55	A2	S2	6.402	0.852	n->pi*	1.0		0
+3	cyclopropenone	BHHLYP	S2	(8,8)	A2	5.55	A2	S2	5.492	-0.058	n->pi*	0.97		0
+3	cyclopropenone	M08-SO	S2	(2,2)	A2	5.55	A2	S1	5.582	0.032	n->pi*	1.0		0
+3	cyclopropenone	M08-SO	S2	(4,4)	A2	5.55	A2	S2	5.542	-0.008	n->pi*	0.99		1
+3	cyclopropenone	M08-SO	S2	(6,6)	A2	5.55	A2	S2	6.473	0.923	n->pi*	1.0		0
+3	cyclopropenone	M08-SO	S2	(8,8)	A2	5.55	A2	S2	5.621	0.071	n->pi*	0.98		0
+3	cyclopropenone	wB97X	S2	(2,2)	A2	5.55	A2	S1	5.555	0.005	n->pi*	1.0		1
+3	cyclopropenone	wB97X	S2	(4,4)	A2	5.55	A2	S2	5.494	-0.056	n->pi*	0.99		0
+3	cyclopropenone	wB97X	S2	(6,6)	A2	5.55	A2	S2	6.507	0.957	n->pi*	1.0		0
+3	cyclopropenone	wB97X	S2	(8,8)	A2	5.55	A2	S2	5.578	0.028	n->pi*	0.98		0
+3	cyclopropenone	BHHLYP	T1	(2,2)	B1	3.93	B1	T1	3.732	-0.198	n->pi*	1.0		0
+3	cyclopropenone	BHHLYP	T1	(4,4)	B1	3.93	B1	T1	4.331	0.401	n->pi*	0.97		0
+3	cyclopropenone	BHHLYP	T1	(6,6)	B1	3.93	B1	T1	3.942	0.012	n->pi*	0.97		1
+3	cyclopropenone	BHHLYP	T1	(8,8)	B1	3.93	B1	T1	4.173	0.243	n->pi*	0.95		0
+3	cyclopropenone	M08-SO	T1	(2,2)	B1	3.93	B1	T1	3.755	-0.175	n->pi*	1.0		0
+3	cyclopropenone	M08-SO	T1	(4,4)	B1	3.93	B1	T1	4.325	0.395	n->pi*	0.97		0
+3	cyclopropenone	M08-SO	T1	(6,6)	B1	3.93	B1	T1	3.959	0.029	n->pi*	0.97		1
+3	cyclopropenone	M08-SO	T1	(8,8)	B1	3.93	B1	T1	4.247	0.317	n->pi*	0.96		0
+3	cyclopropenone	wB97X	T1	(2,2)	B1	3.93	B1	T1	3.698	-0.232	n->pi*	1.0		0
+3	cyclopropenone	wB97X	T1	(4,4)	B1	3.93	B1	T1	4.256	0.326	n->pi*	0.97		0
+3	cyclopropenone	wB97X	T1	(6,6)	B1	3.93	B1	T1	3.936	0.006	n->pi*	0.96		1
+3	cyclopropenone	wB97X	T1	(8,8)	B1	3.93	B1	T1	4.301	0.371	n->pi*	0.96		0
+3	cyclopropenone	BHHLYP	T2	(2,2)	B2	4.88	B2	T1	4.759	-0.121	pi->pi*	1.0		1
+3	cyclopropenone	BHHLYP	T2	(4,4)	B2	4.88	B2	T2	5.074	0.194	pi->pi*	1.0		0
+3	cyclopropenone	BHHLYP	T2	(6,6)	B2	4.88	B2	T2	4.510	-0.370	pi->pi*	0.99		0
+3	cyclopropenone	BHHLYP	T2	(8,8)	B2	4.88	B2	T2	4.454	-0.426	pi->pi*	0.99		0
+3	cyclopropenone	M08-SO	T2	(2,2)	B2	4.88	B2	T1	5.012	0.132	pi->pi*	1.0		0
+3	cyclopropenone	M08-SO	T2	(4,4)	B2	4.88	B2	T1	4.872	-0.008	pi->pi*	0.99		1
+3	cyclopropenone	M08-SO	T2	(6,6)	B2	4.88	B2	T2	4.794	-0.086	pi->pi*	0.99		0
+3	cyclopropenone	M08-SO	T2	(8,8)	B2	4.88	B2	T2	4.809	-0.071	pi->pi*	0.99		0
+3	cyclopropenone	wB97X	T2	(2,2)	B2	4.88	B2	T1	4.876	-0.004	pi->pi*	1.0		1
+3	cyclopropenone	wB97X	T2	(4,4)	B2	4.88	B2	T1	4.766	-0.114	pi->pi*	0.99		0
+3	cyclopropenone	wB97X	T2	(6,6)	B2	4.88	B2	T2	4.676	-0.204	pi->pi*	1.0		0
+3	cyclopropenone	wB97X	T2	(8,8)	B2	4.88	B2	T2	4.696	-0.184	pi->pi*	0.99		0
+3	diacetylene	BHHLYP	S1	(2,2)	Sigma_u-	5.33	Au	S1	4.872	-0.458	pi->pi*	1.0		0
+3	diacetylene	BHHLYP	S1	(4,4)	Sigma_u-	5.33	Au	S3	5.165	-0.165	pi->pi*	1.0		0
+3	diacetylene	BHHLYP	S1	(6,6)	Sigma_u-	5.33	Au	S3	5.329	-0.001	pi->pi*	1.0		1
+3	diacetylene	BHHLYP	S1	(8,8)	Sigma_u-	5.33	Au	S3	5.219	-0.111	pi->pi*	0.97		0
+3	diacetylene	M08-SO	S1	(2,2)	Sigma_u-	5.33	Au	S1	5.113	-0.217	pi->pi*	1.0		0
+3	diacetylene	M08-SO	S1	(4,4)	Sigma_u-	5.33	Au	S2	5.285	-0.045	pi->pi*	1.0		0
+3	diacetylene	M08-SO	S1	(6,6)	Sigma_u-	5.33	Au	S2	5.352	0.022	pi->pi*	1.0		1
+3	diacetylene	M08-SO	S1	(8,8)	Sigma_u-	5.33	Au	S3	5.383	0.053	pi->pi*	0.96		0
+3	diacetylene	wB97X	S1	(2,2)	Sigma_u-	5.33	Au	S1	5.066	-0.264	pi->pi*	1.0		0
+3	diacetylene	wB97X	S1	(4,4)	Sigma_u-	5.33	Au	S3	5.375	0.045	pi->pi*	1.0		0
+3	diacetylene	wB97X	S1	(6,6)	Sigma_u-	5.33	Au	S2	5.318	-0.012	pi->pi*	1.0		1
+3	diacetylene	wB97X	S1	(8,8)	Sigma_u-	5.33	Au	S3	5.291	-0.039	pi->pi*	0.96		0
+3	diacetylene	BHHLYP	S2	(2,2)	Delta_u	5.61	Au	S1	4.872	-0.738	pi->pi*	1.0		0
+3	diacetylene	BHHLYP	S2	(4,4)	Delta_u	5.61	Au	S2	5.017	-0.593	pi->pi*	1.0		0
+3	diacetylene	BHHLYP	S2	(6,6)	Delta_u	5.61	Au	S3	5.523	-0.087	pi->pi*	1.0		1
+3	diacetylene	BHHLYP	S2	(8,8)	Delta_u	5.61	Au	S2	4.990	-0.620	pi->pi*	0.96		0
+3	diacetylene	M08-SO	S2	(2,2)	Delta_u	5.61	B1u	S1	6.333	0.723	pi->pi*	1.0		0
+3	diacetylene	M08-SO	S2	(4,4)	Delta_u	5.61	Au	S3	5.449	-0.161	pi->pi*	1.0		0
+3	diacetylene	M08-SO	S2	(6,6)	Delta_u	5.61	Au	S3	5.686	0.076	pi->pi*	1.0		1
+3	diacetylene	M08-SO	S2	(8,8)	Delta_u	5.61	Au	S2	5.203	-0.407	pi->pi*	0.96		0
+3	diacetylene	wB97X	S2	(2,2)	Delta_u	5.61	B1u	S1	6.729	1.119	pi->pi*	1.0		0
+3	diacetylene	wB97X	S2	(4,4)	Delta_u	5.61	Au	S2	5.230	-0.380	pi->pi*	1.0		0
+3	diacetylene	wB97X	S2	(6,6)	Delta_u	5.61	Au	S3	5.622	0.012	pi->pi*	1.0		1
+3	diacetylene	wB97X	S2	(8,8)	Delta_u	5.61	Au	S2	5.108	-0.502	pi->pi*	0.96		0
+3	diacetylene	BHHLYP	T1	(2,2)	Sigma_u+	4.10	B1u	T1	4.401	0.301	pi->pi*	1.0		0
+3	diacetylene	BHHLYP	T1	(4,4)	Sigma_u+	4.10	B1u	T1	4.311	0.211	pi->pi*	1.0		0
+3	diacetylene	BHHLYP	T1	(6,6)	Sigma_u+	4.10	B1u	T1	4.313	0.213	pi->pi*	1.0		0
+3	diacetylene	BHHLYP	T1	(8,8)	Sigma_u+	4.10	B1u	T1	4.192	0.093	pi->pi*	0.95		1
+3	diacetylene	M08-SO	T1	(2,2)	Sigma_u+	4.10	B1u	T1	4.642	0.542	pi->pi*	1.0		0
+3	diacetylene	M08-SO	T1	(4,4)	Sigma_u+	4.10	B1u	T1	4.599	0.499	pi->pi*	1.0		0
+3	diacetylene	M08-SO	T1	(6,6)	Sigma_u+	4.10	B1u	T1	4.585	0.485	pi->pi*	1.0		0
+3	diacetylene	M08-SO	T1	(8,8)	Sigma_u+	4.10	B1u	T1	4.426	0.326	pi->pi*	0.95		1
+3	diacetylene	wB97X	T1	(2,2)	Sigma_u+	4.10	B1u	T1	4.580	0.480	pi->pi*	1.0		0
+3	diacetylene	wB97X	T1	(4,4)	Sigma_u+	4.10	B1u	T1	4.483	0.383	pi->pi*	1.0		0
+3	diacetylene	wB97X	T1	(6,6)	Sigma_u+	4.10	B1u	T1	4.502	0.402	pi->pi*	1.0		0
+3	diacetylene	wB97X	T1	(8,8)	Sigma_u+	4.10	B1u	T1	4.332	0.232	pi->pi*	0.96		1
+3	diacetylene	BHHLYP	T2	(2,2)	Delta_u	4.78	Au	T1	4.667	-0.113	pi->pi*	1.0		0
+3	diacetylene	BHHLYP	T2	(4,4)	Delta_u	4.78	Au	T3	4.723	-0.057	pi->pi*	1.0		0
+3	diacetylene	BHHLYP	T2	(6,6)	Delta_u	4.78	Au	T3	4.784	0.003	pi->pi*	1.0		1
+3	diacetylene	BHHLYP	T2	(8,8)	Delta_u	4.78	Au	T3	4.674	-0.106	pi->pi*	0.95		0
+3	diacetylene	M08-SO	T2	(2,2)	Delta_u	4.78	Au	T1	4.832	0.052	pi->pi*	1.0		0
+3	diacetylene	M08-SO	T2	(4,4)	Delta_u	4.78	Au	T2	4.886	0.106	pi->pi*	1.0		0
+3	diacetylene	M08-SO	T2	(6,6)	Delta_u	4.78	Au	T2	4.888	0.107	pi->pi*	1.0		0
+3	diacetylene	M08-SO	T2	(8,8)	Delta_u	4.78	Au	T3	4.783	0.003	pi->pi*	0.95		1
+3	diacetylene	wB97X	T2	(2,2)	Delta_u	4.78	B1u	T1	4.580	-0.200	pi->pi*	1.0		0
+3	diacetylene	wB97X	T2	(4,4)	Delta_u	4.78	B1u	T2	4.792	0.012	pi->pi*	1.0		1
+3	diacetylene	wB97X	T2	(6,6)	Delta_u	4.78	B1u	T2	4.823	0.043	pi->pi*	1.0		0
+3	diacetylene	wB97X	T2	(8,8)	Delta_u	4.78	Au	T3	4.725	-0.055	pi->pi*	0.96		0
+3	furan	BHHLYP	S1	(2,2)	A2	6.09	A2	S1	6.091	0.001	pi->R	1.0		1
+3	furan	BHHLYP	S1	(4,4)	A2	6.09	A2	S1	5.717	-0.373	pi->R	0.99		0
+3	furan	BHHLYP	S1	(6,6)	A2	6.09	A2	S5	9.066	2.976	pi->R	0.98		0
+3	furan	BHHLYP	S1	(8,8)	A2	6.09	A2	S1	6.016	-0.074	pi->R	0.99		0
+3	furan	M08-SO	S1	(2,2)	A2	6.09	A2	S1	6.098	0.008	pi->R	1.0		1
+3	furan	M08-SO	S1	(4,4)	A2	6.09	A2	S1	5.864	-0.226	pi->R	0.99		0
+3	furan	M08-SO	S1	(6,6)	A2	6.09	A2	S1	6.079	-0.011	pi->R	0.99		0
+3	furan	M08-SO	S1	(8,8)	A2	6.09	A2	S1	5.852	-0.238	pi->R	0.99		0
+3	furan	wB97X	S1	(2,2)	A2	6.09	A2	S1	6.121	0.031	pi->R	1.0		1
+3	furan	wB97X	S1	(4,4)	A2	6.09	A2	S1	6.179	0.089	pi->R	0.99		0
+3	furan	wB97X	S1	(6,6)	A2	6.09	A2	S2	6.400	0.310	pi->R	0.99		0
+3	furan	wB97X	S1	(8,8)	A2	6.09	A2	S1	6.172	0.082	pi->R	0.99		0
+3	furan	BHHLYP	S2	(2,2)	B2	6.37	B2	S1	6.354	-0.016	pi->pi*	1.0		1
+3	furan	BHHLYP	S2	(4,4)	B2	6.37	B2	S2	6.456	0.086	pi->pi*	1.0		0
+3	furan	BHHLYP	S2	(6,6)	B2	6.37	B2	S2	6.608	0.238	pi->pi*	1.0		0
+3	furan	BHHLYP	S2	(8,8)	B2	6.37	B2	S2	6.841	0.471	pi->pi*	1.0		0
+3	furan	M08-SO	S2	(2,2)	B2	6.37	B2	S1	5.970	-0.400	pi->pi*	1.0		0
+3	furan	M08-SO	S2	(4,4)	B2	6.37	B2	S1	6.210	-0.160	pi->pi*	1.0		0
+3	furan	M08-SO	S2	(6,6)	B2	6.37	B2	S2	6.336	-0.034	pi->pi*	1.0		0
+3	furan	M08-SO	S2	(8,8)	B2	6.37	B2	S2	6.382	0.012	pi->pi*	0.99		1
+3	furan	wB97X	S2	(2,2)	B2	6.37	B2	S1	6.295	-0.075	pi->pi*	1.0		1
+3	furan	wB97X	S2	(4,4)	B2	6.37	B2	S2	6.470	0.100	pi->pi*	1.0		0
+3	furan	wB97X	S2	(6,6)	B2	6.37	B2	S2	6.556	0.186	pi->pi*	1.0		0
+3	furan	wB97X	S2	(8,8)	B2	6.37	B2	S2	6.583	0.213	pi->pi*	0.99		0
+3	furan	BHHLYP	T1	(2,2)	B2	4.20	B2	T1	4.212	0.012	pi->pi*	1.0		1
+3	furan	BHHLYP	T1	(4,4)	B2	4.20	B2	T1	4.288	0.088	pi->pi*	1.0		0
+3	furan	BHHLYP	T1	(6,6)	B2	4.20	B2	T1	4.264	0.064	pi->pi*	1.0		0
+3	furan	BHHLYP	T1	(8,8)	B2	4.20	B2	T1	4.298	0.098	pi->pi*	0.99		0
+3	furan	M08-SO	T1	(2,2)	B2	4.20	B2	T1	4.395	0.195	pi->pi*	1.0		0
+3	furan	M08-SO	T1	(4,4)	B2	4.20	B2	T1	4.224	0.024	pi->pi*	0.68		1
+3	furan	M08-SO	T1	(6,6)	B2	4.20	B2	T1	4.481	0.281	pi->pi*	1.0		0
+3	furan	M08-SO	T1	(8,8)	B2	4.20	B2	T1	4.461	0.261	pi->pi*	1.0		0
+3	furan	wB97X	T1	(2,2)	B2	4.20	B2	T1	4.284	0.084	pi->pi*	1.0		1
+3	furan	wB97X	T1	(4,4)	B2	4.20	B2	T1	4.513	0.313	pi->pi*	1.0		0
+3	furan	wB97X	T1	(6,6)	B2	4.20	B2	T1	4.488	0.288	pi->pi*	1.0		0
+3	furan	wB97X	T1	(8,8)	B2	4.20	B2	T1	4.470	0.270	pi->pi*	1.0		0
+3	furan	BHHLYP	T2	(2,2)	A1	5.46	A1	T1	5.932	0.472	pi->pi*	1.0		0
+3	furan	BHHLYP	T2	(4,4)	A1	5.46	A1	T2	5.404	-0.056	pi->pi*	0.98		1
+3	furan	BHHLYP	T2	(6,6)	A1	5.46	A1	T2	5.367	-0.093	pi->pi*	0.99		0
+3	furan	BHHLYP	T2	(8,8)	A1	5.46	A1	T2	5.530	0.070	pi->pi*	0.99		0
+3	furan	M08-SO	T2	(2,2)	A1	5.46	A1	T1	5.993	0.533	pi->pi*	1.0		0
+3	furan	M08-SO	T2	(4,4)	A1	5.46	A1	T2	5.586	0.126	pi->pi*	0.99		0
+3	furan	M08-SO	T2	(6,6)	A1	5.46	A1	T2	5.544	0.084	pi->pi*	0.99		1
+3	furan	M08-SO	T2	(8,8)	A1	5.46	A1	T2	5.695	0.235	pi->pi*	0.99		0
+3	furan	wB97X	T2	(2,2)	A1	5.46	A1	T1	6.011	0.551	pi->pi*	1.0		0
+3	furan	wB97X	T2	(4,4)	A1	5.46	A1	T2	5.537	0.077	pi->pi*	0.99		0
+3	furan	wB97X	T2	(6,6)	A1	5.46	A1	T2	5.518	0.058	pi->pi*	0.99		1
+3	furan	wB97X	T2	(8,8)	A1	5.46	A1	T2	5.617	0.157	pi->pi*	0.99		0
+3	glyoxal	BHHLYP	S1	(2,2)	Au	2.88	Au	S1	3.012	0.132	n->pi*	1.0		0
+3	glyoxal	BHHLYP	S1	(4,4)	Au	2.88	Au	S1	2.529	-0.351	n->pi*	1.0		0
+3	glyoxal	BHHLYP	S1	(6,6)	Au	2.88	Au	S1	3.452	0.572	n->pi*	0.99		0
+3	glyoxal	BHHLYP	S1	(8,8)	Au	2.88	Au	S1	2.749	-0.131	n->pi*	0.99		1
+3	glyoxal	M08-SO	S1	(2,2)	Au	2.88	Au	S1	2.868	-0.012	n->pi*	1.0		1
+3	glyoxal	M08-SO	S1	(4,4)	Au	2.88	Au	S1	3.590	0.710	n->pi*	0.91		0
+3	glyoxal	M08-SO	S1	(6,6)	Au	2.88	Au	S1	3.159	0.279	n->pi*	0.99		0
+3	glyoxal	M08-SO	S1	(8,8)	Au	2.88	Au	S1	2.482	-0.398	n->pi*	0.98		0
+3	glyoxal	wB97X	S1	(2,2)	Au	2.88	Au	S1	2.895	0.015	n->pi*	1.0		1
+3	glyoxal	wB97X	S1	(4,4)	Au	2.88	Au	S1	3.675	0.795	n->pi*	0.92		0
+3	glyoxal	wB97X	S1	(6,6)	Au	2.88	Au	S1	3.209	0.329	n->pi*	0.99		0
+3	glyoxal	wB97X	S1	(8,8)	Au	2.88	Au	S1	2.541	-0.339	n->pi*	0.98		0
+3	glyoxal	BHHLYP	S2	(2,2)	Bg	4.24	Bg	S1	4.543	0.303	n->pi*	1.0		0
+3	glyoxal	BHHLYP	S2	(4,4)	Bg	4.24	Bg	S2	3.980	-0.260	n->pi*	1.0		0
+3	glyoxal	BHHLYP	S2	(6,6)	Bg	4.24	Bg	S1	5.095	0.855	n->pi*	0.98		0
+3	glyoxal	BHHLYP	S2	(8,8)	Bg	4.24	Bg	S2	4.191	-0.049	n->pi*	0.99		1
+3	glyoxal	M08-SO	S2	(2,2)	Bg	4.24	Bg	S1	4.592	0.352	n->pi*	1.0		0
+3	glyoxal	M08-SO	S2	(4,4)	Bg	4.24	Bg	S2	4.007	-0.233	n->pi*	1.0		1
+3	glyoxal	M08-SO	S2	(6,6)	Bg	4.24	Bg	S1	4.964	0.724	n->pi*	0.98		0
+3	glyoxal	M08-SO	S2	(8,8)	Bg	4.24	Bg	S2	4.554	0.314	n->pi*	0.99		0
+3	glyoxal	wB97X	S2	(2,2)	Bg	4.24	Bg	S1	4.543	0.303	n->pi*	1.0		0
+3	glyoxal	wB97X	S2	(4,4)	Bg	4.24	Bg	S2	3.955	-0.285	n->pi*	1.0		0
+3	glyoxal	wB97X	S2	(6,6)	Bg	4.24	Bg	S1	4.928	0.688	n->pi*	0.98		0
+3	glyoxal	wB97X	S2	(8,8)	Bg	4.24	Bg	S2	4.227	-0.013	n->pi*	0.98		1
+3	glyoxal	BHHLYP	T1	(2,2)	Au	2.49	Au	T1	2.576	0.086	n->pi*	1.0		1
+3	glyoxal	BHHLYP	T1	(4,4)	Au	2.49	Au	T1	2.067	-0.423	n->pi*	1.0		0
+3	glyoxal	BHHLYP	T1	(6,6)	Au	2.49	Au	T1	2.978	0.488	n->pi*	0.99		0
+3	glyoxal	BHHLYP	T1	(8,8)	Au	2.49	Au	T1	2.255	-0.235	n->pi*	0.99		0
+3	glyoxal	M08-SO	T1	(2,2)	Au	2.49	Au	T1	2.579	0.089	n->pi*	1.0		1
+3	glyoxal	M08-SO	T1	(4,4)	Au	2.49	Au	T1	3.254	0.764	n->pi*	0.92		0
+3	glyoxal	M08-SO	T1	(6,6)	Au	2.49	Au	T1	2.866	0.376	n->pi*	0.99		0
+3	glyoxal	M08-SO	T1	(8,8)	Au	2.49	Au	T1	2.177	-0.313	n->pi*	0.99		0
+3	glyoxal	wB97X	T1	(2,2)	Au	2.49	Au	T1	2.475	-0.015	n->pi*	1.0		1
+3	glyoxal	wB97X	T1	(4,4)	Au	2.49	Au	T1	3.188	0.698	n->pi*	0.92		0
+3	glyoxal	wB97X	T1	(6,6)	Au	2.49	Au	T1	2.757	0.267	n->pi*	0.99		0
+3	glyoxal	wB97X	T1	(8,8)	Au	2.49	Au	T1	2.832	0.342	n->pi*	0.99		0
+3	glyoxal	BHHLYP	T2	(2,2)	Bg	3.89	Bg	T1	4.179	0.289	n->pi*	1.0		0
+3	glyoxal	BHHLYP	T2	(4,4)	Bg	3.89	Bg	T2	4.042	0.152	n->pi*	0.98		1
+3	glyoxal	BHHLYP	T2	(6,6)	Bg	3.89	Bg	T2	4.642	0.752	n->pi*	0.98		0
+3	glyoxal	BHHLYP	T2	(8,8)	Bg	3.89	Bg	T2	3.699	-0.192	n->pi*	0.99		0
+3	glyoxal	M08-SO	T2	(2,2)	Bg	3.89	Bg	T1	4.260	0.370	n->pi*	1.0		0
+3	glyoxal	M08-SO	T2	(4,4)	Bg	3.89	Bg	T2	3.571	-0.319	n->pi*	1.0		0
+3	glyoxal	M08-SO	T2	(6,6)	Bg	3.89	Bg	T1	4.577	0.687	n->pi*	0.98		0
+3	glyoxal	M08-SO	T2	(8,8)	Bg	3.89	Bg	T2	4.103	0.213	n->pi*	0.99		1
+3	glyoxal	wB97X	T2	(2,2)	Bg	3.89	Bg	T1	4.173	0.283	n->pi*	1.0		0
+3	glyoxal	wB97X	T2	(4,4)	Bg	3.89	Bg	T1	4.265	0.375	n->pi*	1.0		0
+3	glyoxal	wB97X	T2	(6,6)	Bg	3.89	Bg	T1	4.484	0.594	n->pi*	0.98		0
+3	glyoxal	wB97X	T2	(8,8)	Bg	3.89	Bg	T2	4.016	0.126	n->pi*	0.99		1
+3	imidazole	BHHLYP	S1	(2,2)	A''	5.71	A''	S1	5.299	-0.411	pi->R	1.0		0
+3	imidazole	BHHLYP	S1	(4,4)	A''	5.71	A''	S1	5.687	-0.023	pi->R	0.99		1
+3	imidazole	BHHLYP	S1	(6,6)	A''	5.71	A''	S2	6.745	1.035	pi->R	0.99		0
+3	imidazole	BHHLYP	S1	(8,8)	A''	5.71	A''	S1	5.767	0.057	pi->R	0.98		0
+3	imidazole	M08-SO	S1	(2,2)	A''	5.71	A''	S1	5.485	-0.225	pi->R	1.0		0
+3	imidazole	M08-SO	S1	(4,4)	A''	5.71	A''	S1	5.704	-0.006	pi->R	1.0		1
+3	imidazole	M08-SO	S1	(6,6)	A''	5.71	A''	S3	6.966	1.256	pi->R	0.99		0
+3	imidazole	M08-SO	S1	(8,8)	A''	5.71	A''	S1	6.166	0.456	pi->R	0.98		0
+3	imidazole	wB97X	S1	(2,2)	A''	5.71	A''	S1	5.636	-0.074	pi->R	1.0		1
+3	imidazole	wB97X	S1	(4,4)	A''	5.71	A''	S1	5.890	0.180	pi->R	0.99		0
+3	imidazole	wB97X	S1	(6,6)	A''	5.71	A''	S3	7.350	1.640	pi->R	0.99		0
+3	imidazole	wB97X	S1	(8,8)	A''	5.71	A''	S1	6.408	0.698	pi->R	0.98		0
+3	imidazole	BHHLYP	S2	(2,2)	A'	6.41	A'	S1	6.619	0.209	pi->pi*	1.0		0
+3	imidazole	BHHLYP	S2	(4,4)	A'	6.41	A'	S1	6.400	-0.010	pi->pi*	0.9		1
+3	imidazole	BHHLYP	S2	(6,6)	A'	6.41	A'	S1	6.543	0.133	pi->pi*	0.89		0
+3	imidazole	BHHLYP	S2	(8,8)	A'	6.41	A'	S2	6.737	0.327	pi->pi*	0.86		0
+3	imidazole	M08-SO	S2	(2,2)	A'	6.41	A'	S1	6.395	-0.015	pi->pi*	1.0		1
+3	imidazole	M08-SO	S2	(4,4)	A'	6.41	A'	S1	6.249	-0.161	pi->pi*	0.95		0
+3	imidazole	M08-SO	S2	(6,6)	A'	6.41	A'	S1	6.443	0.033	pi->pi*	0.92		0
+3	imidazole	M08-SO	S2	(8,8)	A'	6.41	A'	S2	6.597	0.187	pi->pi*	0.92		0
+3	imidazole	wB97X	S2	(2,2)	A'	6.41	A'	S1	6.670	0.260	pi->pi*	1.0		0
+3	imidazole	wB97X	S2	(4,4)	A'	6.41	A'	S1	6.341	-0.069	pi->pi*	0.92		0
+3	imidazole	wB97X	S2	(6,6)	A'	6.41	A'	S1	6.392	-0.018	pi->pi*	0.88		1
+3	imidazole	wB97X	S2	(8,8)	A'	6.41	A'	S2	6.621	0.211	pi->pi*	0.88		0
+3	imidazole	BHHLYP	T1	(2,2)	A'	4.73	A'	T1	4.729	-0.002	pi->pi*	1.0		1
+3	imidazole	BHHLYP	T1	(4,4)	A'	4.73	A'	T1	4.835	0.105	pi->pi*	1.0		0
+3	imidazole	BHHLYP	T1	(6,6)	A'	4.73	A'	T1	4.819	0.089	pi->pi*	0.95		0
+3	imidazole	BHHLYP	T1	(8,8)	A'	4.73	A'	T1	4.745	0.014	pi->pi*	0.98		0
+3	imidazole	M08-SO	T1	(2,2)	A'	4.73	A'	T1	4.804	0.074	pi->pi*	1.0		1
+3	imidazole	M08-SO	T1	(4,4)	A'	4.73	A'	T1	4.999	0.269	pi->pi*	1.0		0
+3	imidazole	M08-SO	T1	(6,6)	A'	4.73	A'	T1	5.009	0.279	pi->pi*	0.96		0
+3	imidazole	M08-SO	T1	(8,8)	A'	4.73	A'	T1	5.044	0.314	pi->pi*	0.97		0
+3	imidazole	wB97X	T1	(2,2)	A'	4.73	A'	T1	4.752	0.022	pi->pi*	1.0		1
+3	imidazole	wB97X	T1	(4,4)	A'	4.73	A'	T1	4.967	0.237	pi->pi*	1.0		0
+3	imidazole	wB97X	T1	(6,6)	A'	4.73	A'	T1	4.998	0.268	pi->pi*	0.95		0
+3	imidazole	wB97X	T1	(8,8)	A'	4.73	A'	T1	5.053	0.323	pi->pi*	0.97		0
+3	imidazole	BHHLYP	T2	(2,2)	A''	5.66	A''	T1	5.284	-0.376	pi->R	1.0		0
+3	imidazole	BHHLYP	T2	(4,4)	A''	5.66	A''	T2	5.666	0.006	pi->R	0.99		1
+3	imidazole	BHHLYP	T2	(6,6)	A''	5.66	A''	T3	6.714	1.054	pi->R	0.99		0
+3	imidazole	BHHLYP	T2	(8,8)	A''	5.66	A''	T2	5.748	0.088	pi->R	0.98		0
+3	imidazole	M08-SO	T2	(2,2)	A''	5.66	A''	T1	5.448	-0.212	pi->R	1.0		0
+3	imidazole	M08-SO	T2	(4,4)	A''	5.66	A''	T2	5.666	0.006	pi->R	1.0		1
+3	imidazole	M08-SO	T2	(6,6)	A''	5.66	A''	T4	6.939	1.279	pi->R	0.99		0
+3	imidazole	M08-SO	T2	(8,8)	A''	5.66	A''	T2	6.105	0.445	pi->R	0.98		0
+3	imidazole	wB97X	T2	(2,2)	A''	5.66	A''	T1	5.654	-0.006	pi->R	1.0		1
+3	imidazole	wB97X	T2	(4,4)	A''	5.66	A''	T2	5.908	0.248	pi->R	0.99		0
+3	imidazole	wB97X	T2	(6,6)	A''	5.66	A''	T4	7.366	1.706	pi->R	0.99		0
+3	imidazole	wB97X	T2	(8,8)	A''	5.66	A''	T3	6.455	0.795	pi->R	0.98		0
+3	isobutene	BHHLYP	S1	(2,2)	B1	6.46	B1	S1	5.799	-0.661	pi->R	1.0		0
+3	isobutene	BHHLYP	S1	(4,4)	B1	6.46	B1	S1	6.458	-0.002	pi->R	1.0		1
+3	isobutene	BHHLYP	S1	(6,6)	B1	6.46	B1	S1	6.440	-0.020	pi->R	1.0		0
+3	isobutene	BHHLYP	S1	(8,8)	B1	6.46	B1	S2	7.282	0.822	pi->R	1.0		0
+3	isobutene	M08-SO	S1	(2,2)	B1	6.46	B1	S1	5.856	-0.604	pi->R	1.0		0
+3	isobutene	M08-SO	S1	(4,4)	B1	6.46	B1	S1	6.465	0.005	pi->R	1.0		1
+3	isobutene	M08-SO	S1	(6,6)	B1	6.46	B1	S1	6.434	-0.026	pi->R	1.0		0
+3	isobutene	M08-SO	S1	(8,8)	B1	6.46	B1	S2	7.315	0.855	pi->R	1.0		0
+3	isobutene	wB97X	S1	(2,2)	B1	6.46	B1	S1	6.655	0.195	pi->R	1.0		1
+3	isobutene	wB97X	S1	(4,4)	B1	6.46	B1	S1	6.879	0.419	pi->R	1.0		0
+3	isobutene	wB97X	S1	(6,6)	B1	6.46	B1	S2	7.594	1.134	pi->R	1.0		0
+3	isobutene	wB97X	S1	(8,8)	B1	6.46	B1	S2	7.837	1.377	pi->R	1.0		0
+3	isobutene	BHHLYP	S2	(2,2)	A1	7.01	A1	S1	6.975	-0.035	pi->R	1.0		1
+3	isobutene	BHHLYP	S2	(4,4)	A1	7.01	A1	S1	6.924	-0.086	pi->R	0.61		0
+3	isobutene	BHHLYP	S2	(6,6)	A1	7.01	A1	S1	6.912	-0.098	pi->R	1.0		0
+3	isobutene	BHHLYP	S2	(8,8)	A1	7.01	A1	S1	6.457	-0.553	pi->R	0.99		0
+3	isobutene	M08-SO	S2	(2,2)	A1	7.01	A1	S1	6.943	-0.067	pi->R	1.0		1
+3	isobutene	M08-SO	S2	(4,4)	A1	7.01	A1	S2	7.540	0.530	pi->R	0.58		0
+3	isobutene	M08-SO	S2	(6,6)	A1	7.01	A1	S1	6.858	-0.152	pi->R	1.0		0
+3	isobutene	M08-SO	S2	(8,8)	A1	7.01	A1	S1	6.323	-0.687	pi->R	0.99		0
+3	isobutene	wB97X	S2	(2,2)	A1	7.01	A1	S1	7.031	0.021	pi->R	1.0		1
+3	isobutene	wB97X	S2	(4,4)	A1	7.01	A1	S1	6.676	-0.334	pi->R	0.55		0
+3	isobutene	wB97X	S2	(6,6)	A1	7.01	A1	S1	7.275	0.265	pi->R	1.0		0
+3	isobutene	wB97X	S2	(8,8)	A1	7.01	A1	S1	7.413	0.404	pi->R	0.99		0
+3	isobutene	BHHLYP	T1	(2,2)	A1	4.53	A1	T1	4.476	-0.054	pi->pi*	1.0		0
+3	isobutene	BHHLYP	T1	(4,4)	A1	4.53	A1	T1	4.540	0.010	pi->pi*	1.0		0
+3	isobutene	BHHLYP	T1	(6,6)	A1	4.53	A1	T1	4.538	0.008	pi->pi*	1.0		1
+3	isobutene	BHHLYP	T1	(8,8)	A1	4.53	A1	T1	4.690	0.160	pi->pi*	1.0		0
+3	isobutene	M08-SO	T1	(2,2)	A1	4.53	A1	T1	4.575	0.045	pi->pi*	1.0		0
+3	isobutene	M08-SO	T1	(4,4)	A1	4.53	A1	T1	4.537	0.007	pi->pi*	1.0		1
+3	isobutene	M08-SO	T1	(6,6)	A1	4.53	A1	T1	4.622	0.092	pi->pi*	1.0		0
+3	isobutene	M08-SO	T1	(8,8)	A1	4.53	A1	T1	4.822	0.292	pi->pi*	1.0		0
+3	isobutene	wB97X	T1	(2,2)	A1	4.53	A1	T1	4.565	0.035	pi->pi*	1.0		0
+3	isobutene	wB97X	T1	(4,4)	A1	4.53	A1	T1	4.558	0.028	pi->pi*	0.98		1
+3	isobutene	wB97X	T1	(6,6)	A1	4.53	A1	T1	4.714	0.184	pi->pi*	1.0		0
+3	isobutene	wB97X	T1	(8,8)	A1	4.53	A1	T1	4.858	0.328	pi->pi*	1.0		0
+3	methylenecyclopropene	BHHLYP	S1	(2,2)	B2	4.28	B2	S1	4.244	-0.036	pi->pi*	1.0		0
+3	methylenecyclopropene	BHHLYP	S1	(4,4)	B2	4.28	B2	S1	4.654	0.374	pi->pi*	1.0		0
+3	methylenecyclopropene	BHHLYP	S1	(6,6)	B2	4.28	B2	S1	4.256	-0.024	pi->pi*	1.0		1
+3	methylenecyclopropene	BHHLYP	S1	(8,8)	B2	4.28	B2	S1	4.708	0.428	pi->pi*	1.0		0
+3	methylenecyclopropene	M08-SO	S1	(2,2)	B2	4.28	B2	S1	4.268	-0.012	pi->pi*	1.0		1
+3	methylenecyclopropene	M08-SO	S1	(4,4)	B2	4.28	B2	S1	4.652	0.372	pi->pi*	1.0		0
+3	methylenecyclopropene	M08-SO	S1	(6,6)	B2	4.28	B2	S1	4.241	-0.039	pi->pi*	1.0		0
+3	methylenecyclopropene	M08-SO	S1	(8,8)	B2	4.28	B2	S1	4.632	0.352	pi->pi*	1.0		0
+3	methylenecyclopropene	wB97X	S1	(2,2)	B2	4.28	B2	S1	4.346	0.066	pi->pi*	1.0		1
+3	methylenecyclopropene	wB97X	S1	(4,4)	B2	4.28	B2	S1	4.768	0.488	pi->pi*	1.0		0
+3	methylenecyclopropene	wB97X	S1	(6,6)	B2	4.28	B2	S1	4.372	0.091	pi->pi*	1.0		0
+3	methylenecyclopropene	wB97X	S1	(8,8)	B2	4.28	B2	S1	4.811	0.531	pi->pi*	1.0		0
+3	methylenecyclopropene	BHHLYP	S2	(2,2)	B1	5.44	B1	S1	4.949	-0.491	pi->R	1.0		0
+3	methylenecyclopropene	BHHLYP	S2	(4,4)	B1	5.44	B1	S1	4.734	-0.706	pi->R	0.99		0
+3	methylenecyclopropene	BHHLYP	S2	(6,6)	B1	5.44	B1	S2	5.043	-0.397	pi->R	0.99		0
+3	methylenecyclopropene	BHHLYP	S2	(8,8)	B1	5.44	B1	S3	5.433	-0.007	pi->R	0.99		1
+3	methylenecyclopropene	M08-SO	S2	(2,2)	B1	5.44	B1	S1	5.096	-0.345	pi->R	1.0		0
+3	methylenecyclopropene	M08-SO	S2	(4,4)	B1	5.44	B1	S1	4.992	-0.448	pi->R	0.99		0
+3	methylenecyclopropene	M08-SO	S2	(6,6)	B1	5.44	B1	S2	5.207	-0.233	pi->R	1.0		0
+3	methylenecyclopropene	M08-SO	S2	(8,8)	B1	5.44	B1	S2	5.481	0.041	pi->R	0.99		1
+3	methylenecyclopropene	wB97X	S2	(2,2)	B1	5.44	B1	S1	5.379	-0.061	pi->R	1.0		0
+3	methylenecyclopropene	wB97X	S2	(4,4)	B1	5.44	B1	S2	5.261	-0.179	pi->R	0.99		0
+3	methylenecyclopropene	wB97X	S2	(6,6)	B1	5.44	B1	S2	5.536	0.096	pi->R	0.99		0
+3	methylenecyclopropene	wB97X	S2	(8,8)	B1	5.44	B1	S2	5.482	0.042	pi->R	0.99		1
+3	methylenecyclopropene	BHHLYP	T1	(2,2)	B2	3.49	B2	T1	3.136	-0.354	pi->pi*	1.0		0
+3	methylenecyclopropene	BHHLYP	T1	(4,4)	B2	3.49	B2	T1	3.441	-0.049	pi->pi*	1.0		1
+3	methylenecyclopropene	BHHLYP	T1	(6,6)	B2	3.49	B2	T1	3.176	-0.314	pi->pi*	0.99		0
+3	methylenecyclopropene	BHHLYP	T1	(8,8)	B2	3.49	B2	T1	3.395	-0.095	pi->pi*	0.99		0
+3	methylenecyclopropene	M08-SO	T1	(2,2)	B2	3.49	B2	T1	3.451	-0.039	pi->pi*	1.0		1
+3	methylenecyclopropene	M08-SO	T1	(4,4)	B2	3.49	B2	T1	3.648	0.158	pi->pi*	1.0		0
+3	methylenecyclopropene	M08-SO	T1	(6,6)	B2	3.49	B2	T1	3.446	-0.044	pi->pi*	1.0		0
+3	methylenecyclopropene	M08-SO	T1	(8,8)	B2	3.49	B2	T1	3.584	0.094	pi->pi*	0.99		0
+3	methylenecyclopropene	wB97X	T1	(2,2)	B2	3.49	B2	T1	3.311	-0.179	pi->pi*	1.0		0
+3	methylenecyclopropene	wB97X	T1	(4,4)	B2	3.49	B2	T1	3.508	0.018	pi->pi*	1.0		0
+3	methylenecyclopropene	wB97X	T1	(6,6)	B2	3.49	B2	T1	3.364	-0.126	pi->pi*	0.99		0
+3	methylenecyclopropene	wB97X	T1	(8,8)	B2	3.49	B2	T1	3.503	0.013	pi->pi*	0.99		1
+3	methylenecyclopropene	BHHLYP	T2	(2,2)	A1	4.74	A1	T1	4.533	-0.207	pi->pi*	1.0		1
+3	methylenecyclopropene	BHHLYP	T2	(4,4)	A1	4.74	A1	T2	4.261	-0.479	pi->pi*	1.0		0
+3	methylenecyclopropene	BHHLYP	T2	(6,6)	A1	4.74	A1	T2	4.252	-0.488	pi->pi*	1.0		0
+3	methylenecyclopropene	BHHLYP	T2	(8,8)	A1	4.74	A1	T2	4.520	-0.220	pi->pi*	1.0		0
+3	methylenecyclopropene	M08-SO	T2	(2,2)	A1	4.74	A1	T1	4.797	0.057	pi->pi*	1.0		1
+3	methylenecyclopropene	M08-SO	T2	(4,4)	A1	4.74	A1	T2	4.372	-0.368	pi->pi*	1.0		0
+3	methylenecyclopropene	M08-SO	T2	(6,6)	A1	4.74	A1	T2	4.365	-0.375	pi->pi*	1.0		0
+3	methylenecyclopropene	M08-SO	T2	(8,8)	A1	4.74	A1	T2	4.613	-0.127	pi->pi*	1.0		0
+3	methylenecyclopropene	wB97X	T2	(2,2)	A1	4.74	A1	T1	4.692	-0.048	pi->pi*	1.0		1
+3	methylenecyclopropene	wB97X	T2	(4,4)	A1	4.74	A1	T2	4.457	-0.283	pi->pi*	1.0		0
+3	methylenecyclopropene	wB97X	T2	(6,6)	A1	4.74	A1	T2	4.456	-0.284	pi->pi*	1.0		0
+3	methylenecyclopropene	wB97X	T2	(8,8)	A1	4.74	A1	T2	4.633	-0.107	pi->pi*	1.0		0
+3	propynal	BHHLYP	S1	(2,2)	A''	3.80	A''	S1	3.421	-0.379	n->pi*	1.0		0
+3	propynal	BHHLYP	S1	(4,4)	A''	3.80	A''	S1	4.020	0.220	n->pi*	1.0		0
+3	propynal	BHHLYP	S1	(6,6)	A''	3.80	A''	S1	3.453	-0.347	n->pi*	0.97		0
+3	propynal	BHHLYP	S1	(8,8)	A''	3.80	A''	S1	3.860	0.060	n->pi*	0.96		1
+3	propynal	M08-SO	S1	(2,2)	A''	3.80	A''	S1	3.645	-0.155	n->pi*	1.0		0
+3	propynal	M08-SO	S1	(4,4)	A''	3.80	A''	S1	4.133	0.333	n->pi*	1.0		0
+3	propynal	M08-SO	S1	(6,6)	A''	3.80	A''	S1	3.722	-0.078	n->pi*	0.98		0
+3	propynal	M08-SO	S1	(8,8)	A''	3.80	A''	S1	3.812	0.012	n->pi*	0.95		1
+3	propynal	wB97X	S1	(2,2)	A''	3.80	A''	S1	3.651	-0.149	n->pi*	1.0		0
+3	propynal	wB97X	S1	(4,4)	A''	3.80	A''	S1	4.150	0.350	n->pi*	1.0		0
+3	propynal	wB97X	S1	(6,6)	A''	3.80	A''	S1	3.706	-0.094	n->pi*	0.97		0
+3	propynal	wB97X	S1	(8,8)	A''	3.80	A''	S1	3.790	-0.010	n->pi*	0.96		1
+3	propynal	BHHLYP	S2	(2,2)	A''	5.54	A''	S1	4.831	-0.709	pi->pi*	1.0		0
+3	propynal	BHHLYP	S2	(4,4)	A''	5.54	A''	S2	6.845	1.305	pi->pi*	1.0		0
+3	propynal	BHHLYP	S2	(6,6)	A''	5.54	A''	S1	5.368	-0.172	pi->pi*	0.99		0
+3	propynal	BHHLYP	S2	(8,8)	A''	5.54	A''	S2	5.377	-0.163	pi->pi*	0.89		1
+3	propynal	M08-SO	S2	(2,2)	A''	5.54	A''	S1	5.082	-0.458	pi->pi*	1.0		0
+3	propynal	M08-SO	S2	(4,4)	A''	5.54	A''	S2	7.074	1.534	pi->pi*	1.0		0
+3	propynal	M08-SO	S2	(6,6)	A''	5.54	A''	S1	5.376	-0.164	pi->pi*	1.0		0
+3	propynal	M08-SO	S2	(8,8)	A''	5.54	A''	S2	5.617	0.077	pi->pi*	0.98		1
+3	propynal	wB97X	S2	(2,2)	A''	5.54	A''	S1	5.020	-0.520	pi->pi*	1.0		0
+3	propynal	wB97X	S2	(4,4)	A''	5.54	A''	S2	7.062	1.522	pi->pi*	1.0		0
+3	propynal	wB97X	S2	(6,6)	A''	5.54	A''	S2	5.503	-0.037	pi->pi*	0.99		1
+3	propynal	wB97X	S2	(8,8)	A''	5.54	A''	S3	5.473	-0.067	pi->pi*	0.7		0
+3	propynal	BHHLYP	T1	(2,2)	A''	3.47	A''	T1	2.983	-0.487	n->pi*	1.0		0
+3	propynal	BHHLYP	T1	(4,4)	A''	3.47	A''	T1	3.541	0.071	n->pi*	1.0		0
+3	propynal	BHHLYP	T1	(6,6)	A''	3.47	A''	T1	3.019	-0.451	n->pi*	0.97		0
+3	propynal	BHHLYP	T1	(8,8)	A''	3.47	A''	T1	3.450	-0.021	n->pi*	0.96		1
+3	propynal	M08-SO	T1	(2,2)	A''	3.47	A''	T1	3.332	-0.138	n->pi*	1.0		0
+3	propynal	M08-SO	T1	(4,4)	A''	3.47	A''	T1	3.795	0.325	n->pi*	1.0		0
+3	propynal	M08-SO	T1	(6,6)	A''	3.47	A''	T1	3.406	-0.064	n->pi*	0.98		0
+3	propynal	M08-SO	T1	(8,8)	A''	3.47	A''	T1	3.447	-0.023	n->pi*	0.96		1
+3	propynal	wB97X	T1	(2,2)	A''	3.47	A''	T1	3.208	-0.262	n->pi*	1.0		0
+3	propynal	wB97X	T1	(4,4)	A''	3.47	A''	T1	3.677	0.207	n->pi*	1.0		0
+3	propynal	wB97X	T1	(6,6)	A''	3.47	A''	T1	3.267	-0.203	n->pi*	0.98		0
+3	propynal	wB97X	T1	(8,8)	A''	3.47	A''	T1	3.483	0.013	n->pi*	0.95		1
+3	propynal	BHHLYP	T2	(2,2)	A'	4.47	A'	T1	4.221	-0.248	pi->pi*	1.0		0
+3	propynal	BHHLYP	T2	(4,4)	A'	4.47	A'	T1	4.362	-0.108	pi->pi*	0.92		0
+3	propynal	BHHLYP	T2	(6,6)	A'	4.47	A'	T1	4.429	-0.041	pi->pi*	0.97		0
+3	propynal	BHHLYP	T2	(8,8)	A'	4.47	A'	T2	4.466	-0.004	pi->pi*	0.97		1
+3	propynal	M08-SO	T2	(2,2)	A'	4.47	A'	T1	4.483	0.013	pi->pi*	1.0		1
+3	propynal	M08-SO	T2	(4,4)	A'	4.47	A'	T1	4.566	0.096	pi->pi*	0.94		0
+3	propynal	M08-SO	T2	(6,6)	A'	4.47	A'	T1	4.574	0.104	pi->pi*	0.99		0
+3	propynal	M08-SO	T2	(8,8)	A'	4.47	A'	T2	4.672	0.202	pi->pi*	0.97		0
+3	propynal	wB97X	T2	(2,2)	A'	4.47	A'	T1	4.398	-0.072	pi->pi*	1.0		0
+3	propynal	wB97X	T2	(4,4)	A'	4.47	A'	T1	4.502	0.032	pi->pi*	0.98		1
+3	propynal	wB97X	T2	(6,6)	A'	4.47	A'	T1	4.504	0.034	pi->pi*	0.98		0
+3	propynal	wB97X	T2	(8,8)	A'	4.47	A'	T2	4.579	0.109	pi->pi*	0.97		0
+3	pyrazine	BHHLYP	S1	(2,2)	B3u	4.15	B3u	S1	4.428	0.278	n->pi*	1.0		0
+3	pyrazine	BHHLYP	S1	(4,4)	B3u	4.15	B3u	S1	4.181	0.031	n->pi*	1.0		1
+3	pyrazine	BHHLYP	S1	(6,6)	B3u	4.15	B3u	S1	4.007	-0.143	n->pi*	0.98		0
+3	pyrazine	BHHLYP	S1	(8,8)	B3u	4.15	B3u	S1	4.618	0.468	n->pi*	0.97		0
+3	pyrazine	M08-SO	S1	(2,2)	B3u	4.15	B3u	S1	4.203	0.053	n->pi*	1.0		0
+3	pyrazine	M08-SO	S1	(4,4)	B3u	4.15	B3u	S1	4.147	-0.003	n->pi*	1.0		1
+3	pyrazine	M08-SO	S1	(6,6)	B3u	4.15	B3u	S1	4.248	0.098	n->pi*	0.98		0
+3	pyrazine	M08-SO	S1	(8,8)	B3u	4.15	B3u	S1	4.324	0.174	n->pi*	0.98		0
+3	pyrazine	wB97X	S1	(2,2)	B3u	4.15	B3u	S1	4.269	0.119	n->pi*	1.0		0
+3	pyrazine	wB97X	S1	(4,4)	B3u	4.15	B3u	S1	4.144	-0.006	n->pi*	0.77		1
+3	pyrazine	wB97X	S1	(6,6)	B3u	4.15	B3u	S1	4.320	0.170	n->pi*	0.98		0
+3	pyrazine	wB97X	S1	(8,8)	B3u	4.15	B3u	S1	4.487	0.337	n->pi*	0.97		0
+3	pyrazine	BHHLYP	S2	(2,2)	Au	4.98	Au	S1	5.403	0.423	n->pi*	1.0		0
+3	pyrazine	BHHLYP	S2	(4,4)	Au	4.98	Au	S2	4.982	0.002	n->pi*	1.0		1
+3	pyrazine	BHHLYP	S2	(6,6)	Au	4.98	Au	S2	5.222	0.242	n->pi*	0.98		0
+3	pyrazine	BHHLYP	S2	(8,8)	Au	4.98	Au	S2	5.518	0.537	n->pi*	0.96		0
+3	pyrazine	M08-SO	S2	(2,2)	Au	4.98	Au	S1	5.147	0.167	n->pi*	1.0		0
+3	pyrazine	M08-SO	S2	(4,4)	Au	4.98	Au	S2	4.942	-0.038	n->pi*	1.0		0
+3	pyrazine	M08-SO	S2	(6,6)	Au	4.98	Au	S2	4.949	-0.031	n->pi*	0.98		1
+3	pyrazine	M08-SO	S2	(8,8)	Au	4.98	Au	S2	5.197	0.217	n->pi*	0.95		0
+3	pyrazine	wB97X	S2	(2,2)	Au	4.98	Au	S1	5.218	0.238	n->pi*	1.0		0
+3	pyrazine	wB97X	S2	(4,4)	Au	4.98	Au	S2	4.945	-0.035	n->pi*	1.0		1
+3	pyrazine	wB97X	S2	(6,6)	Au	4.98	Au	S2	5.039	0.059	n->pi*	0.98		0
+3	pyrazine	wB97X	S2	(8,8)	Au	4.98	Au	S2	5.275	0.295	n->pi*	0.95		0
+3	pyrazine	BHHLYP	T1	(2,2)	B3u	3.59	B3u	T1	3.960	0.370	n->pi*	1.0		0
+3	pyrazine	BHHLYP	T1	(4,4)	B3u	3.59	B3u	T1	3.725	0.135	n->pi*	1.0		1
+3	pyrazine	BHHLYP	T1	(6,6)	B3u	3.59	B3u	T1	3.397	-0.193	n->pi*	0.98		0
+3	pyrazine	BHHLYP	T1	(8,8)	B3u	3.59	B3u	T1	4.094	0.504	n->pi*	0.97		0
+3	pyrazine	M08-SO	T1	(2,2)	B3u	3.59	B3u	T1	3.849	0.259	n->pi*	1.0		0
+3	pyrazine	M08-SO	T1	(4,4)	B3u	3.59	B3u	T1	3.626	0.036	n->pi*	1.0		1
+3	pyrazine	M08-SO	T1	(6,6)	B3u	3.59	B3u	T1	3.862	0.272	n->pi*	0.98		0
+3	pyrazine	M08-SO	T1	(8,8)	B3u	3.59	B3u	T1	3.942	0.352	n->pi*	0.97		0
+3	pyrazine	wB97X	T1	(2,2)	B3u	3.59	B3u	T1	3.845	0.255	n->pi*	1.0		0
+3	pyrazine	wB97X	T1	(4,4)	B3u	3.59	B3u	T1	3.632	0.042	n->pi*	1.0		1
+3	pyrazine	wB97X	T1	(6,6)	B3u	3.59	B3u	T1	3.852	0.262	n->pi*	0.97		0
+3	pyrazine	wB97X	T1	(8,8)	B3u	3.59	B3u	T1	3.998	0.408	n->pi*	0.97		0
+3	pyrazine	BHHLYP	T2	(2,2)	B1u	4.35	B1u	T1	4.702	0.352	pi->pi*	1.0		0
+3	pyrazine	BHHLYP	T2	(4,4)	B1u	4.35	B1u	T2	4.631	0.281	pi->pi*	0.99		0
+3	pyrazine	BHHLYP	T2	(6,6)	B1u	4.35	B1u	T1	4.283	-0.067	pi->pi*	0.96		0
+3	pyrazine	BHHLYP	T2	(8,8)	B1u	4.35	B1u	T1	4.292	-0.058	pi->pi*	0.96		1
+3	pyrazine	M08-SO	T2	(2,2)	B1u	4.35	B1u	T1	4.866	0.516	pi->pi*	1.0		0
+3	pyrazine	M08-SO	T2	(4,4)	B1u	4.35	B1u	T2	4.836	0.486	pi->pi*	1.0		0
+3	pyrazine	M08-SO	T2	(6,6)	B1u	4.35	B1u	T1	4.524	0.174	pi->pi*	0.98		1
+3	pyrazine	M08-SO	T2	(8,8)	B1u	4.35	B1u	T2	4.630	0.280	pi->pi*	0.98		0
+3	pyrazine	wB97X	T2	(2,2)	B1u	4.35	B1u	T1	4.768	0.418	pi->pi*	1.0		0
+3	pyrazine	wB97X	T2	(4,4)	B1u	4.35	B1u	T2	4.723	0.373	pi->pi*	0.99		0
+3	pyrazine	wB97X	T2	(6,6)	B1u	4.35	B1u	T1	4.391	0.041	pi->pi*	0.97		1
+3	pyrazine	wB97X	T2	(8,8)	B1u	4.35	B1u	T1	4.424	0.074	pi->pi*	0.97		0
+3	pyridazine	BHHLYP	S1	(2,2)	B1	3.83	B1	S1	3.884	0.054	n->pi*	1.0		0
+3	pyridazine	BHHLYP	S1	(4,4)	B1	3.83	B1	S1	3.781	-0.049	n->pi*	1.0		0
+3	pyridazine	BHHLYP	S1	(6,6)	B1	3.83	B1	S1	3.833	0.003	n->pi*	0.98		1
+3	pyridazine	BHHLYP	S1	(8,8)	B1	3.83	B1	S1	4.190	0.360	n->pi*	0.92		0
+3	pyridazine	M08-SO	S1	(2,2)	B1	3.83	B1	S1	3.714	-0.116	n->pi*	1.0		0
+3	pyridazine	M08-SO	S1	(4,4)	B1	3.83	B1	S1	3.841	0.011	n->pi*	1.0		1
+3	pyridazine	M08-SO	S1	(6,6)	B1	3.83	B1	S1	3.717	-0.113	n->pi*	0.98		0
+3	pyridazine	M08-SO	S1	(8,8)	B1	3.83	B1	S1	3.900	0.070	n->pi*	0.98		0
+3	pyridazine	wB97X	S1	(2,2)	B1	3.83	B1	S1	3.698	-0.132	n->pi*	1.0		0
+3	pyridazine	wB97X	S1	(4,4)	B1	3.83	B1	S1	3.808	-0.022	n->pi*	0.99		1
+3	pyridazine	wB97X	S1	(6,6)	B1	3.83	B1	S1	3.928	0.098	n->pi*	0.98		0
+3	pyridazine	wB97X	S1	(8,8)	B1	3.83	B1	S1	3.951	0.121	n->pi*	0.95		0
+3	pyridazine	BHHLYP	S2	(2,2)	A2	4.37	A2	S1	4.449	0.079	n->pi*	1.0		0
+3	pyridazine	BHHLYP	S2	(4,4)	A2	4.37	A2	S2	4.371	0.001	n->pi*	1.0		1
+3	pyridazine	BHHLYP	S2	(6,6)	A2	4.37	A2	S2	4.507	0.137	n->pi*	0.93		0
+3	pyridazine	BHHLYP	S2	(8,8)	A2	4.37	A2	S2	4.843	0.473	n->pi*	0.93		0
+3	pyridazine	M08-SO	S2	(2,2)	A2	4.37	A2	S1	4.279	-0.091	n->pi*	1.0		0
+3	pyridazine	M08-SO	S2	(4,4)	A2	4.37	A2	S2	4.305	-0.065	n->pi*	1.0		0
+3	pyridazine	M08-SO	S2	(6,6)	A2	4.37	A2	S2	4.397	0.027	n->pi*	0.94		1
+3	pyridazine	M08-SO	S2	(8,8)	A2	4.37	A2	S2	4.314	-0.056	n->pi*	0.92		0
+3	pyridazine	wB97X	S2	(2,2)	A2	4.37	A2	S1	4.266	-0.104	n->pi*	1.0		0
+3	pyridazine	wB97X	S2	(4,4)	A2	4.37	A2	S2	4.558	0.188	n->pi*	0.88		0
+3	pyridazine	wB97X	S2	(6,6)	A2	4.37	A2	S2	4.370	0.000	n->pi*	0.93		1
+3	pyridazine	wB97X	S2	(8,8)	A2	4.37	A2	S2	4.289	-0.081	n->pi*	0.91		0
+3	pyridazine	BHHLYP	T1	(2,2)	B1	3.19	B1	T1	3.237	0.047	n->pi*	1.0		0
+3	pyridazine	BHHLYP	T1	(4,4)	B1	3.19	B1	T1	3.214	0.024	n->pi*	1.0		1
+3	pyridazine	BHHLYP	T1	(6,6)	B1	3.19	B1	T1	3.108	-0.082	n->pi*	0.98		0
+3	pyridazine	BHHLYP	T1	(8,8)	B1	3.19	B1	T1	3.534	0.344	n->pi*	0.93		0
+3	pyridazine	M08-SO	T1	(2,2)	B1	3.19	B1	T1	3.167	-0.022	n->pi*	1.0		1
+3	pyridazine	M08-SO	T1	(4,4)	B1	3.19	B1	T1	3.163	-0.027	n->pi*	1.0		0
+3	pyridazine	M08-SO	T1	(6,6)	B1	3.19	B1	T1	3.110	-0.080	n->pi*	0.99		0
+3	pyridazine	M08-SO	T1	(8,8)	B1	3.19	B1	T1	3.247	0.057	n->pi*	0.98		0
+3	pyridazine	wB97X	T1	(2,2)	B1	3.19	B1	T1	3.116	-0.074	n->pi*	1.0		0
+3	pyridazine	wB97X	T1	(4,4)	B1	3.19	B1	T1	3.177	-0.013	n->pi*	0.99		1
+3	pyridazine	wB97X	T1	(6,6)	B1	3.19	B1	T1	3.283	0.093	n->pi*	0.98		0
+3	pyridazine	wB97X	T1	(8,8)	B1	3.19	B1	T1	3.270	0.080	n->pi*	0.97		0
+3	pyridazine	BHHLYP	T2	(2,2)	A2	4.11	A2	T1	4.223	0.113	n->pi*	1.0		0
+3	pyridazine	BHHLYP	T2	(4,4)	A2	4.11	A2	T2	4.065	-0.045	n->pi*	1.0		1
+3	pyridazine	BHHLYP	T2	(6,6)	A2	4.11	A2	T2	4.300	0.190	n->pi*	0.94		0
+3	pyridazine	BHHLYP	T2	(8,8)	A2	4.11	A2	T3	4.632	0.522	n->pi*	0.94		0
+3	pyridazine	M08-SO	T2	(2,2)	A2	4.11	A2	T1	4.068	-0.042	n->pi*	1.0		1
+3	pyridazine	M08-SO	T2	(4,4)	A2	4.11	A2	T2	4.000	-0.110	n->pi*	1.0		0
+3	pyridazine	M08-SO	T2	(6,6)	A2	4.11	A2	T2	4.204	0.094	n->pi*	0.94		0
+3	pyridazine	M08-SO	T2	(8,8)	A2	4.11	A2	T2	4.066	-0.044	n->pi*	0.92		0
+3	pyridazine	wB97X	T2	(2,2)	A2	4.11	A2	T1	4.032	-0.078	n->pi*	1.0		0
+3	pyridazine	wB97X	T2	(4,4)	A2	4.11	A2	T2	4.185	0.075	n->pi*	1.0		0
+3	pyridazine	wB97X	T2	(6,6)	A2	4.11	A2	T2	4.157	0.046	n->pi*	0.94		1
+3	pyridazine	wB97X	T2	(8,8)	A2	4.11	A2	T2	3.982	-0.128	n->pi*	0.92		0
+3	pyridine	BHHLYP	S1	(2,2)	B1	4.95	B1	S1	4.908	-0.042	n->pi*	1.0		1
+3	pyridine	BHHLYP	S1	(4,4)	B1	4.95	B1	S1	4.873	-0.077	n->pi*	0.98		0
+3	pyridine	BHHLYP	S1	(6,6)	B1	4.95	B1	S1	5.032	0.082	n->pi*	0.96		0
+3	pyridine	BHHLYP	S1	(8,8)	B1	4.95	B1	S1	5.056	0.106	n->pi*	0.96		0
+3	pyridine	M08-SO	S1	(2,2)	B1	4.95	B1	S1	4.911	-0.039	n->pi*	1.0		1
+3	pyridine	M08-SO	S1	(4,4)	B1	4.95	B1	S1	4.902	-0.048	n->pi*	0.99		0
+3	pyridine	M08-SO	S1	(6,6)	B1	4.95	B1	S1	5.075	0.125	n->pi*	0.97		0
+3	pyridine	M08-SO	S1	(8,8)	B1	4.95	B1	S1	5.012	0.062	n->pi*	0.97		0
+3	pyridine	wB97X	S1	(2,2)	B1	4.95	B1	S1	4.904	-0.046	n->pi*	1.0		1
+3	pyridine	wB97X	S1	(4,4)	B1	4.95	B1	S1	4.890	-0.060	n->pi*	0.98		0
+3	pyridine	wB97X	S1	(6,6)	B1	4.95	B1	S1	5.055	0.105	n->pi*	0.97		0
+3	pyridine	wB97X	S1	(8,8)	B1	4.95	B1	S1	5.158	0.208	n->pi*	0.96		0
+3	pyridine	BHHLYP	S2	(2,2)	B2	5.14	B2	S1	5.937	0.797	pi->pi*	1.0		0
+3	pyridine	BHHLYP	S2	(4,4)	B2	5.14	B2	S1	5.943	0.803	pi->pi*	1.0		0
+3	pyridine	BHHLYP	S2	(6,6)	B2	5.14	B2	S1	5.372	0.232	pi->pi*	0.96		1
+3	pyridine	BHHLYP	S2	(8,8)	B2	5.14	B2	S1	5.546	0.406	pi->pi*	0.97		0
+3	pyridine	M08-SO	S2	(2,2)	B2	5.14	B2	S1	5.936	0.796	pi->pi*	1.0		0
+3	pyridine	M08-SO	S2	(4,4)	B2	5.14	B2	S1	5.867	0.727	pi->pi*	1.0		0
+3	pyridine	M08-SO	S2	(6,6)	B2	5.14	B2	S1	5.419	0.279	pi->pi*	0.97		1
+3	pyridine	M08-SO	S2	(8,8)	B2	5.14	B2	S1	5.491	0.351	pi->pi*	0.97		0
+3	pyridine	wB97X	S2	(2,2)	B2	5.14	B2	S1	6.055	0.915	pi->pi*	1.0		0
+3	pyridine	wB97X	S2	(4,4)	B2	5.14	B2	S1	6.026	0.886	pi->pi*	1.0		0
+3	pyridine	wB97X	S2	(6,6)	B2	5.14	B2	S1	5.472	0.332	pi->pi*	0.97		1
+3	pyridine	wB97X	S2	(8,8)	B2	5.14	B2	S1	5.557	0.417	pi->pi*	0.96		0
+3	pyridine	BHHLYP	T1	(2,2)	A1	4.30	A1	T1	4.699	0.399	pi->pi*	1.0		0
+3	pyridine	BHHLYP	T1	(4,4)	A1	4.30	A1	T1	4.599	0.299	pi->pi*	0.99		0
+3	pyridine	BHHLYP	T1	(6,6)	A1	4.30	A1	T1	4.261	-0.039	pi->pi*	0.96		1
+3	pyridine	BHHLYP	T1	(8,8)	A1	4.30	A1	T1	4.406	0.106	pi->pi*	0.95		0
+3	pyridine	M08-SO	T1	(2,2)	A1	4.30	A1	T1	4.854	0.554	pi->pi*	1.0		0
+3	pyridine	M08-SO	T1	(4,4)	A1	4.30	A1	T1	4.774	0.474	pi->pi*	0.99		0
+3	pyridine	M08-SO	T1	(6,6)	A1	4.30	A1	T1	4.465	0.165	pi->pi*	0.97		1
+3	pyridine	M08-SO	T1	(8,8)	A1	4.30	A1	T1	4.573	0.273	pi->pi*	0.98		0
+3	pyridine	wB97X	T1	(2,2)	A1	4.30	A1	T1	4.774	0.474	pi->pi*	1.0		0
+3	pyridine	wB97X	T1	(4,4)	A1	4.30	A1	T1	4.689	0.389	pi->pi*	0.99		0
+3	pyridine	wB97X	T1	(6,6)	A1	4.30	A1	T1	4.389	0.089	pi->pi*	0.96		0
+3	pyridine	wB97X	T1	(8,8)	A1	4.30	A1	T1	4.381	0.081	pi->pi*	0.97		1
+3	pyridine	BHHLYP	T2	(2,2)	B1	4.46	B1	T1	4.344	-0.116	n->pi*	1.0		0
+3	pyridine	BHHLYP	T2	(4,4)	B1	4.46	B1	T1	4.307	-0.153	n->pi*	0.98		0
+3	pyridine	BHHLYP	T2	(6,6)	B1	4.46	B1	T1	4.422	-0.038	n->pi*	0.96		1
+3	pyridine	BHHLYP	T2	(8,8)	B1	4.46	B1	T1	4.362	-0.098	n->pi*	0.95		0
+3	pyridine	M08-SO	T2	(2,2)	B1	4.46	B1	T1	4.481	0.021	n->pi*	1.0		0
+3	pyridine	M08-SO	T2	(4,4)	B1	4.46	B1	T1	4.472	0.012	n->pi*	0.99		0
+3	pyridine	M08-SO	T2	(6,6)	B1	4.46	B1	T1	4.609	0.149	n->pi*	0.97		0
+3	pyridine	M08-SO	T2	(8,8)	B1	4.46	B1	T1	4.452	-0.008	n->pi*	0.97		1
+3	pyridine	wB97X	T2	(2,2)	B1	4.46	B1	T1	4.389	-0.071	n->pi*	1.0		0
+3	pyridine	wB97X	T2	(4,4)	B1	4.46	B1	T1	4.369	-0.091	n->pi*	0.98		0
+3	pyridine	wB97X	T2	(6,6)	B1	4.46	B1	T1	4.492	0.032	n->pi*	0.96		1
+3	pyridine	wB97X	T2	(8,8)	B1	4.46	B1	T1	4.589	0.129	n->pi*	0.96		0
+3	pyrimidine	BHHLYP	S1	(2,2)	B1	4.44	B1	S1	4.695	0.255	n->pi*	1.0		0
+3	pyrimidine	BHHLYP	S1	(4,4)	B1	4.44	B1	S1	4.530	0.090	n->pi*	1.0		0
+3	pyrimidine	BHHLYP	S1	(6,6)	B1	4.44	B1	S1	4.419	-0.021	n->pi*	0.98		1
+3	pyrimidine	BHHLYP	S1	(8,8)	B1	4.44	B1	S1	4.959	0.519	n->pi*	0.97		0
+3	pyrimidine	M08-SO	S1	(2,2)	B1	4.44	B1	S1	4.578	0.138	n->pi*	1.0		0
+3	pyrimidine	M08-SO	S1	(4,4)	B1	4.44	B1	S1	4.421	-0.019	n->pi*	1.0		1
+3	pyrimidine	M08-SO	S1	(6,6)	B1	4.44	B1	S1	4.371	-0.069	n->pi*	0.99		0
+3	pyrimidine	M08-SO	S1	(8,8)	B1	4.44	B1	S2	5.162	0.722	n->pi*	0.97		0
+3	pyrimidine	wB97X	S1	(2,2)	B1	4.44	B1	S1	4.615	0.175	n->pi*	1.0		0
+3	pyrimidine	wB97X	S1	(4,4)	B1	4.44	B1	S1	4.461	0.021	n->pi*	1.0		1
+3	pyrimidine	wB97X	S1	(6,6)	B1	4.44	B1	S1	4.350	-0.090	n->pi*	0.98		0
+3	pyrimidine	wB97X	S1	(8,8)	B1	4.44	B1	S1	4.812	0.372	n->pi*	0.97		0
+3	pyrimidine	BHHLYP	S2	(2,2)	A2	4.85	A2	S1	5.088	0.238	n->pi*	1.0		0
+3	pyrimidine	BHHLYP	S2	(4,4)	A2	4.85	A2	S2	4.877	0.027	n->pi*	1.0		1
+3	pyrimidine	BHHLYP	S2	(6,6)	A2	4.85	A2	S2	4.812	-0.038	n->pi*	0.96		0
+3	pyrimidine	BHHLYP	S2	(8,8)	A2	4.85	A2	S2	5.262	0.412	n->pi*	0.97		0
+3	pyrimidine	M08-SO	S2	(2,2)	A2	4.85	A2	S1	4.985	0.135	n->pi*	1.0		0
+3	pyrimidine	M08-SO	S2	(4,4)	A2	4.85	A2	S2	4.803	-0.047	n->pi*	1.0		1
+3	pyrimidine	M08-SO	S2	(6,6)	A2	4.85	A2	S2	4.776	-0.074	n->pi*	0.96		0
+3	pyrimidine	M08-SO	S2	(8,8)	A2	4.85	A2	S1	5.012	0.162	n->pi*	0.97		0
+3	pyrimidine	wB97X	S2	(2,2)	A2	4.85	A2	S1	5.010	0.160	n->pi*	1.0		0
+3	pyrimidine	wB97X	S2	(4,4)	A2	4.85	A2	S2	4.819	-0.031	n->pi*	1.0		1
+3	pyrimidine	wB97X	S2	(6,6)	A2	4.85	A2	S2	4.762	-0.088	n->pi*	0.96		0
+3	pyrimidine	wB97X	S2	(8,8)	A2	4.85	A2	S2	5.146	0.296	n->pi*	0.97		0
+3	pyrimidine	BHHLYP	T1	(2,2)	B1	4.09	B1	T1	4.403	0.313	n->pi*	1.0		0
+3	pyrimidine	BHHLYP	T1	(4,4)	B1	4.09	B1	T1	4.133	0.043	n->pi*	1.0		1
+3	pyrimidine	BHHLYP	T1	(6,6)	B1	4.09	B1	T1	3.961	-0.129	n->pi*	0.98		0
+3	pyrimidine	BHHLYP	T1	(8,8)	B1	4.09	B1	T1	4.614	0.524	n->pi*	0.97		0
+3	pyrimidine	M08-SO	T1	(2,2)	B1	4.09	B1	T1	4.366	0.276	n->pi*	1.0		0
+3	pyrimidine	M08-SO	T1	(4,4)	B1	4.09	B1	T1	4.171	0.081	n->pi*	1.0		0
+3	pyrimidine	M08-SO	T1	(6,6)	B1	4.09	B1	T1	4.009	-0.081	n->pi*	0.99		1
+3	pyrimidine	M08-SO	T1	(8,8)	B1	4.09	B1	T2	4.890	0.800	n->pi*	0.97		0
+3	pyrimidine	wB97X	T1	(2,2)	B1	4.09	B1	T1	4.328	0.238	n->pi*	1.0		0
+3	pyrimidine	wB97X	T1	(4,4)	B1	4.09	B1	T1	4.119	0.029	n->pi*	1.0		1
+3	pyrimidine	wB97X	T1	(6,6)	B1	4.09	B1	T1	3.901	-0.189	n->pi*	0.98		0
+3	pyrimidine	wB97X	T1	(8,8)	B1	4.09	B1	T1	4.477	0.387	n->pi*	0.97		0
+3	pyrimidine	BHHLYP	T2	(2,2)	A1	4.51	A1	T1	4.939	0.429	pi->pi*	1.0		0
+3	pyrimidine	BHHLYP	T2	(4,4)	A1	4.51	A1	T1	4.853	0.343	pi->pi*	0.99		0
+3	pyrimidine	BHHLYP	T2	(6,6)	A1	4.51	A1	T1	4.503	-0.007	pi->pi*	0.96		1
+3	pyrimidine	BHHLYP	T2	(8,8)	A1	4.51	A1	T1	4.794	0.284	pi->pi*	0.95		0
+3	pyrimidine	M08-SO	T2	(2,2)	A1	4.51	A1	T1	5.070	0.560	pi->pi*	1.0		0
+3	pyrimidine	M08-SO	T2	(4,4)	A1	4.51	A1	T1	5.061	0.551	pi->pi*	0.99		0
+3	pyrimidine	M08-SO	T2	(6,6)	A1	4.51	A1	T1	4.662	0.152	pi->pi*	0.98		1
+3	pyrimidine	M08-SO	T2	(8,8)	A1	4.51	A1	T1	4.924	0.414	pi->pi*	0.94		0
+3	pyrimidine	wB97X	T2	(2,2)	A1	4.51	A1	T1	5.010	0.500	pi->pi*	1.0		0
+3	pyrimidine	wB97X	T2	(4,4)	A1	4.51	A1	T1	4.947	0.437	pi->pi*	0.99		0
+3	pyrimidine	wB97X	T2	(6,6)	A1	4.51	A1	T1	4.568	0.058	pi->pi*	0.97		1
+3	pyrimidine	wB97X	T2	(8,8)	A1	4.51	A1	T1	4.767	0.257	pi->pi*	0.92		0
+3	pyrrole	BHHLYP	S1	(2,2)	A2	5.24	A2	S1	5.246	0.006	pi->R	1.0		1
+3	pyrrole	BHHLYP	S1	(4,4)	A2	5.24	A2	S1	4.586	-0.654	pi->R	1.0		0
+3	pyrrole	BHHLYP	S1	(6,6)	A2	5.24	A2	S4	7.207	1.967	pi->R	0.98		0
+3	pyrrole	BHHLYP	S1	(8,8)	A2	5.24	A2	S5	7.178	1.938	pi->R	0.97		0
+3	pyrrole	M08-SO	S1	(2,2)	A2	5.24	A2	S1	5.240	0.000	pi->R	1.0		1
+3	pyrrole	M08-SO	S1	(4,4)	A2	5.24	A2	S1	4.732	-0.508	pi->R	1.0		0
+3	pyrrole	M08-SO	S1	(6,6)	A2	5.24	A2	S4	7.419	2.179	pi->R	0.99		0
+3	pyrrole	M08-SO	S1	(8,8)	A2	5.24	A2	S5	7.361	2.121	pi->R	0.98		0
+3	pyrrole	wB97X	S1	(2,2)	A2	5.24	A2	S1	5.213	-0.027	pi->R	1.0		1
+3	pyrrole	wB97X	S1	(4,4)	A2	5.24	A2	S1	5.409	0.169	pi->R	1.0		0
+3	pyrrole	wB97X	S1	(6,6)	A2	5.24	A2	S4	7.762	2.522	pi->R	0.98		0
+3	pyrrole	wB97X	S1	(8,8)	A2	5.24	A2	S5	7.663	2.423	pi->R	0.98		0
+3	pyrrole	BHHLYP	S2	(2,2)	A2	6.00	A2	S1	6.007	0.007	pi->R	1.0		1
+3	pyrrole	BHHLYP	S2	(4,4)	A2	6.00	A2	S4	6.252	0.252	pi->R	1.0		0
+3	pyrrole	BHHLYP	S2	(6,6)	A2	6.00	A2	S1	5.765	-0.235	pi->R	0.99		0
+3	pyrrole	BHHLYP	S2	(8,8)	A2	6.00	A2	S6	7.695	1.695	pi->R	0.97		0
+3	pyrrole	M08-SO	S2	(2,2)	A2	6.00	A2	S1	6.000	0.000	pi->R	1.0		1
+3	pyrrole	M08-SO	S2	(4,4)	A2	6.00	A2	S4	6.310	0.310	pi->R	1.0		0
+3	pyrrole	M08-SO	S2	(6,6)	A2	6.00	A2	S1	5.880	-0.120	pi->R	0.99		0
+3	pyrrole	M08-SO	S2	(8,8)	A2	6.00	A2	S6	7.865	1.865	pi->R	0.98		0
+3	pyrrole	wB97X	S2	(2,2)	A2	6.00	A2	S1	5.988	-0.012	pi->R	1.0		1
+3	pyrrole	wB97X	S2	(4,4)	A2	6.00	A2	S4	6.636	0.636	pi->R	1.0		0
+3	pyrrole	wB97X	S2	(6,6)	A2	6.00	A2	S1	6.204	0.204	pi->R	0.99		0
+3	pyrrole	wB97X	S2	(8,8)	A2	6.00	A2	S6	8.204	2.204	pi->R	0.98		0
+3	pyrrole	BHHLYP	T1	(2,2)	B2	4.51	B2	T1	4.562	0.052	pi->pi*	1.0		1
+3	pyrrole	BHHLYP	T1	(4,4)	B2	4.51	B2	T1	4.691	0.181	pi->pi*	1.0		0
+3	pyrrole	BHHLYP	T1	(6,6)	B2	4.51	B2	T1	4.622	0.112	pi->pi*	1.0		0
+3	pyrrole	BHHLYP	T1	(8,8)	B2	4.51	B2	T1	4.657	0.147	pi->pi*	1.0		0
+3	pyrrole	M08-SO	T1	(2,2)	B2	4.51	B2	T1	4.597	0.087	pi->pi*	1.0		1
+3	pyrrole	M08-SO	T1	(4,4)	B2	4.51	B2	T1	4.907	0.397	pi->pi*	1.0		0
+3	pyrrole	M08-SO	T1	(6,6)	B2	4.51	B2	T1	4.820	0.310	pi->pi*	1.0		0
+3	pyrrole	M08-SO	T1	(8,8)	B2	4.51	B2	T1	4.847	0.337	pi->pi*	1.0		0
+3	pyrrole	wB97X	T1	(2,2)	B2	4.51	B2	T1	4.569	0.059	pi->pi*	1.0		1
+3	pyrrole	wB97X	T1	(4,4)	B2	4.51	B2	T1	4.886	0.376	pi->pi*	1.0		0
+3	pyrrole	wB97X	T1	(6,6)	B2	4.51	B2	T1	4.827	0.317	pi->pi*	1.0		0
+3	pyrrole	wB97X	T1	(8,8)	B2	4.51	B2	T1	4.856	0.346	pi->pi*	1.0		0
+3	pyrrole	BHHLYP	T2	(2,2)	A2	5.21	A2	T1	5.231	0.021	pi->R	1.0		1
+3	pyrrole	BHHLYP	T2	(4,4)	A2	5.21	A2	T1	4.569	-0.641	pi->R	1.0		0
+3	pyrrole	BHHLYP	T2	(6,6)	A2	5.21	A2	T6	7.210	2.000	pi->R	0.98		0
+3	pyrrole	BHHLYP	T2	(8,8)	A2	5.21	A2	T7	7.176	1.966	pi->R	0.97		0
+3	pyrrole	M08-SO	T2	(2,2)	A2	5.21	A2	T1	5.205	-0.005	pi->R	1.0		1
+3	pyrrole	M08-SO	T2	(4,4)	A2	5.21	A2	T1	4.690	-0.520	pi->R	1.0		0
+3	pyrrole	M08-SO	T2	(6,6)	A2	5.21	A2	T6	7.426	2.216	pi->R	0.99		0
+3	pyrrole	M08-SO	T2	(8,8)	A2	5.21	A2	T7	7.359	2.149	pi->R	0.98		0
+3	pyrrole	wB97X	T2	(2,2)	A2	5.21	A2	T1	5.232	0.022	pi->R	1.0		1
+3	pyrrole	wB97X	T2	(4,4)	A2	5.21	A2	T1	5.054	-0.156	pi->R	1.0		0
+3	pyrrole	wB97X	T2	(6,6)	A2	5.21	A2	T6	7.766	2.556	pi->R	0.98		0
+3	pyrrole	wB97X	T2	(8,8)	A2	5.21	A2	T7	7.659	2.449	pi->R	0.98		0
+3	tetrazine	BHHLYP	S1	(2,2)	B3u	2.47	B3u	S1	2.753	0.283	n->pi*	1.0		0
+3	tetrazine	BHHLYP	S1	(4,4)	B3u	2.47	B3u	S1	2.729	0.259	n->pi*	1.0		0
+3	tetrazine	BHHLYP	S1	(6,6)	B3u	2.47	B3u	S1	2.623	0.153	n->pi*	1.0		1
+3	tetrazine	BHHLYP	S1	(8,8)	B3u	2.47	B3u	S1	3.223	0.753	n->pi*	0.96		0
+3	tetrazine	M08-SO	S1	(2,2)	B3u	2.47	B3u	S1	2.598	0.128	n->pi*	1.0		0
+3	tetrazine	M08-SO	S1	(4,4)	B3u	2.47	B3u	S1	2.562	0.092	n->pi*	1.0		0
+3	tetrazine	M08-SO	S1	(6,6)	B3u	2.47	B3u	S1	2.438	-0.032	n->pi*	1.0		1
+3	tetrazine	M08-SO	S1	(8,8)	B3u	2.47	B3u	S1	2.860	0.390	n->pi*	0.97		0
+3	tetrazine	wB97X	S1	(2,2)	B3u	2.47	B3u	S1	2.552	0.082	n->pi*	1.0		0
+3	tetrazine	wB97X	S1	(4,4)	B3u	2.47	B3u	S1	2.527	0.057	n->pi*	1.0		0
+3	tetrazine	wB97X	S1	(6,6)	B3u	2.47	B3u	S1	2.469	-0.002	n->pi*	1.0		1
+3	tetrazine	wB97X	S1	(8,8)	B3u	2.47	B3u	S1	2.815	0.345	n->pi*	0.97		0
+3	tetrazine	BHHLYP	S2	(2,2)	Au	3.69	Au	S1	4.239	0.549	n->pi*	1.0		0
+3	tetrazine	BHHLYP	S2	(4,4)	Au	3.69	Au	S2	4.149	0.459	n->pi*	1.0		0
+3	tetrazine	BHHLYP	S2	(6,6)	Au	3.69	Au	S2	4.013	0.323	n->pi*	1.0		1
+3	tetrazine	BHHLYP	S2	(8,8)	Au	3.69	Au	S2	4.423	0.733	n->pi*	0.96		0
+3	tetrazine	M08-SO	S2	(2,2)	Au	3.69	Au	S1	4.013	0.323	n->pi*	1.0		0
+3	tetrazine	M08-SO	S2	(4,4)	Au	3.69	Au	S2	3.914	0.224	n->pi*	1.0		0
+3	tetrazine	M08-SO	S2	(6,6)	Au	3.69	Au	S2	3.780	0.090	n->pi*	1.0		1
+3	tetrazine	M08-SO	S2	(8,8)	Au	3.69	Au	S2	4.196	0.506	n->pi*	0.97		0
+3	tetrazine	wB97X	S2	(2,2)	Au	3.69	Au	S1	3.968	0.278	n->pi*	1.0		0
+3	tetrazine	wB97X	S2	(4,4)	Au	3.69	Au	S2	3.879	0.189	n->pi*	1.0		0
+3	tetrazine	wB97X	S2	(6,6)	Au	3.69	Au	S2	3.739	0.049	n->pi*	1.0		1
+3	tetrazine	wB97X	S2	(8,8)	Au	3.69	Au	S2	4.156	0.466	n->pi*	0.96		0
+3	tetrazine	BHHLYP	T1	(2,2)	B3u	1.85	B3u	T1	2.270	0.420	n->pi*	1.0		0
+3	tetrazine	BHHLYP	T1	(4,4)	B3u	1.85	B3u	T1	2.228	0.378	n->pi*	1.0		0
+3	tetrazine	BHHLYP	T1	(6,6)	B3u	1.85	B3u	T1	1.977	0.127	n->pi*	1.0		1
+3	tetrazine	BHHLYP	T1	(8,8)	B3u	1.85	B3u	T1	2.631	0.781	n->pi*	0.95		0
+3	tetrazine	M08-SO	T1	(2,2)	B3u	1.85	B3u	T1	2.181	0.331	n->pi*	1.0		0
+3	tetrazine	M08-SO	T1	(4,4)	B3u	1.85	B3u	T1	2.133	0.283	n->pi*	1.0		0
+3	tetrazine	M08-SO	T1	(6,6)	B3u	1.85	B3u	T1	1.868	0.018	n->pi*	1.0		1
+3	tetrazine	M08-SO	T1	(8,8)	B3u	1.85	B3u	T1	2.375	0.525	n->pi*	0.97		0
+3	tetrazine	wB97X	T1	(2,2)	B3u	1.85	B3u	T1	2.105	0.255	n->pi*	1.0		0
+3	tetrazine	wB97X	T1	(4,4)	B3u	1.85	B3u	T1	2.066	0.216	n->pi*	1.0		0
+3	tetrazine	wB97X	T1	(6,6)	B3u	1.85	B3u	T1	1.861	0.010	n->pi*	1.0		1
+3	tetrazine	wB97X	T1	(8,8)	B3u	1.85	B3u	T1	2.293	0.443	n->pi*	0.97		0
+3	tetrazine	BHHLYP	T2	(2,2)	Au	3.45	Au	T1	4.027	0.577	n->pi*	1.0		0
+3	tetrazine	BHHLYP	T2	(4,4)	Au	3.45	Au	T2	3.930	0.480	n->pi*	1.0		0
+3	tetrazine	BHHLYP	T2	(6,6)	Au	3.45	Au	T2	3.750	0.300	n->pi*	1.0		1
+3	tetrazine	BHHLYP	T2	(8,8)	Au	3.45	Au	T2	4.204	0.754	n->pi*	0.96		0
+3	tetrazine	M08-SO	T2	(2,2)	Au	3.45	Au	T1	3.798	0.348	n->pi*	1.0		0
+3	tetrazine	M08-SO	T2	(4,4)	Au	3.45	Au	T2	3.695	0.245	n->pi*	1.0		0
+3	tetrazine	M08-SO	T2	(6,6)	Au	3.45	Au	T2	3.518	0.068	n->pi*	1.0		1
+3	tetrazine	M08-SO	T2	(8,8)	Au	3.45	Au	T2	3.981	0.531	n->pi*	0.97		0
+3	tetrazine	wB97X	T2	(2,2)	Au	3.45	Au	T1	3.747	0.296	n->pi*	1.0		0
+3	tetrazine	wB97X	T2	(4,4)	Au	3.45	Au	T2	3.654	0.204	n->pi*	1.0		0
+3	tetrazine	wB97X	T2	(6,6)	Au	3.45	Au	T2	3.472	0.022	n->pi*	1.0		1
+3	tetrazine	wB97X	T2	(8,8)	Au	3.45	Au	T2	3.931	0.481	n->pi*	0.97		0
+3	thioacetone	BHHLYP	S1	(2,2)	A2	2.53	A2	S1	2.224	-0.306	n->pi*	1.0		0
+3	thioacetone	BHHLYP	S1	(4,4)	A2	2.53	A2	S1	2.549	0.019	n->pi*	1.0		1
+3	thioacetone	BHHLYP	S1	(6,6)	A2	2.53	A2	S1	2.873	0.343	n->pi*	1.0		0
+3	thioacetone	BHHLYP	S1	(8,8)	A2	2.53	A2	S1	2.484	-0.046	n->pi*	0.99		0
+3	thioacetone	M08-SO	S1	(2,2)	A2	2.53	A2	S1	2.466	-0.064	n->pi*	1.0		1
+3	thioacetone	M08-SO	S1	(4,4)	A2	2.53	A2	S1	2.655	0.125	n->pi*	1.0		0
+3	thioacetone	M08-SO	S1	(6,6)	A2	2.53	A2	S1	3.001	0.471	n->pi*	1.0		0
+3	thioacetone	M08-SO	S1	(8,8)	A2	2.53	A2	S1	2.655	0.125	n->pi*	0.99		0
+3	thioacetone	wB97X	S1	(2,2)	A2	2.53	A2	S1	2.333	-0.197	n->pi*	1.0		0
+3	thioacetone	wB97X	S1	(4,4)	A2	2.53	A2	S1	2.627	0.097	n->pi*	1.0		1
+3	thioacetone	wB97X	S1	(6,6)	A2	2.53	A2	S1	2.873	0.343	n->pi*	0.99		0
+3	thioacetone	wB97X	S1	(8,8)	A2	2.53	A2	S1	3.163	0.633	n->pi*	0.99		0
+3	thioacetone	BHHLYP	S2	(2,2)	B2	5.56	B2	S1	5.127	-0.433	n->R	1.0		0
+3	thioacetone	BHHLYP	S2	(4,4)	B2	5.56	B2	S2	5.584	0.024	n->R	0.98		1
+3	thioacetone	BHHLYP	S2	(6,6)	B2	5.56	B2	S2	5.243	-0.317	n->R	0.96		0
+3	thioacetone	BHHLYP	S2	(8,8)	B2	5.56	B2	S2	5.230	-0.330	n->R	0.95		0
+3	thioacetone	M08-SO	S2	(2,2)	B2	5.56	B2	S1	5.254	-0.306	n->R	1.0		0
+3	thioacetone	M08-SO	S2	(4,4)	B2	5.56	B2	S2	5.558	-0.002	n->R	0.95		1
+3	thioacetone	M08-SO	S2	(6,6)	B2	5.56	B2	S2	5.202	-0.357	n->R	0.95		0
+3	thioacetone	M08-SO	S2	(8,8)	B2	5.56	B2	S2	5.162	-0.397	n->R	0.93		0
+3	thioacetone	wB97X	S2	(2,2)	B2	5.56	B2	S1	5.563	0.003	n->R	1.0		0
+3	thioacetone	wB97X	S2	(4,4)	B2	5.56	B2	S2	5.530	-0.030	n->R	0.98		0
+3	thioacetone	wB97X	S2	(6,6)	B2	5.56	B2	S2	5.568	0.008	n->R	0.96		0
+3	thioacetone	wB97X	S2	(8,8)	B2	5.56	B2	S2	5.557	-0.003	n->R	0.95		1
+3	thioacetone	BHHLYP	T1	(2,2)	A2	2.33	A2	T1	1.933	-0.397	n->pi*	1.0		0
+3	thioacetone	BHHLYP	T1	(4,4)	A2	2.33	A2	T1	2.296	-0.034	n->pi*	1.0		1
+3	thioacetone	BHHLYP	T1	(6,6)	A2	2.33	A2	T1	2.541	0.211	n->pi*	1.0		0
+3	thioacetone	BHHLYP	T1	(8,8)	A2	2.33	A2	T1	2.169	-0.161	n->pi*	0.99		0
+3	thioacetone	M08-SO	T1	(2,2)	A2	2.33	A2	T1	2.178	-0.152	n->pi*	1.0		0
+3	thioacetone	M08-SO	T1	(4,4)	A2	2.33	A2	T1	2.341	0.011	n->pi*	1.0		1
+3	thioacetone	M08-SO	T1	(6,6)	A2	2.33	A2	T1	2.671	0.341	n->pi*	1.0		0
+3	thioacetone	M08-SO	T1	(8,8)	A2	2.33	A2	T1	2.353	0.023	n->pi*	0.99		0
+3	thioacetone	wB97X	T1	(2,2)	A2	2.33	A2	T1	2.041	-0.289	n->pi*	1.0		0
+3	thioacetone	wB97X	T1	(4,4)	A2	2.33	A2	T1	2.331	0.001	n->pi*	1.0		1
+3	thioacetone	wB97X	T1	(6,6)	A2	2.33	A2	T1	2.535	0.205	n->pi*	0.99		0
+3	thioacetone	wB97X	T1	(8,8)	A2	2.33	A2	T1	2.809	0.479	n->pi*	0.99		0
+3	thioacetone	BHHLYP	T2	(2,2)	A1	3.45	A1	T1	3.260	-0.190	pi->pi*	1.0		0
+3	thioacetone	BHHLYP	T2	(4,4)	A1	3.45	A1	T2	3.452	0.002	pi->pi*	1.0		1
+3	thioacetone	BHHLYP	T2	(6,6)	A1	3.45	A1	T1	3.619	0.169	pi->pi*	1.0		0
+3	thioacetone	BHHLYP	T2	(8,8)	A1	3.45	A1	T1	3.461	0.011	pi->pi*	0.99		0
+3	thioacetone	M08-SO	T2	(2,2)	A1	3.45	A1	T1	3.451	0.001	pi->pi*	1.0		1
+3	thioacetone	M08-SO	T2	(4,4)	A1	3.45	A1	T2	3.570	0.120	pi->pi*	1.0		0
+3	thioacetone	M08-SO	T2	(6,6)	A1	3.45	A1	T1	3.843	0.393	pi->pi*	1.0		0
+3	thioacetone	M08-SO	T2	(8,8)	A1	3.45	A1	T1	3.651	0.201	pi->pi*	1.0		0
+3	thioacetone	wB97X	T2	(2,2)	A1	3.45	A1	T1	3.335	-0.115	pi->pi*	1.0		0
+3	thioacetone	wB97X	T2	(4,4)	A1	3.45	A1	T2	3.442	-0.008	pi->pi*	1.0		1
+3	thioacetone	wB97X	T2	(6,6)	A1	3.45	A1	T1	3.724	0.274	pi->pi*	1.0		0
+3	thioacetone	wB97X	T2	(8,8)	A1	3.45	A1	T1	3.538	0.087	pi->pi*	0.99		0
+3	thiophene	BHHLYP	S1	(2,2)	A1	5.64	A1	S1	6.182	0.542	pi->pi*	1.0		0
+3	thiophene	BHHLYP	S1	(4,4)	A1	5.64	A1	S1	5.649	0.009	pi->pi*	0.94		1
+3	thiophene	BHHLYP	S1	(6,6)	A1	5.64	A1	S1	6.012	0.372	pi->pi*	0.96		0
+3	thiophene	BHHLYP	S1	(8,8)	A1	5.64	A1	S1	6.102	0.462	pi->pi*	0.95		0
+3	thiophene	M08-SO	S1	(2,2)	A1	5.64	A1	S1	6.051	0.411	pi->pi*	1.0		0
+3	thiophene	M08-SO	S1	(4,4)	A1	5.64	A1	S1	5.736	0.096	pi->pi*	0.96		1
+3	thiophene	M08-SO	S1	(6,6)	A1	5.64	A1	S2	5.938	0.298	pi->pi*	0.97		0
+3	thiophene	M08-SO	S1	(8,8)	A1	5.64	A1	S2	6.009	0.369	pi->pi*	0.97		0
+3	thiophene	wB97X	S1	(2,2)	A1	5.64	A1	S1	6.289	0.649	pi->pi*	1.0		0
+3	thiophene	wB97X	S1	(4,4)	A1	5.64	A1	S1	5.758	0.118	pi->pi*	0.94		1
+3	thiophene	wB97X	S1	(6,6)	A1	5.64	A1	S1	6.046	0.406	pi->pi*	0.95		0
+3	thiophene	wB97X	S1	(8,8)	A1	5.64	A1	S2	6.097	0.457	pi->pi*	0.95		0
+3	thiophene	BHHLYP	S2	(2,2)	B2	5.98	B2	S1	6.042	0.061	pi->pi*	1.0		1
+3	thiophene	BHHLYP	S2	(4,4)	B2	5.98	B2	S1	6.146	0.166	pi->pi*	1.0		0
+3	thiophene	BHHLYP	S2	(6,6)	B2	5.98	B2	S2	6.199	0.219	pi->pi*	1.0		0
+3	thiophene	BHHLYP	S2	(8,8)	B2	5.98	B2	S2	6.207	0.227	pi->pi*	1.0		0
+3	thiophene	M08-SO	S2	(2,2)	B2	5.98	B2	S1	5.763	-0.217	pi->pi*	1.0		0
+3	thiophene	M08-SO	S2	(4,4)	B2	5.98	B2	S2	6.014	0.034	pi->pi*	1.0		1
+3	thiophene	M08-SO	S2	(6,6)	B2	5.98	B2	S1	5.820	-0.160	pi->pi*	1.0		0
+3	thiophene	M08-SO	S2	(8,8)	B2	5.98	B2	S1	5.810	-0.170	pi->pi*	1.0		0
+3	thiophene	wB97X	S2	(2,2)	B2	5.98	B2	S1	5.958	-0.022	pi->pi*	1.0		1
+3	thiophene	wB97X	S2	(4,4)	B2	5.98	B2	S1	6.056	0.075	pi->pi*	1.0		0
+3	thiophene	wB97X	S2	(6,6)	B2	5.98	B2	S2	6.101	0.121	pi->pi*	1.0		0
+3	thiophene	wB97X	S2	(8,8)	B2	5.98	B2	S1	6.072	0.092	pi->pi*	1.0		0
+3	thiophene	BHHLYP	T1	(2,2)	B2	3.97	B2	T1	3.957	-0.014	pi->pi*	1.0		1
+3	thiophene	BHHLYP	T1	(4,4)	B2	3.97	B2	T1	4.080	0.110	pi->pi*	1.0		0
+3	thiophene	BHHLYP	T1	(6,6)	B2	3.97	B2	T1	4.124	0.154	pi->pi*	1.0		0
+3	thiophene	BHHLYP	T1	(8,8)	B2	3.97	B2	T1	4.091	0.121	pi->pi*	1.0		0
+3	thiophene	M08-SO	T1	(2,2)	B2	3.97	B2	T1	4.079	0.109	pi->pi*	1.0		1
+3	thiophene	M08-SO	T1	(4,4)	B2	3.97	B2	T1	4.219	0.249	pi->pi*	1.0		0
+3	thiophene	M08-SO	T1	(6,6)	B2	3.97	B2	T1	4.320	0.350	pi->pi*	1.0		0
+3	thiophene	M08-SO	T1	(8,8)	B2	3.97	B2	T1	4.281	0.311	pi->pi*	1.0		0
+3	thiophene	wB97X	T1	(2,2)	B2	3.97	B2	T1	3.996	0.026	pi->pi*	1.0		1
+3	thiophene	wB97X	T1	(4,4)	B2	3.97	B2	T1	4.221	0.251	pi->pi*	1.0		0
+3	thiophene	wB97X	T1	(6,6)	B2	3.97	B2	T1	4.266	0.296	pi->pi*	1.0		0
+3	thiophene	wB97X	T1	(8,8)	B2	3.97	B2	T1	4.197	0.227	pi->pi*	1.0		0
+3	thiophene	BHHLYP	T2	(2,2)	A1	4.76	A1	T1	4.672	-0.088	pi->pi*	1.0		0
+3	thiophene	BHHLYP	T2	(4,4)	A1	4.76	A1	T2	4.764	0.004	pi->pi*	0.98		1
+3	thiophene	BHHLYP	T2	(6,6)	A1	4.76	A1	T2	4.986	0.226	pi->pi*	0.99		0
+3	thiophene	BHHLYP	T2	(8,8)	A1	4.76	A1	T2	5.119	0.359	pi->pi*	0.99		0
+3	thiophene	M08-SO	T2	(2,2)	A1	4.76	A1	T1	4.741	-0.019	pi->pi*	1.0		1
+3	thiophene	M08-SO	T2	(4,4)	A1	4.76	A1	T2	4.840	0.080	pi->pi*	1.0		0
+3	thiophene	M08-SO	T2	(6,6)	A1	4.76	A1	T2	5.099	0.339	pi->pi*	1.0		0
+3	thiophene	M08-SO	T2	(8,8)	A1	4.76	A1	T2	5.228	0.468	pi->pi*	0.99		0
+3	thiophene	wB97X	T2	(2,2)	A1	4.76	A1	T1	4.760	0.000	pi->pi*	1.0		1
+3	thiophene	wB97X	T2	(4,4)	A1	4.76	A1	T2	4.810	0.050	pi->pi*	0.99		0
+3	thiophene	wB97X	T2	(6,6)	A1	4.76	A1	T2	5.084	0.324	pi->pi*	0.99		0
+3	thiophene	wB97X	T2	(8,8)	A1	4.76	A1	T2	5.168	0.408	pi->pi*	0.99		0
+3	thiopropynal	BHHLYP	S1	(2,2)	A''	2.03	A''	S1	1.721	-0.309	n->pi*	1.0		0
+3	thiopropynal	BHHLYP	S1	(4,4)	A''	2.03	A''	S1	2.000	-0.030	n->pi*	1.0		1
+3	thiopropynal	BHHLYP	S1	(6,6)	A''	2.03	A''	S1	1.842	-0.188	n->pi*	0.97		0
+3	thiopropynal	BHHLYP	S1	(8,8)	A''	2.03	A''	S1	4.695	2.665	n->pi*	0.99		0
+3	thiopropynal	M08-SO	S1	(2,2)	A''	2.03	A''	S1	1.960	-0.070	n->pi*	1.0		1
+3	thiopropynal	M08-SO	S1	(4,4)	A''	2.03	A''	S1	2.110	0.080	n->pi*	1.0		0
+3	thiopropynal	M08-SO	S1	(6,6)	A''	2.03	A''	S1	2.142	0.112	n->pi*	0.98		0
+3	thiopropynal	M08-SO	S1	(8,8)	A''	2.03	A''	S2	4.904	2.874	n->pi*	0.98		0
+3	thiopropynal	wB97X	S1	(2,2)	A''	2.03	A''	S1	1.806	-0.224	n->pi*	1.0		0
+3	thiopropynal	wB97X	S1	(4,4)	A''	2.03	A''	S1	2.047	0.017	n->pi*	1.0		1
+3	thiopropynal	wB97X	S1	(6,6)	A''	2.03	A''	S1	1.917	-0.113	n->pi*	0.98		0
+3	thiopropynal	wB97X	S1	(8,8)	A''	2.03	A''	S1	4.805	2.775	n->pi*	0.98		0
+3	thiopropynal	BHHLYP	T1	(2,2)	A''	1.80	A''	T1	1.393	-0.407	n->pi*	1.0		0
+3	thiopropynal	BHHLYP	T1	(4,4)	A''	1.80	A''	T1	1.843	0.043	n->pi*	1.0		1
+3	thiopropynal	BHHLYP	T1	(6,6)	A''	1.80	A''	T1	1.503	-0.297	n->pi*	0.97		0
+3	thiopropynal	BHHLYP	T1	(8,8)	A''	1.80	A''	T2	4.508	2.708	n->pi*	0.98		0
+3	thiopropynal	M08-SO	T1	(2,2)	A''	1.80	A''	T1	1.626	-0.174	n->pi*	1.0		0
+3	thiopropynal	M08-SO	T1	(4,4)	A''	1.80	A''	T1	1.768	-0.032	n->pi*	1.0		0
+3	thiopropynal	M08-SO	T1	(6,6)	A''	1.80	A''	T1	1.795	-0.005	n->pi*	0.98		1
+3	thiopropynal	M08-SO	T1	(8,8)	A''	1.80	A''	T2	4.650	2.850	n->pi*	0.98		0
+3	thiopropynal	wB97X	T1	(2,2)	A''	1.80	A''	T1	1.478	-0.322	n->pi*	1.0		0
+3	thiopropynal	wB97X	T1	(4,4)	A''	1.80	A''	T1	1.894	0.094	n->pi*	1.0		1
+3	thiopropynal	wB97X	T1	(6,6)	A''	1.80	A''	T1	1.577	-0.223	n->pi*	0.98		0
+3	thiopropynal	wB97X	T1	(8,8)	A''	1.80	A''	T2	4.588	2.788	n->pi*	0.98		0
+3	triazine	BHHLYP	S1	(2,2)	A1''	4.72	A2	S1	4.941	0.221	n->pi*	1.0		0
+3	triazine	BHHLYP	S1	(4,4)	A1''	4.72	A2	S1	4.772	0.053	n->pi*	1.0		1
+3	triazine	BHHLYP	S1	(6,6)	A1''	4.72	A2	S1	4.963	0.243	n->pi*	0.98		0
+3	triazine	BHHLYP	S1	(8,8)	A1''	4.72	A2	S1	4.944	0.224	n->pi*	0.95		0
+3	triazine	M08-SO	S1	(2,2)	A1''	4.72	A2	S1	4.875	0.155	n->pi*	1.0		0
+3	triazine	M08-SO	S1	(4,4)	A1''	4.72	A2	S1	4.739	0.019	n->pi*	1.0		1
+3	triazine	M08-SO	S1	(6,6)	A1''	4.72	A2	S1	4.794	0.074	n->pi*	0.97		0
+3	triazine	M08-SO	S1	(8,8)	A1''	4.72	A2	S1	5.152	0.432	n->pi*	0.97		0
+3	triazine	wB97X	S1	(2,2)	A1''	4.72	A2	S1	4.870	0.150	n->pi*	1.0		0
+3	triazine	wB97X	S1	(4,4)	A1''	4.72	A2	S1	4.808	0.088	n->pi*	1.0		1
+3	triazine	wB97X	S1	(6,6)	A1''	4.72	A2	S1	4.833	0.113	n->pi*	0.98		0
+3	triazine	wB97X	S1	(8,8)	A1''	4.72	A2	S1	5.073	0.353	n->pi*	0.95		0
+3	triazine	BHHLYP	S2	(2,2)	A2''	4.75	B1	S1	5.007	0.257	n->pi*	1.0		0
+3	triazine	BHHLYP	S2	(4,4)	A2''	4.75	B1	S1	4.812	0.062	n->pi*	1.0		0
+3	triazine	BHHLYP	S2	(6,6)	A2''	4.75	B1	S1	4.767	0.017	n->pi*	0.98		1
+3	triazine	BHHLYP	S2	(8,8)	A2''	4.75	B1	S1	5.254	0.504	n->pi*	0.96		0
+3	triazine	M08-SO	S2	(2,2)	A2''	4.75	B1	S1	4.909	0.159	n->pi*	1.0		0
+3	triazine	M08-SO	S2	(4,4)	A2''	4.75	B1	S1	4.731	-0.019	n->pi*	1.0		1
+3	triazine	M08-SO	S2	(6,6)	A2''	4.75	B1	S2	4.841	0.091	n->pi*	0.98		0
+3	triazine	M08-SO	S2	(8,8)	A2''	4.75	B1	S2	5.367	0.617	n->pi*	0.98		0
+3	triazine	wB97X	S2	(2,2)	A2''	4.75	B1	S1	4.919	0.169	n->pi*	1.0		0
+3	triazine	wB97X	S2	(4,4)	A2''	4.75	B1	S1	4.736	-0.014	n->pi*	1.0		1
+3	triazine	wB97X	S2	(6,6)	A2''	4.75	B1	S1	4.830	0.080	n->pi*	0.98		0
+3	triazine	wB97X	S2	(8,8)	A2''	4.75	B1	S1	5.194	0.444	n->pi*	0.97		0
+3	triazine	BHHLYP	T1	(2,2)	A2''	4.33	B1	T1	4.472	0.142	n->pi*	1.0		0
+3	triazine	BHHLYP	T1	(4,4)	A2''	4.33	B1	T1	4.508	0.178	n->pi*	1.0		0
+3	triazine	BHHLYP	T1	(6,6)	A2''	4.33	B1	T1	4.336	0.006	n->pi*	0.98		1
+3	triazine	BHHLYP	T1	(8,8)	A2''	4.33	B1	T1	4.796	0.466	n->pi*	0.96		0
+3	triazine	M08-SO	T1	(2,2)	A2''	4.33	B1	T1	4.666	0.336	n->pi*	1.0		0
+3	triazine	M08-SO	T1	(4,4)	A2''	4.33	B1	T1	4.479	0.149	n->pi*	1.0		1
+3	triazine	M08-SO	T1	(6,6)	A2''	4.33	B1	T1	4.489	0.159	n->pi*	0.98		0
+3	triazine	M08-SO	T1	(8,8)	A2''	4.33	B1	T2	5.076	0.746	n->pi*	0.98		0
+3	triazine	wB97X	T1	(2,2)	A2''	4.33	B1	T1	4.626	0.296	n->pi*	1.0		0
+3	triazine	wB97X	T1	(4,4)	A2''	4.33	B1	T1	4.436	0.106	n->pi*	1.0		1
+3	triazine	wB97X	T1	(6,6)	A2''	4.33	B1	T1	4.439	0.109	n->pi*	0.98		0
+3	triazine	wB97X	T1	(8,8)	A2''	4.33	B1	T1	4.823	0.493	n->pi*	0.97		0
+3	triazine	BHHLYP	T2	(2,2)	E''	4.51	B1	T1	4.708	0.198	n->pi*	1.0		0
+3	triazine	BHHLYP	T2	(4,4)	E''	4.51	A2	T1	4.553	0.043	n->pi*	1.0		1
+3	triazine	BHHLYP	T2	(6,6)	E''	4.51	B1	T1	4.667	0.157	n->pi*	0.96		0
+3	triazine	BHHLYP	T2	(8,8)	E''	4.51	B1	T1	4.557	0.047	n->pi*	0.94		0
+3	triazine	M08-SO	T2	(2,2)	E''	4.51	A2	T1	4.693	0.183	n->pi*	1.0		0
+3	triazine	M08-SO	T2	(4,4)	E''	4.51	A2	T1	4.534	0.024	n->pi*	1.0		1
+3	triazine	M08-SO	T2	(6,6)	E''	4.51	A2	T1	4.560	0.050	n->pi*	0.97		0
+3	triazine	M08-SO	T2	(8,8)	E''	4.51	A2	T1	4.940	0.430	n->pi*	0.97		0
+3	triazine	wB97X	T2	(2,2)	E''	4.51	B1	T1	4.626	0.116	n->pi*	1.0		0
+3	triazine	wB97X	T2	(4,4)	E''	4.51	A2	T1	4.606	0.096	n->pi*	1.0		0
+3	triazine	wB97X	T2	(6,6)	E''	4.51	B1	T1	4.547	0.037	n->pi*	0.95		1
+3	triazine	wB97X	T2	(8,8)	E''	4.51	A2	T2	4.904	0.394	n->pi*	0.96		0

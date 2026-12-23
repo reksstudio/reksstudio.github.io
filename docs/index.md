@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/docs/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -12,7 +12,7 @@ Documentation
 
 ## Install
 
-REKS Studio is a branch of Psi4 and builds with the Psi4 CMake build; the configuration catalogs are installed with it ([§6](https://reksstudio.github.io/manual/setup/index.md#catalog)).
+REKS Studio is a branch of Psi4 and builds with the Psi4 CMake build. Catalogs (2,2), (4,4) and (6,6) are installed; (8,8) and (10,10) on request. See [§5](https://reksstudio.github.io/manual/setup/index.md#catalog).
 
 ```bash
 # clone the branch
@@ -38,13 +38,43 @@ Then run `psi4 reks22_h2.dat` (download from [Worked inputs](https://reksstudio.
 
 ## Version
 
-Psi4 `e95c2d234`, 2026-10-19: the commit of every output in the manual. Option names and defaults may change on this branch.
+Psi4 `d651cd634`, 2026-12-22: the commit the manual describes. An output or number of another commit names it where it stands. Option names and defaults may change on this branch.
 
 ## Changes
 
+### Psi4 `d651cd634`, 2026-12-22
+
+* Stored variables have new names: per root, per pair and per cassette, `SSR … (IN CASSETTE e)`, `SA-REKS …` ([Variable names](https://reksstudio.github.io/manual/properties/index.md#variable-names)).
+* [`SI_REKS_ANALYSIS`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS.md) unset computes the transition moments, natural orbitals, densities and fragment couplings; dipoles, charges, spins, bond indices, radical indices, NTOs and exciton descriptors are requested by name. [`SI_REKS_REPORT_STATES`](https://reksstudio.github.io/options/SI_REKS_REPORT_STATES.md) replaces the option that set the number of printed states.
+* TRAH is a second-order solver over all orbital rotations with relaxed FONs and runs for the whole SCF ([`REKS_USE_TRAH`](https://reksstudio.github.io/options/REKS_USE_TRAH.md)); GVB-DIIS starts from the level-shifted burn-in only ([The three engines](https://reksstudio.github.io/manual/run-control/index.md#engines)).
+* Configurations that differ only in the state of their closed pairs form a family with its own FONs ([FON set and generation](https://reksstudio.github.io/manual/concepts/index.md#fon-generation)); one lower bound holds for every FON ([FON micro-solver](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)). State energies of (4,4) and larger active spaces change ([SSR state energies](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)).
+* PCM, ddX, polarizable embedding, response sites and Python terms polarized by the ensemble or by one SI state ([Environment terms](https://reksstudio.github.io/manual/setup/index.md#environment-terms)); inter-geminal dressing of the SI Hamiltonian ([`SI_REKS_DH`](https://reksstudio.github.io/options/SI_REKS_DH.md)).
+* `gradient()` and `hessian()` run finite differences only on request ([`REKS_GRAD_FD_FALLBACK`](https://reksstudio.github.io/options/REKS_GRAD_FD_FALLBACK.md), [`REKS_HESS_FD`](https://reksstudio.github.io/options/REKS_HESS_FD.md)); SCF features without a REKS form are refused before the SCF ([Required and rejected settings](https://reksstudio.github.io/manual/index.md#required-settings)).
+* A restart file follows a translation or rotation of the molecule ([Restart mechanism](https://reksstudio.github.io/manual/run-control/index.md#restart)); in the 2S = 0 block of (4,4) the PPS configurations have the first indices, names are unchanged.
+* State tables give the orbital transitions of the leading configurations ([SSR state energies](https://reksstudio.github.io/manual/properties/index.md#ssr-energies)); the CP-REKS solver is followed by the SCF convergence error of the target energies ([`REKS_CPREKS_CONV`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md)); Molden files beyond the SA-REKS and natural orbitals on request ([`REKS_MOLDEN_FOR`](https://reksstudio.github.io/options/REKS_MOLDEN_FOR.md)).
+* Added: [`REKS_FON_MIN`](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)
+* Added: [`REKS_GRAD_FD_FALLBACK`](https://reksstudio.github.io/options/REKS_GRAD_FD_FALLBACK.md)
+* Added: [`REKS_HESS_FD`](https://reksstudio.github.io/options/REKS_HESS_FD.md)
+* Added: [`REKS_MOLDEN_FOR`](https://reksstudio.github.io/options/REKS_MOLDEN_FOR.md)
+* Added: [`SI_REKS_DH`](https://reksstudio.github.io/options/SI_REKS_DH.md)
+* Added: [`SI_REKS_DH_ROOTS`](https://reksstudio.github.io/options/SI_REKS_DH_ROOTS.md)
+* Added: [`SI_REKS_DH_SOURCE`](https://reksstudio.github.io/options/SI_REKS_DH_SOURCE.md)
+* Added: [`SI_REKS_ENV_STATE`](https://reksstudio.github.io/options/SI_REKS_ENV_STATE.md)
+* Added: [`SI_REKS_REPORT_STATES`](https://reksstudio.github.io/options/SI_REKS_REPORT_STATES.md)
+* Removed: `REKS_DIIS_ACTIVATION`
+* Removed: `REKS_DIIS_CFM_ACTIVATION_GORB`
+* Removed: `REKS_DIIS_GUARD_LANDING_TOLERANCE`
+* Removed: `REKS_DIIS_MON_SUPPRESS_WINDOW`
+* Removed: `REKS_DIIS_MON_VERDICT_RHO`
+* Removed: `REKS_DIIS_MON_VERDICT_STREAK`
+* Removed: `REKS_FON_MICRO_BOUND_MARGIN`
+* Removed: `REKS_GVB_ROBUST_VERDICT`
+* Removed: `SI_REKS_FON_BOUND_MARGIN`
+* Removed: `SI_REKS_PRINT_STATES`
+
 ### Psi4 `e95c2d234`, 2026-10-19
 
-* A two-orbital pair keeps its orbitals in their slots when its FON crosses 1, so the printed n_a can be below 1; only generation-0 geminals wider than two are reordered to descending occupation ([§12](https://reksstudio.github.io/manual/run-control/index.md#fons)).
+* A pair keeps its orbitals in their slots when its FON crosses 1, so the printed n_a can be below 1 ([§11](https://reksstudio.github.io/manual/run-control/index.md#fons)).
 * Performance optimization of SI: catalog reading, FON relaxation, overlap blocks, Davidson multiply; memory optimization of SI.
 
 ### Psi4 `72ce4d58b`, 2026-10-17
@@ -53,30 +83,26 @@ Psi4 `e95c2d234`, 2026-10-19: the commit of every output in the manual. Option n
 * `State summary` lists the three largest weights ≥ 1 % per state, then every further one > 20 %; the overlap pairs under `Adiabatic states` print from level 3 ([SSR state energies](https://reksstudio.github.io/manual/properties/index.md#ssr-energies), [`REKS_REPORT_LEVEL`](https://reksstudio.github.io/options/REKS_REPORT_LEVEL.md)).
 * Davidson: search space min(r, max(40, 16k)), start vectors and preconditioner from the P space, Jacobi–Davidson corrections; with the default counts the shipped catalogs solve the whole space ([SI eigensolver](https://reksstudio.github.io/manual/concepts/index.md#si-solver), [SI Davidson solver](https://reksstudio.github.io/manual/properties/index.md#si-davidson)).
 
-### Psi4 `bd0fb43ef`, 2026-10-15
-
-* Each SI cassette is solved by LAPACK (every root) or by block Davidson (the lowest roots), [`SI_REKS_SOLVER`](https://reksstudio.github.io/options/SI_REKS_SOLVER.md); on a Davidson cassette a count -1 means the 50 lowest roots ([SI eigensolver](https://reksstudio.github.io/manual/concepts/index.md#si-solver), [SI Davidson solver](https://reksstudio.github.io/manual/properties/index.md#si-davidson)).
-* [`SI_REKS_GRAD`](https://reksstudio.github.io/options/SI_REKS_GRAD.md), [`SI_REKS_NAC`](https://reksstudio.github.io/options/SI_REKS_NAC.md), [`SI_REKS_PROPERTY_FOR`](https://reksstudio.github.io/options/SI_REKS_PROPERTY_FOR.md) and [`SI_REKS_STORE_STATES`](https://reksstudio.github.io/options/SI_REKS_STORE_STATES.md) take one entry per SI cassette in the spin order of [`SI_REKS_2SPIN`](https://reksstudio.github.io/options/SI_REKS_2SPIN.md) (spin groups as listed there, cassettes of a group in their [`SI_REKS_CONFIGS`](https://reksstudio.github.io/options/SI_REKS_CONFIGS.md) order); the printed K stays in ascending 2S ([Cassette order](https://reksstudio.github.io/manual/setup/index.md#cassette-order)).
-* The SI-only FONs stay in \[m, 2 − m], m set by the SI FON bound margin ([SI-only FONs](https://reksstudio.github.io/manual/concepts/index.md#si-only-fons), [FON micro-solver](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)).
-* Added: [`SI_REKS_DAVIDSON_R_CONVERGENCE`](https://reksstudio.github.io/options/SI_REKS_DAVIDSON_R_CONVERGENCE.md)
-* Added: [`SI_REKS_FON_BOUND_MARGIN`](https://reksstudio.github.io/manual/run-control/index.md#fon-micro)
-* Added: [`SI_REKS_SOLVER`](https://reksstudio.github.io/options/SI_REKS_SOLVER.md)
-
 Full history: [Changes](https://reksstudio.github.io/docs/changes/index.md).
 
 ## Cite
 
-Cite the papers of each feature used. All entries: [reks-studio.bib](https://reksstudio.github.io/reks-studio.bib.txt); full references: [§19](https://reksstudio.github.io/manual/reference/index.md#references).
+Every calculation: [the REKS Studio papers](https://reksstudio.github.io/papers/index.md). Then the papers of each feature used. All entries: [reks-studio.bib](https://reksstudio.github.io/reks-studio.bib.txt); full references: [§18](https://reksstudio.github.io/manual/reference/index.md#references).
 
 | Feature | When | Cite |
 | - | - | - |
-| Every REKS run | [§1](https://reksstudio.github.io/manual/index.md#overview) | [Filatov and Shaik, Chem. Phys. Lett. 1999, 304, 429](https://reksstudio.github.io/manual/reference/index.md#filatov1999-reks); [Filatov, WIREs Comput. Mol. Sci. 2015, 5, 146](https://reksstudio.github.io/manual/reference/index.md#filatov2015-wires); [Moreira et al., J. Chem. Theory Comput. 2007, 3, 764](https://reksstudio.github.io/manual/reference/index.md#moreira2007-interpolation) (interpolating factor f); [Komarov et al., ChemRxiv 2026](https://reksstudio.github.io/manual/reference/index.md#komarov2026-reks-studio) (catalog generator and engine); [Smith et al., J. Chem. Phys. 2020, 152, 184108](https://reksstudio.github.io/manual/reference/index.md#smith2020-psi4) |
+| Every REKS run | [§1](https://reksstudio.github.io/manual/index.md#overview) | [Filatov and Shaik, Chem. Phys. Lett. 1999, 304, 429](https://reksstudio.github.io/manual/reference/index.md#filatov1999-reks); [Filatov, WIREs Comput. Mol. Sci. 2015, 5, 146](https://reksstudio.github.io/manual/reference/index.md#filatov2015-wires); [Moreira et al., J. Chem. Theory Comput. 2007, 3, 764](https://reksstudio.github.io/manual/reference/index.md#moreira2007-interpolation) (interpolating factor f); [Komarov et al., ChemRxiv 2026](https://reksstudio.github.io/manual/reference/index.md#2026_komarov_automated) (catalog generator and engine); [Komarov et al., ChemRxiv 2026](https://reksstudio.github.io/manual/reference/index.md#2026_komarov_reks-studio) (REKS Studio module of Psi4); [Smith et al., J. Chem. Phys. 2020, 152, 184108](https://reksstudio.github.io/manual/reference/index.md#smith2020-psi4) |
 | DFT functional (Libxc) | [§1](https://reksstudio.github.io/manual/index.md#overview): a functional with an `XC evaluation` line, not psi4.energy("scf") | [Lehtola et al., SoftwareX 2018, 7, 1](https://reksstudio.github.io/manual/reference/index.md#lehtola2018-libxc) |
 | BH\&HLYP functional | [§1](https://reksstudio.github.io/manual/index.md#overview): psi4.energy("bhhlyp") | [Becke, J. Chem. Phys. 1993, 98, 1372](https://reksstudio.github.io/manual/reference/index.md#becke1993-half-and-half) (half-and-half mixing; the reference Libxc gives for HYB_GGA_XC_BHANDHLYP); [Becke, Phys. Rev. A 1988, 38, 3098](https://reksstudio.github.io/manual/reference/index.md#becke1988-b88) (B88 exchange); [Lee et al., Phys. Rev. B 1988, 37, 785](https://reksstudio.github.io/manual/reference/index.md#lee1988-lyp) (LYP correlation) |
+| M08-SO functional | psi4.energy("m08-so") | [Zhao and Truhlar, J. Chem. Theory Comput. 2008, 4, 1849](https://reksstudio.github.io/manual/reference/index.md#zhao2008-m08) |
+| ωB97X functional | psi4.energy("wb97x") | [Chai and Head-Gordon, J. Chem. Phys. 2008, 128, 084106](https://reksstudio.github.io/manual/reference/index.md#chai2008-wb97x) |
+| Correlation-consistent basis sets | cc-pVXZ, aug-cc-pVXZ | [Dunning, J. Chem. Phys. 1989, 90, 1007](https://reksstudio.github.io/manual/reference/index.md#dunning1989-cc) (cc-pVXZ, H, B–Ne); [Kendall et al., J. Chem. Phys. 1992, 96, 6796](https://reksstudio.github.io/manual/reference/index.md#kendall1992-aug-cc) (diffuse functions, aug-); [Woon and Dunning, J. Chem. Phys. 1993, 98, 1358](https://reksstudio.github.io/manual/reference/index.md#woon1993-cc-al-ar) (Al–Ar) |
+| Density fitting of J and K | integrals fitted in a JKFIT basis | [Weigend, Phys. Chem. Chem. Phys. 2002, 4, 4285](https://reksstudio.github.io/manual/reference/index.md#weigend2002-jkfit) (JKFIT auxiliary basis sets) |
+| SG-1 grid | grid named SG1 in the input | [Gill et al., Chem. Phys. Lett. 1993, 209, 506](https://reksstudio.github.io/manual/reference/index.md#gill1993-sg1) |
 | SA-REKS ensemble | [SA-REKS ensemble and weights](https://reksstudio.github.io/manual/concepts/index.md#sa-ensemble) | [Gross et al., Phys. Rev. A 1988, 37, 2805](https://reksstudio.github.io/manual/reference/index.md#gross1988-variational); [Gross et al., Phys. Rev. A 1988, 37, 2809](https://reksstudio.github.io/manual/reference/index.md#gross1988-ensemble-dft); [Theophilou, J. Phys. C: Solid State Phys. 1979, 12, 5419](https://reksstudio.github.io/manual/reference/index.md#theophilou1979-excited); [Filatov, Top. Curr. Chem. 2016, 368, 97](https://reksstudio.github.io/manual/reference/index.md#filatov2016-sa-reks) |
 | SA pool with more than one excited configuration | [SA pool](https://reksstudio.github.io/manual/setup/index.md#sa-pool) | [Filatov et al., J. Chem. Phys. 2015, 142, 184104](https://reksstudio.github.io/manual/reference/index.md#filatov2015-si-sa-reks) |
 | REKS(4,4) | [Active space](https://reksstudio.github.io/manual/setup/index.md#active-space): four active orbitals | [Filatov et al., Phys. Chem. Chem. Phys. 2016, 18, 21040](https://reksstudio.github.io/manual/reference/index.md#filatov2016-gvb-ansatz); [Filatov et al., J. Chem. Phys. 2016, 145, 244104](https://reksstudio.github.io/manual/reference/index.md#filatov2016-reks44) |
-| (6,6) active space, or SI on a sector 2S > 0 | [Active space](https://reksstudio.github.io/manual/setup/index.md#active-space), [§9](https://reksstudio.github.io/manual/setup/index.md#spin-manifolds) | [Filatov et al., Phys. Chem. Chem. Phys. 2016, 18, 21040](https://reksstudio.github.io/manual/reference/index.md#filatov2016-gvb-ansatz) (REKS(4,4) form generalized); [Filatov et al., J. Chem. Phys. 2016, 145, 244104](https://reksstudio.github.io/manual/reference/index.md#filatov2016-reks44) (REKS(4,4) form generalized); [Komarov et al., ChemRxiv 2026](https://reksstudio.github.io/manual/reference/index.md#komarov2026-reks-studio) (primary source) |
+| (6,6) active space, or SI on a sector 2S > 0 | [Active space](https://reksstudio.github.io/manual/setup/index.md#active-space), [§8](https://reksstudio.github.io/manual/setup/index.md#spin-manifolds) | [Filatov et al., Phys. Chem. Chem. Phys. 2016, 18, 21040](https://reksstudio.github.io/manual/reference/index.md#filatov2016-gvb-ansatz) (REKS(4,4) form generalized); [Filatov et al., J. Chem. Phys. 2016, 145, 244104](https://reksstudio.github.io/manual/reference/index.md#filatov2016-reks44) (REKS(4,4) form generalized); [Komarov et al., ChemRxiv 2026](https://reksstudio.github.io/manual/reference/index.md#2026_komarov_automated) (primary source) |
 | SSR (SI-SA-REKS) | [SI cassette](https://reksstudio.github.io/manual/concepts/index.md#si-cassette) | [Filatov et al., J. Chem. Phys. 2015, 142, 184104](https://reksstudio.github.io/manual/reference/index.md#filatov2015-si-sa-reks); [Filatov, J. Chem. Theory Comput. 2013, 9, 4526](https://reksstudio.github.io/manual/reference/index.md#filatov2013-ci-geometries); [Huix-Rotllant et al., J. Chem. Theory Comput. 2013, 9, 3917](https://reksstudio.github.io/manual/reference/index.md#huix-rotllant2013-retinal) |
 | SSR with four or more active orbitals | [SI cassette](https://reksstudio.github.io/manual/concepts/index.md#si-cassette), [Active space](https://reksstudio.github.io/manual/setup/index.md#active-space) | [Filatov et al., J. Chem. Phys. 2017, 147, 064104](https://reksstudio.github.io/manual/reference/index.md#filatov2017-extended-space) |
 | Coupling damping | [Coupling damping below 100 % exact exchange](https://reksstudio.github.io/manual/concepts/index.md#coupling-damping) | [Filatov et al., J. Chem. Phys. 2017, 147, 064104](https://reksstudio.github.io/manual/reference/index.md#filatov2017-extended-space) (Eq. (B50)); [Grimme and Waletzke, J. Chem. Phys. 1999, 111, 5645](https://reksstudio.github.io/manual/reference/index.md#grimme1999-dft-mrci) (constants; one set for all spins) |
@@ -109,7 +135,7 @@ Name the method SSR (SI-SA-REKS, [§1](https://reksstudio.github.io/manual/index
 Report:
 
 * the printed blocks `==> REKS Studio setup <==`, `=> SA pool <=`, `=> Pairing schemes (geminal orbitals) <=`, `=> SI pools <=`, `==> State interaction: setup over the union of the SI cassettes <==`, which hold these names and weights;
-* every REKS option set to a value other than its default (column Default of [§18](https://reksstudio.github.io/manual/reference/index.md#option-table)), and always [`SA_REKS_WEIGHTS`](https://reksstudio.github.io/options/SA_REKS_WEIGHTS.md), [`SI_REKS_OVERLAP_CUTOFF`](https://reksstudio.github.io/options/SI_REKS_OVERLAP_CUTOFF.md), [`REKS_CPREKS_CONV`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md), [`GUESS_ACTIVE_WINDOW`](https://reksstudio.github.io/options/GUESS_ACTIVE_WINDOW.md), [`REKS_<L>_FON`](https://reksstudio.github.io/options/REKS_N_FON.md), [`REKS_GEMINAL_WIDTHS`](https://reksstudio.github.io/options/REKS_GEMINAL_WIDTHS.md);
+* every REKS option set to a value other than its default (column Default of [§17](https://reksstudio.github.io/manual/reference/index.md#option-table)), and always [`SA_REKS_WEIGHTS`](https://reksstudio.github.io/options/SA_REKS_WEIGHTS.md), [`SI_REKS_OVERLAP_CUTOFF`](https://reksstudio.github.io/options/SI_REKS_OVERLAP_CUTOFF.md), [`REKS_CPREKS_CONV`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md), [`GUESS_ACTIVE_WINDOW`](https://reksstudio.github.io/options/GUESS_ACTIVE_WINDOW.md), [`REKS_<L>_FON`](https://reksstudio.github.io/options/REKS_N_FON.md);
 * the Psi4 options [`basis`](https://psicode.org/psi4manual/master/autodir_options_c/scf__basis.html), [`puream`](https://psicode.org/psi4manual/master/autodir_options_c/globals__puream.html), [`dft_spherical_points`](https://psicode.org/psi4manual/master/autodir_options_c/scf__dft_spherical_points.html), [`dft_radial_points`](https://psicode.org/psi4manual/master/autodir_options_c/scf__dft_radial_points.html), [`scf_type`](https://psicode.org/psi4manual/master/autodir_options_c/globals__scf_type.html), [`df_basis_scf`](https://psicode.org/psi4manual/master/autodir_options_c/scf__df_basis_scf.html), [`e_convergence`](https://psicode.org/psi4manual/master/autodir_options_c/scf__e_convergence.html), [`d_convergence`](https://psicode.org/psi4manual/master/autodir_options_c/scf__d_convergence.html);
 * the full input file (the whole options block and the geometry) in the SI; it also covers Psi4 options outside the list above
 * the functional name with its dispersion suffix, e.g. `bhhlyp-d3bj`
@@ -128,7 +154,7 @@ LGPL-3.0, as Psi4: [COPYING.LESSER](https://github.com/ConstLike/psi4/blob/kk/re
 
 ## Manual
 
-[Tasks](https://reksstudio.github.io/manual/index.md#tasks): which input and which output for a task. [§18](https://reksstudio.github.io/manual/reference/index.md#option-table): every option.
+[Tasks](https://reksstudio.github.io/manual/index.md#tasks): which input and which output for a task. [§17](https://reksstudio.github.io/manual/reference/index.md#option-table): every option.
 
 ## Linked files
 
@@ -379,12 +405,20 @@ LGPL-3.0, as Psi4: [COPYING.LESSER](https://github.com/ConstLike/psi4/blob/kk/re
   doi = {10.1021/jacs.5b12532}
 }
 
-@article{komarov2026-reks-studio,
+@article{2026_komarov_automated,
   author = {Komarov, K. and Filatov, M. and Min, S. K.},
   title = {{Automated Symbolic Derivation Enables Scalable Ensemble DFT for Strongly Correlated Molecules and Materials}},
   journal = {ChemRxiv},
   year = {2026},
-  doi = {10.26434/chemrxiv.15008475/v1}
+  doi = {10.26434/chemrxiv.15008475/v2}
+}
+
+@article{2026_komarov_reks-studio,
+  author = {Komarov, K. and Filatov, M. and Min, S. K.},
+  title = {{REKS Studio: A Unified Framework for Ground and Excited States of Strongly Correlated Systems Enabled by Automated Symbolic Derivation of Ensemble DFT (REKS/SSR) Methods}},
+  journal = {ChemRxiv},
+  year = {2026},
+  doi = {10.26434/chemrxiv.15013232/v1}
 }
 
 @article{becke1993-half-and-half,
@@ -415,6 +449,106 @@ LGPL-3.0, as Psi4: [COPYING.LESSER](https://github.com/ConstLike/psi4/blob/kk/re
   volume = {37},
   pages = {785–789},
   doi = {10.1103/PhysRevB.37.785}
+}
+
+@article{zhao2008-m08,
+  author = {Zhao, Y. and Truhlar, D. G.},
+  title = {{Exploring the limit of accuracy of the global hybrid meta density functional for main-group thermochemistry, kinetics, and noncovalent interactions}},
+  journal = {J. Chem. Theory Comput.},
+  year = {2008},
+  volume = {4},
+  pages = {1849–1868},
+  doi = {10.1021/ct800246v}
+}
+
+@article{chai2008-wb97x,
+  author = {Chai, J.-D. and Head-Gordon, M.},
+  title = {{Systematic optimization of long-range corrected hybrid density functionals}},
+  journal = {J. Chem. Phys.},
+  year = {2008},
+  volume = {128},
+  pages = {084106},
+  doi = {10.1063/1.2834918}
+}
+
+@article{dunning1989-cc,
+  author = {Dunning, T. H., Jr.},
+  title = {{Gaussian basis sets for use in correlated molecular calculations. I. The atoms boron through neon and hydrogen}},
+  journal = {J. Chem. Phys.},
+  year = {1989},
+  volume = {90},
+  pages = {1007–1023},
+  doi = {10.1063/1.456153}
+}
+
+@article{kendall1992-aug-cc,
+  author = {Kendall, R. A. and Dunning, T. H., Jr. and Harrison, R. J.},
+  title = {{Electron affinities of the first-row atoms revisited. Systematic basis sets and wave functions}},
+  journal = {J. Chem. Phys.},
+  year = {1992},
+  volume = {96},
+  pages = {6796–6806},
+  doi = {10.1063/1.462569}
+}
+
+@article{woon1993-cc-al-ar,
+  author = {Woon, D. E. and Dunning, T. H., Jr.},
+  title = {{Gaussian basis sets for use in correlated molecular calculations. III. The atoms aluminum through argon}},
+  journal = {J. Chem. Phys.},
+  year = {1993},
+  volume = {98},
+  pages = {1358–1371},
+  doi = {10.1063/1.464303}
+}
+
+@article{weigend2002-jkfit,
+  author = {Weigend, F.},
+  title = {{A fully direct RI-HF algorithm: Implementation, optimised auxiliary basis sets, demonstration of accuracy and efficiency}},
+  journal = {Phys. Chem. Chem. Phys.},
+  year = {2002},
+  volume = {4},
+  pages = {4285–4291},
+  doi = {10.1039/b204199p}
+}
+
+@article{gill1993-sg1,
+  author = {Gill, P. M. W. and Johnson, B. G. and Pople, J. A.},
+  title = {{A standard grid for density functional calculations}},
+  journal = {Chem. Phys. Lett.},
+  year = {1993},
+  volume = {209},
+  pages = {506–512},
+  doi = {10.1016/0009-2614(93)80125-9}
+}
+
+@article{loos2020-quest3,
+  author = {Loos, P.-F. and Lipparini, F. and Boggio-Pasqua, M. and Scemama, A. and Jacquemin, D.},
+  title = {{A mountaineering strategy to excited states: Highly accurate energies and benchmarks for medium sized molecules}},
+  journal = {J. Chem. Theory Comput.},
+  year = {2020},
+  volume = {16},
+  pages = {1711–1741},
+  doi = {10.1021/acs.jctc.9b01216}
+}
+
+@article{loos2021-quest6,
+  author = {Loos, P.-F. and Comin, M. and Blase, X. and Jacquemin, D.},
+  title = {{Reference energies for intramolecular charge-transfer excitations}},
+  journal = {J. Chem. Theory Comput.},
+  year = {2021},
+  volume = {17},
+  pages = {3666–3686},
+  doi = {10.1021/acs.jctc.1c00226}
+}
+
+@article{loos2021-quest7,
+  author = {Loos, P.-F. and Jacquemin, D.},
+  title = {{A mountaineering strategy to excited states: Highly accurate energies and benchmarks for bicyclic systems}},
+  journal = {J. Phys. Chem. A},
+  year = {2021},
+  volume = {125},
+  pages = {10174–10188},
+  doi = {10.1021/acs.jpca.1c08524}
 }
 
 @book{huber1979-diatomic,
@@ -505,14 +639,14 @@ LGPL-3.0, as Psi4: [COPYING.LESSER](https://github.com/ConstLike/psi4/blob/kk/re
   doi = {10.1063/1.4998614}
 }
 
-@article{hieulle2021-nanostar,
-  author = {Hieulle, J. and Castro, S. and Friedrich, N. and Vegliante, A. and Romero Lara, F. and Sanz, S. and Rey, D. and Corso, M. and Frederiksen, T. and Pascual, J. I. and Peña, D.},
-  title = {{On-surface synthesis and collective spin excitations of a triangulene-based nanostar}},
-  journal = {Angew. Chem. Int. Ed.},
-  year = {2021},
-  volume = {60},
-  pages = {25224–25229},
-  doi = {10.1002/anie.202108301}
+@article{babb2019-dicarbon,
+  author = {Babb, J. F. and Smyth, R. T. and McLaughlin, B. M.},
+  title = {{Dicarbon formation in collisions of two carbon atoms}},
+  journal = {Astrophys. J.},
+  year = {2019},
+  volume = {876},
+  pages = {38},
+  doi = {10.3847/1538-4357/ab1088}
 }
 
 @article{song2024-butterfly,
@@ -725,33 +859,13 @@ LGPL-3.0, as Psi4: [COPYING.LESSER](https://github.com/ConstLike/psi4/blob/kk/re
   doi = {10.1021/acs.jpca.3c07647}
 }
 
-@book{nocedal2006-numerical-optimization,
-  author = {Nocedal, J. and Wright, S. J.},
-  title = {{Numerical Optimization}},
-  edition = {2nd},
-  publisher = {Springer: New York},
-  year = {2006},
-  isbn = {978-0-387-30303-1}
-}
-
-@article{baker1986-eigenvector-following,
-  author = {Baker, J.},
-  title = {{An algorithm for the location of transition states}},
-  journal = {J. Comput. Chem.},
-  year = {1986},
-  volume = {7},
-  pages = {385–395},
-  doi = {10.1002/jcc.540070402}
-}
-
-@article{cerjan1981-transition-states,
-  author = {Cerjan, C. J. and Miller, W. H.},
-  title = {{On finding transition states}},
-  journal = {J. Chem. Phys.},
-  year = {1981},
-  volume = {75},
-  pages = {2800–2806},
-  doi = {10.1063/1.442352}
+@book{conn2000-trust-region,
+  author = {Conn, A. R. and Gould, N. I. M. and Toint, P. L.},
+  title = {{Trust-Region Methods}},
+  publisher = {SIAM: Philadelphia},
+  year = {2000},
+  doi = {10.1137/1.9780898719857},
+  isbn = {978-0-89871-460-9}
 }
 
 @article{helmich-paris2021-trah-scf,

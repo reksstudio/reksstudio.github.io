@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/learn/branch/environment/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -82,7 +82,7 @@ External fields, dispersion, integral engines, ghost atoms, fragments and the fi
 
 * **Orbitals:** orbitals will be shown
 
-* **Check:** the fragment blocks of the cassette are printed ([Fragment charge-transfer descriptors](https://reksstudio.github.io/learn/reference/properties/index.md#fragment-ct), [Fragment couplings (FCD, FED, FSD)](https://reksstudio.github.io/learn/reference/properties/index.md#fragment-couplings))
+* **Check:** the fragment couplings of the cassette are printed ([Fragment couplings (FCD, FED, FSD)](https://reksstudio.github.io/learn/reference/properties/index.md#fragment-couplings)); with `EXCITON` in [`si_reks_analysis`](https://reksstudio.github.io/learn/reference/options/index.md#row-si_reks_analysis) also the charge-transfer descriptors ([Fragment charge-transfer descriptors](https://reksstudio.github.io/learn/reference/properties/index.md#fragment-ct))
 
 ### Molden, cube and wavefunction files {#case-env-files}
 

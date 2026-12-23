@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/manual/properties/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -10,9 +10,9 @@ Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksst
 
 # Output and properties
 
-Chapters 15–16 of the REKS Studio user manual
+Chapters 14–15 of the REKS Studio user manual
 
-## 15. Reading the Output {#reading-output}
+## 14. Reading the Output {#reading-output}
 
 ### Print order {#print-order}
 
@@ -26,6 +26,7 @@ Blocks of a `gradient()` run with every block on, at `REKS_REPORT_LEVEL` 2; an `
 | `=> SA pool <=` | [`SA_REKS_CONFIGS`](https://reksstudio.github.io/options/SA_REKS_CONFIGS.md) |
 | `=> SI pools <=` | [`SI_REKS_CONFIGS`](https://reksstudio.github.io/options/SI_REKS_CONFIGS.md) |
 | `=> State analysis [PROPERTIES] <=` | [`SI_REKS_ANALYSIS`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS.md) |
+| `=> Molden files [MOLDEN_WRITE, REKS_MOLDEN_FOR] <=` | [`REKS_MOLDEN_FOR`](https://reksstudio.github.io/options/REKS_MOLDEN_FOR.md) |
 | `=> Gradient request <=` | [`SI_REKS_GRAD`](https://reksstudio.github.io/options/SI_REKS_GRAD.md) |
 | `==> Pre-Iterations <==` | [Restart mechanism](https://reksstudio.github.io/manual/run-control/index.md#restart) |
 | `==> Iterations <==` | [The three engines](https://reksstudio.github.io/manual/run-control/index.md#engines) |
@@ -61,6 +62,7 @@ Blocks of a `gradient()` run with every block on, at `REKS_REPORT_LEVEL` 2; an `
 | `=> Alternative configuration lists <=` | [`SI_REKS_CONFIGS`](https://reksstudio.github.io/options/SI_REKS_CONFIGS.md) |
 | `==> Spin-state energetics <==` | [Spin-state gaps and Heisenberg J](#spin-state-energetics) |
 | `==> Coupled-perturbed REKS (CP-REKS, Z-vector) solver <==` | [`REKS_CPREKS_CONV`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md) |
+| `==> CP-REKS: SCF convergence error of the target energies <==` | [`REKS_CPREKS_CONV`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md) |
 | `==> Relaxed properties [SI_REKS_PROPERTY_FOR], cassette 0 <==` | [Relaxed dipole, quadrupole and atomic charges](#relaxed-properties) |
 | `=> Dipole moment (relaxed density matrix P^r), cassette 0 <=` | [Relaxed dipole, quadrupole and atomic charges](#relaxed-properties) |
 | `=> Quadrupole moment (relaxed density matrix P^r), cassette 0 <=` | [Relaxed dipole, quadrupole and atomic charges](#relaxed-properties) |
@@ -122,41 +124,69 @@ Default: `2`
 
 * Selects which REKS blocks appear: the numbers of the run are printed at level 2; levels 3–5 add counters, solver traces and intermediate matrices.
 
+#### `REKS_MOLDEN_FOR` {#reks_molden_for}
+
+Molden file families written with `MOLDEN_WRITE` besides the SA-REKS orbitals: natural, transition, difference, Dyson orbitals.
+
+Type: array
+
+Default: `NO`
+
+```python
+"reks_molden_for": ["NO", "NTO"],
+```
+
+```log
+=> Molden files [MOLDEN_WRITE, REKS_MOLDEN_FOR] <=
+
+   MOLDEN_WRITE            SA-REKS orbitals, <stem>.molden; every file below needs it
+   NO                      natural orbitals of the stored states, <stem>.no.<state>_cassette<e>.molden
+   N̶T̶O̶                     natural transition orbitals of the stored state pairs, <stem>.nto.<I>-<J>_cassette<e>.molden
+   N̶D̶O̶                     natural difference orbitals of the stored state pairs, <stem>.ndo.<I>-<J>_cassette<e>.molden
+   D̶Y̶S̶O̶N̶                   Dyson orbitals of the EKT states, <stem>.dyson.<state>.molden
+```
+
+* Families `NO`, `NTO`, `NDO`, `DYSON` as in [Files](#files); `ALL`: every one; `[]`: none.
+* Number of files: `NO` one per stored state, `NTO` and `NDO` one per pair of stored states of a cassette (16 states: 120 pairs), limited by [`SI_REKS_STORE_STATES`](https://reksstudio.github.io/options/SI_REKS_STORE_STATES.md); `DYSON` one per state with EKT, e.g. `<prefix>.dyson.S1_cassette0.molden`.
+* A family is written when its data are computed: `NO` needs `NO_OCCUPATIONS`, `NTO` the block `NTO`, `NDO` the block `EXCITON` of `SI_REKS_ANALYSIS`, `DYSON` needs `REKS_EKT`; `NO`, `NTO`, `NDO` also a stored state ([`SI_REKS_STORE_STATES`](https://reksstudio.github.io/options/SI_REKS_STORE_STATES.md)). The option computes nothing itself; a family without data is named in the summary: `REKS_MOLDEN_FOR NTO: not written; requires …`.
+* Given in the input without `MOLDEN_WRITE`, it switches `MOLDEN_WRITE` on; `MOLDEN_WRITE` false in the input writes no file.
+
 Blocks added at each level; each level prints everything of the levels below. Output lines: one `gradient()` run of H₄ REKS(4,4) with two cassettes, NAC, relaxed properties, EKT and Molden files.
 
 | Level | Adds | Lines |
 | - | - | - |
-| 1 | `Pre-Iterations` with the `REKS orbitals` line; `Iterations` and the convergence line; `Post-Iterations` (grid electrons, final energy); `Energetics`; `Summary` / `Summary of the energy phase` (`MOLDEN_WRITE`); `Returned gradient` with Psi4's `-Total Gradient` | 670 |
-| 2 (default) | Banner; `REKS Studio setup` with `Pairing schemes`, `SA pool`, `SI pools`, `State analysis`, `Gradient request`; `REKS Geminal Delocalization` ([`REKS_GEMINAL_DELOC`](https://reksstudio.github.io/options/REKS_GEMINAL_DELOC.md)); orbital energies with the FONs in `Post-Iterations`; `SA-REKS energy decomposition`; SI setup, `FON optimization after the SCF`, `SI Davidson solver` (Davidson cassettes, [SI Davidson solver](#si-davidson)), per cassette `SI Hamiltonian`, `Adiabatic states` and the property blocks; `State summary`; `Spin-state energetics`; CP-REKS solver (Psi4 `PRINT` ≥ 1); `Relaxed properties`; EKT; gradient targets, `Gradient of …`, `NAC …`, CI topography | 2144 |
-| 3 | `XC evaluation … per string … per key` in the setup; Hamiltonian counters (`coupled`/`zero`, `Terms`, `Reuse`, overlap terms) and the `Off-diagonal channel` table; under `Adiabatic states` the overlap S_ij / sqrt(S_ii S_jj) of configuration pairs listed in one row; EKT `dropped eigenvalues` and the Dyson MO matrix; `[REKS-GRAD]` `C_eff` per microstate and Psi4 per-channel gradient terms; `==> References <==` | 2549 |
-| 4–5 | 4: `REKS Memory Footprint`, `Run diagnostics`, per-iteration solver traces (`[GVB-FON]`, `[ORB-DIIS]`, `[TRAH]`, `[LEVEL_SHIFT]`, …), `CP-REKS Z-Vector Profile`; per cassette `Microstate energies (sorted by energy)`, `Fractional Occupation Numbers (active orbitals)`, `Lagrangian eps_pq and ERI (pq\|st)`, `Pre-diagonalization SI Hamiltonian` and `SI Overlap S` in blocks of 18 columns (up to 8 active orbitals); the Davidson trace ([SI Davidson solver](#si-davidson)). 5: per SCF iteration the active orbitals, Fock asymmetry, orbital update, coupling Fock matrix, SA energy, weighting factors C<sub>L</sub> and the microstate energies | 4125; 8183 |
+| 1 | `Pre-Iterations`, `Iterations`, `Post-Iterations` (final energy), `Energetics`; the summary of files (`MOLDEN_WRITE`); `CP-REKS: SCF convergence error …`; `Returned gradient` | 334 |
+| 2 (default) | Every other block of [Print order](#print-order) (the CP-REKS solver at Psi4 `PRINT` ≥ 1); `REKS Geminal Delocalization` ([`REKS_GEMINAL_DELOC`](https://reksstudio.github.io/options/REKS_GEMINAL_DELOC.md)); orbital energies with the FONs in `Post-Iterations` | 1008 |
+| 3 | `XC evaluation … per string … per key` in the setup; `FONs per family`; Hamiltonian counters (`coupled`/`zero`, `Terms`, `Reuse`) and the `Off-diagonal channel` table; under `Adiabatic states` the overlap S_ij / sqrt(S_ii S_jj) of configuration pairs listed in one row; EKT `dropped eigenvalues` and the Dyson MO matrix; `[REKS-GRAD]` `C_eff` per microstate and Psi4 per-channel gradient terms; `==> References <==` | 1352 |
+| 4–5 | 4: `REKS Memory Footprint`, `Run diagnostics`, per-iteration solver traces (`[GVB-FON]`, `[ORB-DIIS]`, `[TRAH]`, `[LEVEL_SHIFT]`, …), `CP-REKS Z-Vector Profile`; the SI matrices and the `Consistency` line ([SI Hamiltonian and overlap](#si-matrices)), `Microstate energies (sorted by energy)`, `Fractional Occupation Numbers (active orbitals)`, `Lagrangian eps_pq and ERI (pq\|st)`; the Davidson trace ([SI Davidson solver](#si-davidson)). 5: matrices and microstate energies of every SCF iteration | 2645; 5303 |
 
-From level 3 the configuration-axis arrays `SSR COEFFICIENTS K=e`, `SSR HAMILTONIAN K=e`, `SSR OVERLAP SPARSE K=e` and `SSR 1-RDM DIABATIC SPARSE K=e` are stored (the Hamiltonian and overlap up to 8 active orbitals); level 4 prints the Hamiltonian and overlap. Levels 4–5 grow with the active space and the cassette dimension.
+Level 3 also stores the arrays over the configurations: coefficients ([SSR eigenvectors and Chirgwin–Coulson weights](#ssr-composition)), Hamiltonian and overlap ([SI Hamiltonian and overlap](#si-matrices)), 1-RDMs ([Active one-particle density matrices](#active-rdm)). Levels 4–5 grow with the active space and the cassette dimension.
 
 ### Variable names {#variable-names}
 
 All variables are set on the wavefunction and copied to the global (core) variables at the end of `energy()` and `gradient()`.
 
-| Pattern | Holds |
-| - | - |
-| `<base> K=<e>` | per-cassette SI arrays; for cassette 0 most of them also under the bare `<base>` |
-| `REKS SECTOR <s> <base> K=<e>` | a cassette in run sector s ≥ 1; a leading `REKS `of the base is dropped (`REKS SECTOR 1 SSR ENERGIES K=1`, `REKS SECTOR 1 C PATH B K=1`) |
-| `SSR ROOT <r> … CASSETTE <e>` | response, gradient and relaxed arrays of root r; never sector-prefixed |
-| `SSR EKT … ROOT <r> CASSETTE <e>`, `SSR DYSON ORBITALS … ROOT <r> CASSETTE <e>` | EKT arrays; never sector-prefixed |
-| `SSR NAC [MODEL\|RESIDUAL] <I> <J> CASSETTE <e>`, `SSR CI … <I> <J> CASSETTE <e>` | NAC and CI arrays; never sector-prefixed |
-| `SSR … K=<e>` (scalars) | never sector-prefixed |
+| Pattern | Holds | Example |
+| - | - | - |
+| `SA-REKS …`, `REKS …` | the SA ensemble and the run | `SA-REKS WEIGHTS` |
+| `SSR … (IN CASSETTE <e>)` | all states or pairs of cassette e | `SSR TOTAL ENERGIES (IN CASSETTE 1)` |
+| `SSR ROOT <n> (IN CASSETTE <e>) …` | state n of cassette e, n from 0 | `SSR ROOT 1 (IN CASSETTE 0) TOTAL GRADIENT` |
+| `SSR ROOT <I> (IN CASSETTE <e>) -> ROOT <J> (IN CASSETTE <e>) …` | a pair of states | `SSR ROOT 0 -> ROOT 1 NONADIABATIC COUPLING` |
+| `… (IN SPIN SECTOR <2S>)` | FONs and ensemble EKT of manifold 2S | `SA-REKS FON (IN SPIN SECTOR 0)` |
+
+The cassette index e counts from 0 in ascending 2S ([Cassette order](https://reksstudio.github.io/manual/setup/index.md#cassette-order)). For cassette 0 the names exist also without `(IN CASSETTE 0)`, for the lowest manifold without the spin sector. Orbitals, AO matrices and arrays over the configurations have the full name only; the entries below write it out for them and give the short name for the rest.
 
 ### Files {#files}
 
 | File | Content |
 | - | - |
 | `<prefix>.molden` | SA-REKS orbitals; `Occup` of the active MOs = FONs of set n |
-| `<prefix>.no.<label>_cassette<e>.molden` | natural orbitals of a state |
-| `<prefix>.dyson.<label>_cassette<e>.molden` | Dyson orbitals of a state |
-| `<prefix>.nto.<label I>-<label J>_cassette<e>.molden` | natural transition orbitals of a pair |
-| `<prefix>.ndo.<label I>-<label J>_cassette<e>.molden` | natural difference orbitals of a pair |
+| `<prefix>.no.<label>_cassette<e>.molden` | natural orbitals of a state (`NO`) |
+| `<prefix>.nto.<label I>-<label J>_cassette<e>.molden` | natural transition orbitals of a pair (`NTO`) |
+| `<prefix>.ndo.<label I>-<label J>_cassette<e>.molden` | natural difference orbitals of a pair (`NDO`) |
+| `<prefix>.dyson.<label>_cassette<e>.molden` | Dyson orbitals of a state (`DYSON`) |
 
-State labels such as `S1`, `T2`; `<prefix>` = `WRITER_FILE_LABEL` when set, else the output file name without extension followed by `.<molecule name>` for a named molecule. With `MOLDEN_WRITE` the run ends with a summary of the files written (`Summary` in `energy()`, `Summary of the energy phase` in `gradient()`, at every report level):
+`MOLDEN_WRITE` true writes the first two families; [`REKS_MOLDEN_FOR`](https://reksstudio.github.io/options/REKS_MOLDEN_FOR.md) names the families to write. State labels such as `S1`, `T2`; `<prefix>` = `WRITER_FILE_LABEL` when set, else the output file name without extension followed by `.<molecule name>` for a named molecule. With `MOLDEN_WRITE` the run ends with a summary of the files written (`Summary` in `energy()`, `Summary of the energy phase` in `gradient()`, at every report level):
 
 ```log
 ==> Summary of the energy phase <==
@@ -164,26 +194,27 @@ State labels such as `S1`, `T2`; `<prefix>` = `WRITER_FILE_LABEL` when set, else
     Files: Molden, directory .:
       SA-REKS orbitals; Occup of the active MOs = FONs of set n, not natural occupations
         test_reks44_all.reks44.molden
+      REKS_MOLDEN_FOR NO: not written; requires SI_REKS_ANALYSIS NO_OCCUPATIONS and SI_REKS_STORE_STATES > 0
+      REKS_MOLDEN_FOR NTO: not written; requires SI_REKS_ANALYSIS NTO and SI_REKS_STORE_STATES >= 2
+      REKS_MOLDEN_FOR NDO: not written; requires SI_REKS_ANALYSIS EXCITON and SI_REKS_STORE_STATES >= 2
       Dyson orbitals
         test_reks44_all.reks44.dyson.S1_cassette0.molden
         test_reks44_all.reks44.dyson.S2_cassette0.molden
-      Natural orbitals, NTO, NDO of the SI states: not written; require SI_REKS_STORE_STATES > 0
-      and SI_REKS_ANALYSIS NO_OCCUPATIONS / NTO / EXCITON
 ```
 
-## 16. Properties {#properties}
+## 15. Properties {#properties}
 
 Unrelaxed properties (`SI_REKS_ANALYSIS`) use the densities ρ<sup>(IJ)</sup> = ⟨I|Ê<sub>pq</sub>|J⟩ of the SSR states in the SA-REKS orbitals; relaxed properties use the relaxed density P<sup>r</sup> of the states named in `SI_REKS_PROPERTY_FOR` ([Unrelaxed and relaxed densities](https://reksstudio.github.io/manual/concepts/index.md#densities)). ρ<sup>(IJ)</sup> is spin-summed and active (MO coefficients C<sub>a</sub>); core density D<sup>c</sup>.
 
 ### Rules for all entries {#rules-for-all-entries}
 
 * Tables are printed at `REKS_REPORT_LEVEL` ≥ 2 unless an entry states otherwise.
-* A switch named as an `SI_REKS_ANALYSIS` block is on by default ([`SI_REKS_ANALYSIS`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS.md)). "SI present" = at least one SI cassette with configurations, the default when `SI_REKS_CONFIGS` is absent; an all-empty `SI_REKS_CONFIGS` turns it off.
-* Transition quantities are computed for pairs I \< J within one cassette and printed when at least 2 states are printed; per-state and pair tables are bounded by `SI_REKS_PRINT_STATES`.
-* The per-state and per-pair `SSR … K=e` arrays exist only for the states stored by `SI_REKS_STORE_STATES`; `SSR ENERGIES K=e` holds every physical root (on the Davidson path the computed roots, [SI eigensolver](https://reksstudio.github.io/manual/concepts/index.md#si-solver)), and the `SSR ROOT r … CASSETTE e`, `SSR NAC …`, `SSR CI …` and EKT arrays are stored whenever their block runs.
+* A block with default "off" is computed when `SI_REKS_ANALYSIS` names it ([`SI_REKS_ANALYSIS`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS.md)). "SI present" = at least one SI cassette with configurations, the default when `SI_REKS_CONFIGS` is absent; an all-empty `SI_REKS_CONFIGS` turns it off.
+* Transition quantities are computed for pairs I \< J within one cassette and printed when at least 2 states are printed; per-state and pair tables are bounded by `SI_REKS_REPORT_STATES`.
+* Variables of the `SI_REKS_ANALYSIS` blocks exist only for the states stored by `SI_REKS_STORE_STATES`; `SSR TOTAL ENERGIES (IN CASSETTE e)` holds every physical root (on the Davidson path the computed roots, [SI eigensolver](https://reksstudio.github.io/manual/concepts/index.md#si-solver)); gradients, couplings, relaxed properties and EKT are stored whenever their block runs.
 * The `=>` sub-block headers of a cassette carry `, cassette e`; with a single SI cassette that suffix is absent. The `==>` headers (`State interaction: cassette e`, `Relaxed properties`, EKT of the states, `Gradient of`, `NAC`, CI topography) always name the cassette.
 * A property header names in brackets the switches of its block: the `SI_REKS_ANALYSIS` names of the block that are on, all of them when none is on (`[MULLIKEN_CHARGES, LOWDIN_CHARGES]`), or the option (`[SI_REKS_PROPERTY_FOR]`, `[REKS_EKT]`).
-* The sign of a phase-odd quantity (transition dipole, velocity and magnetic moments, transition multipoles and charges, NAC vectors and their sum over atoms, g̃ and h̃ of the CI topography, FCD/FED couplings, NTO particles) is arbitrary between runs, also of the same input (H₄: S0→S1 `mu_z` = −2.943014 in one run, 2.943014 in another). Moduli, f, |d|, R<sub>len</sub> and R<sub>vel</sub> agree. Within one run all quantities share one phase, so their relations hold (Σ<sub>A</sub> d<sub>A</sub> = −p<sub>IJ</sub>; φ and s<sub>y</sub> of the CI topography from the same d).
+* The sign of a phase-odd quantity (transition dipole, velocity and magnetic moments, transition multipoles and charges, NAC vectors and their sum over atoms, g̃ and h̃ of the CI topography, FCD/FED couplings, NTO particles) follows the signs of the SA-REKS orbitals and is arbitrary between runs; moduli, f, |d|, R<sub>len</sub> and R<sub>vel</sub> agree. Within one run all quantities share one phase (Σ<sub>A</sub> d<sub>A</sub> = −p<sub>IJ</sub>).
 
 ### Summary {#summary}
 
@@ -191,7 +222,7 @@ Unrelaxed properties (`SI_REKS_ANALYSIS`) use the densities ρ<sup>(IJ)</sup> = 
 | - | - | - | - |
 | [SA-REKS ensemble energy and configuration energies](#sa-energy) | every REKS run | | yes |
 | [Fractional occupation numbers of the SA-REKS ensemble](#sa-fons) | every REKS run | | yes |
-| [GVB-DIIS convergence quality](#convergence-quality) | `REKS_GVB_DIIS` true | on | yes |
+| [SCF convergence](#convergence-quality) | every REKS run; TRAH counts: `REKS_USE_TRAH` true | | yes |
 | [FONs of the SI-only geminals](#si-fons) | SI present | | yes |
 | [SI Davidson solver](#si-davidson) | a cassette solved by Davidson (`SI_REKS_SOLVER`) | | yes |
 | [SSR state energies](#ssr-energies) | SI present | | yes |
@@ -202,18 +233,18 @@ Unrelaxed properties (`SI_REKS_ANALYSIS`) use the densities ρ<sup>(IJ)</sup> = 
 | [Velocity-form transition moments and oscillator strengths](#transition-velocity) | `SI_REKS_ANALYSIS` `E_TDM_VEL` | on | yes |
 | [Magnetic transition moments and rotatory strengths](#transition-magnetic) | `SI_REKS_ANALYSIS` `M_TDM` | on | yes |
 | [Natural orbitals and occupations of the active space](#natural-orbitals) | `SI_REKS_ANALYSIS` `NO_OCCUPATIONS` | always | yes |
-| [Radical character](#radical-character) | `SI_REKS_ANALYSIS` `RADICAL` | on | yes |
-| [Permanent and difference dipole moments (unrelaxed)](#permanent-dipole) | `SI_REKS_ANALYSIS` `DIPOLE` (or `MULTIPOLE(n)`) | on | yes |
-| [Quadrupole moments of the states (unrelaxed)](#quadrupole) | `SI_REKS_ANALYSIS` `QUADRUPOLE` (or `MULTIPOLE(n)`, n ≥ 2) | on | yes |
-| [Transition second moments](#transition-second-moments) | `SI_REKS_ANALYSIS` `TRANSITION_QUADRUPOLE` (or `MULTIPOLE(n)`, n ≥ 2) | on | yes |
+| [Radical character](#radical-character) | `SI_REKS_ANALYSIS` `RADICAL` | off | yes |
+| [Permanent and difference dipole moments (unrelaxed)](#permanent-dipole) | `SI_REKS_ANALYSIS` `DIPOLE` (or `MULTIPOLE(n)`) | off | yes |
+| [Quadrupole moments of the states (unrelaxed)](#quadrupole) | `SI_REKS_ANALYSIS` `QUADRUPOLE` (or `MULTIPOLE(n)`, n ≥ 2) | off | yes |
+| [Transition second moments](#transition-second-moments) | `SI_REKS_ANALYSIS` `TRANSITION_QUADRUPOLE` (or `MULTIPOLE(n)`, n ≥ 2) | off | yes |
 | [Cartesian multipole moments of order l ≥ 3](#multipoles) | `SI_REKS_ANALYSIS` `MULTIPOLE(n)`, n ≥ 3 | off | yes |
-| [Atomic charges of the states (unrelaxed)](#atomic-charges) | `SI_REKS_ANALYSIS` `MULLIKEN_CHARGES` / `LOWDIN_CHARGES` | on | yes |
-| [Atomic spin populations of the states (2S > 0)](#atomic-spins) | `SI_REKS_ANALYSIS` `MULLIKEN_SPINS` / `LOWDIN_SPINS` | on | yes |
-| [Transition charges](#transition-charges) | `SI_REKS_ANALYSIS` `TRANSITION_CHARGES` | on | yes |
-| [Bond indices of the states (unrelaxed)](#bond-indices) | `SI_REKS_ANALYSIS` `MAYER_INDICES` / `WIBERG_LOWDIN_INDICES` | on | yes |
-| [Natural transition orbitals](#nto) | `SI_REKS_ANALYSIS` `NTO` | on | yes |
-| [Exciton descriptors, hole and electron populations, natural difference orbitals](#exciton) | `SI_REKS_ANALYSIS` `EXCITON` | on | yes |
-| [Fragment charge-transfer descriptors](#fragment-ct) | `SI_REKS_ANALYSIS` `EXCITON` | on | yes |
+| [Atomic charges of the states (unrelaxed)](#atomic-charges) | `SI_REKS_ANALYSIS` `MULLIKEN_CHARGES` / `LOWDIN_CHARGES` | off | yes |
+| [Atomic spin populations of the states (2S > 0)](#atomic-spins) | `SI_REKS_ANALYSIS` `MULLIKEN_SPINS` / `LOWDIN_SPINS` | off | yes |
+| [Transition charges](#transition-charges) | `SI_REKS_ANALYSIS` `TRANSITION_CHARGES` | off | yes |
+| [Bond indices of the states (unrelaxed)](#bond-indices) | `SI_REKS_ANALYSIS` `MAYER_INDICES` / `WIBERG_LOWDIN_INDICES` | off | yes |
+| [Natural transition orbitals](#nto) | `SI_REKS_ANALYSIS` `NTO` | off | yes |
+| [Exciton descriptors, hole and electron populations, natural difference orbitals](#exciton) | `SI_REKS_ANALYSIS` `EXCITON` | off | yes |
+| [Fragment charge-transfer descriptors](#fragment-ct) | `SI_REKS_ANALYSIS` `EXCITON` | off | yes |
 | [Fragment couplings (FCD, FED, FSD)](#fragment-couplings) | `SI_REKS_ANALYSIS` `FRAGMENT_COUPLINGS` | on | yes |
 | [Active one-particle density matrices](#active-rdm) | `SI_REKS_ANALYSIS` `DENSITIES`; diabatic: `REKS_REPORT_LEVEL` ≥ 3 | on | no |
 | [Relaxed dipole, quadrupole and atomic charges](#relaxed-properties) | `SI_REKS_PROPERTY_FOR` lists the state | off | yes |
@@ -244,12 +275,12 @@ $$
 => Energetics <=
 
  Nuclear Repulsion Energy =             25.1844817236300855
- One-Electron Energy =                -153.5867652831177281
- Two-Electron Energy =                  56.4995948627347033
- DFT Exchange-Correlation Energy =      -6.2238541886040739
+ One-Electron Energy =                -153.5867652849219951
+ Two-Electron Energy =                  56.4995948645961974
+ DFT Exchange-Correlation Energy =      -6.2238541886750687
  Empirical Dispersion Energy =           0.0000000000000000
  VV10 Nonlocal Energy =                  0.0000000000000000
- Total Energy =                        -78.1265428853570114
+ Total Energy =                        -78.1265428853707817
 ```
 
 ```log
@@ -257,21 +288,21 @@ $$
 
    Config       SA weight       E(config) [Eh]  w_SA * E(config) [Eh]
    ------------------------------------------------------------------
-   PPS1          0.333333     -78.285529090429       -26.095176363476
-   OSS1          0.333333     -78.016461045704       -26.005487015235
-   OSS2          0.333333     -78.077638519938       -26.025879506646
+   PPS1          0.333333     -78.285529090539       -26.095176363513
+   OSS1          0.333333     -78.016461045255       -26.005487015085
+   OSS2          0.333333     -78.077638520318       -26.025879506773
    ------------------------------------------------------------------
-   E[SA-REKS]                                        -78.126542885357
+   E[SA-REKS]                                        -78.126542885371
 ```
 
-Stored: `SCF TOTAL ENERGY`, `CURRENT REFERENCE ENERGY`, `CURRENT ENERGY` ([`SI_REKS_GRAD`](https://reksstudio.github.io/options/SI_REKS_GRAD.md)), `REKS SA_WEIGHTS`, `REKS W_PPS`, `NUCLEAR REPULSION ENERGY`, `ONE-ELECTRON ENERGY`, `TWO-ELECTRON ENERGY`, `DFT XC ENERGY`
+Stored: `SCF TOTAL ENERGY`, `CURRENT REFERENCE ENERGY`, `CURRENT ENERGY` ([`SI_REKS_GRAD`](https://reksstudio.github.io/options/SI_REKS_GRAD.md)), `SA-REKS TOTAL ENERGY` (= `SCF TOTAL ENERGY`), `SA-REKS WEIGHTS`, `NUCLEAR REPULSION ENERGY`, `ONE-ELECTRON ENERGY`, `TWO-ELECTRON ENERGY`, `DFT XC ENERGY`
 
-* The configuration energies E<sub>X</sub> are printed, not stored.
+* The configuration energies E<sub>X</sub> are printed, not stored. `SA-REKS WEIGHTS` omits the `SA_REKS_EXTRA` members.
 * `Total Energy` of `Energetics` equals `@REKS Final Energy` and the `E[SA-REKS]` row of the decomposition.
 
 #### Fractional occupation numbers of the SA-REKS ensemble {#sa-fons}
 
-FONs of the active orbitals of each geminal, summing to 2 per geminal (n<sub>p</sub> + n<sub>q</sub> = 2 for a two-orbital geminal (p,q)), one set per FON generation, pairing scheme and run sector ([FON set and generation](https://reksstudio.github.io/manual/concepts/index.md#fon-generation)).
+FONs of the active orbitals of each geminal, summing to 2 per geminal (n<sub>p</sub> + n<sub>q</sub> = 2 for the geminal (p,q)), one set per FON family ([FON set and generation](https://reksstudio.github.io/manual/concepts/index.md#fon-generation)).
 
 On: every REKS run
 
@@ -288,31 +319,32 @@ Units: electrons
 
       Pairing scheme 0: (a,d) & (b,c) = (7A,10A) & (8A,9A)
 
-       7A     -0.334486  (a)    n_a =  1.970714    m_a =  1.970145
-       8A     -0.238234  (b)    n_b =  1.390406    m_b =  1.389772
-       9A     -0.199029  (c)    n_c =  0.609594    m_c =  0.610228
-      10A     -0.097027  (d)    n_d =  0.029286    m_d =  0.029855
+       7A     -0.334486  (a)    n0_a =  1.970714    m0_a =  1.970145
+       8A     -0.238234  (b)    n0_b =  1.390406    m0_b =  1.389772
+       9A     -0.199029  (c)    n0_c =  0.609594    m0_c =  0.610228
+      10A     -0.097027  (d)    n0_d =  0.029286    m0_d =  0.029855
 ```
 
-Stored: `REKS FON`, `REKS <L>_FON` (L = M, U, V, W, X, Y, Z), `REKS FON META`, `REKS <L>_FON META`, `REKS ROOT SIGNS`, `REKS <L>_ROOT SIGNS`; `REKS N ACTIVE ELECTRONS`, `REKS N ACTIVE ORBITALS`, `REKS G`, `REKS N SECTORS`
+Stored: `SA-REKS FON`, `SA-REKS <L> FON` (L = M, U, V, W, X, Y, Z), `SA-REKS FON GEMINALS`, `SA-REKS <L> FON GEMINALS`, `SA-REKS FON ROOT SIGNS`, `SA-REKS <L> FON ROOT SIGNS`, each also with `(IN SPIN SECTOR <2S>)`; `REKS ACTIVE ELECTRONS`, `REKS ACTIVE ORBITALS`, `REKS INACTIVE ORBITALS`, `REKS SPIN SECTORS`, `REKS PAIRING SCHEME`
 
 Files: `<prefix>.molden` (`MOLDEN_WRITE`): `Occup` of the active MOs = FONs of set n, not natural occupations
 
-* FON arrays: (u − 1) × n<sub>g</sub>, u = widest geminal width, n<sub>g</sub> = geminals of the generation; row r = free FON n<sub>r</sub> (hole geminal: h<sub>r</sub> = 2 − n<sub>r</sub>), the last FON is 2 − Σ; unused cells −1. META arrays: (1 + u) × n<sub>g</sub>, pairing scheme (row 0) and MO indices (rows 1..). ROOT SIGNS arrays: u × n<sub>g</sub>, root sign s<sub>p</sub> of each slot; unused cells 0.
+* No letter: generation 0; M, U, … generations 1, 2, …. One column per geminal and family (n<sub>g</sub> columns). FON arrays: 1 × n<sub>g</sub>, the free FON n<sub>p</sub>; the other is n<sub>q</sub> = 2 − n<sub>p</sub>. GEMINALS arrays: 4 × n<sub>g</sub>, pairing scheme (row 0), active orbitals p, q counted from 0 (rows 1, 2), family root (row 3). ROOT SIGNS arrays: 2 × n<sub>g</sub>, signs (+, −) of √n<sub>p</sub>, √n<sub>q</sub> in Φ<sub>0</sub> ([Geminals](https://reksstudio.github.io/manual/concepts/index.md#geminals)).
+* Without `(IN SPIN SECTOR <2S>)` the name holds the lowest manifold of the run.
 * Check: the active set ([Check the solution](https://reksstudio.github.io/manual/first-calculation/index.md#check-solution)); `2.000000`/`0.000000` lie at the bound ([FON pinned at a bound, symmetry-broken charges](https://reksstudio.github.io/manual/diagnose/index.md#diag-fon-pinned)).
 
-#### GVB-DIIS convergence quality {#convergence-quality}
+#### SCF convergence {#convergence-quality}
 
-Diagnostics of the finished GVB-DIIS run: final orbital-gradient norms, landings, verdict trips, highest fallback rung (0 ARMED, 1 RETAIN, 2 FALLBACK), basin fires, and GRAZING = 1 when the final iterate landed within a decade of a convergence gate (CLEAN otherwise).
+Norm of the SA-REKS orbital gradient at the last SCF iteration and that norm divided by the number of MOs, the quantity compared with `D_CONVERGENCE` ([The three engines](https://reksstudio.github.io/manual/run-control/index.md#engines)); counts of the second-order solver.
 
-* **On:** `REKS_GVB_DIIS` true (default: on)
+* **On:** every REKS run; TRAH counts: `REKS_USE_TRAH` true
 
-* **Units:** a.u. (gradient norms); counts; 0/1 flag
+* **Units:** a.u. (gradient norms); counts
 
-* **Stored:** `REKS QUALITY GORB FRO`, `REKS QUALITY GORB RMS`, `REKS QUALITY LANDINGS`, `REKS QUALITY VERDICT TRIPS`, `REKS QUALITY MAX RUNG`, `REKS QUALITY BASIN FIRES`, `REKS QUALITY GRAZING`; `REKS GORB FRO`, `REKS GATE RMS`; `SCF ITERATIONS`
+* **Stored:** `REKS ORBITAL GRADIENT NORM`, `REKS ORBITAL GRADIENT RMS`; `REKS TRAH POINTS`, `REKS TRAH REJECTED POINTS`, `REKS TRAH PRODUCTS`; `SCF ITERATIONS`
 
-- Printed only at `REKS_REPORT_LEVEL` ≥ 4, as one `[QUALITY]` trace line.
-- `REKS GORB FRO` and `REKS GATE RMS` hold the value of the last SCF iteration that set them (TRAH after iteration 0; GVB-DIIS with a nonzero orbital gradient, the witnessed gradient norm).
+- The gradient is the column `|g|_F/nmo` of `Iterations`.
+- TRAH counts: orbital points evaluated, points rejected, products with the orbital Hessian ([`REKS_USE_TRAH`](https://reksstudio.github.io/options/REKS_USE_TRAH.md)).
 
 ### SI states {#si-states}
 
@@ -329,12 +361,12 @@ Units: electrons
 ```log
 => FON optimization after the SCF <=
 
-   Set     Geminals  Iterations   Last change      Residual
-   --------------------------------------------------------
-   n              2           2       0.0e+00       1.1e-10
-   m              2           2       0.0e+00       3.6e-15
-   mt1            4           2       0.0e+00       2.6e-12
-   --------------------------------------------------------
+   Set     Geminals  Iterations      Residual
+   ------------------------------------------
+   n              2          15       9.1e-11
+   m              2          12       1.4e-14
+   mt1            4          19       1.1e-14
+   ------------------------------------------
 
    Scheme  Geminal     n                   m                   mt1
    -----------------------------------------------------------------------------
@@ -343,15 +375,16 @@ Units: electrons
         1  (a,c)       2.000000/0.000000   2.000000/0.000000   2.000000/0.000000
         1  (b,d)       1.998088/0.001912   1.999782/0.000218   1.999779/0.000221
    -----------------------------------------------------------------------------
-   Geminals entering only SI configurations, FONs optimized after the SCF at fixed SA orbitals.
-   Iterations = passes until no occupation changes by more than 1e-07; Last change = largest change in the last pass;
+   FONs of the configuration families without SA members, optimized after the SCF at fixed SA orbitals;
+   a geminal counts once per family.
+   Iterations = largest number of Newton iterations of a configuration family;
    Residual = largest first-order optimality residual.
    Second table: n_p/n_q of each geminal (p,q) per FON set; * = SA geminal, optimized in the SCF.
 ```
 
-Stored: `REKS FON K=<e>`, `REKS <L>_FON K=<e>`, `REKS FON META K=<e>`, `REKS <L>_FON META K=<e>`, `REKS ROOT SIGNS K=<e>`, `REKS <L>_ROOT SIGNS K=<e>` (sector form `REKS SECTOR <s> …`); per SI cassette, per generation whose FON layer holds all geminals of the cassette
+Stored: `SSR FON`, `SSR <L> FON`, `SSR FON GEMINALS`, `SSR <L> FON GEMINALS`, `SSR FON ROOT SIGNS`, `SSR <L> FON ROOT SIGNS`, each also with `(IN SPIN SECTOR <2S>)`
 
-* No bare (cassette 0) alias.
+* Layout as in [Fractional occupation numbers of the SA-REKS ensemble](#sa-fons). One set of arrays per manifold with a cassette, over every geminal and family of the manifold, SA geminals included.
 * Read the `Residual` column. Geminals without `*` printed as `2.000000/0.000000` lie at the bound, as scheme 1 `(a,c)` above; compare the same columns between runs.
 
 #### SI Davidson solver {#si-davidson}
@@ -370,17 +403,16 @@ Units: E<sub>h</sub> (residuals); s (time)
 
     Iter      Mean |R|       Max |R|   Remain   Applications   Time [s]
     -------------------------------------------------------------------
-       1     7.779e-16     1.021e-15        0              8       0.00
+       1     8.721e-16     1.177e-15        0              8       0.01
     -------------------------------------------------------------------
     7 roots converged in 1 iterations, 22 operator applications.
 [...]
     Computed states       7 of 115 (lowest roots, Davidson)
 ```
 
-* One block per Davidson cassette, after `FON optimization after the SCF` and before the cassette blocks. Fragment: hexatriene REKS(6,6) with `si_reks_solver` `davidson`, 3 stored and printed states, 3 requested roots + 4 margin; the cassette's `SI Hamiltonian` block ends with `Computed states`.
-* `Roots`: k (requested + margin) of r, or `k (whole space, n requested)` when the search space reaches r. Mean |R| and Max |R|: residual norms of the roots still above `Convergence`, or of all roots once none remains; `Remain`: their number; `Applications`: cumulative products A·x up to that row, one per vector (start vectors, corrections; r for the whole space); a verification adds two per root, counted from the next row and in the closing line.
+* One block per Davidson cassette, before the cassette blocks. Fragment: hexatriene REKS(6,6), 3 stored and printed states; P is the whole space, the 7 start vectors are exact, one iteration converges (8 start + 2 × 7 verification products). With the default 10 stored states: `Roots 115 (whole space, 10 requested)`.
+* `Roots`: k (requested + margin) of r, or `k (whole space, n requested)` when the search space reaches r. Mean |R| and Max |R|: residual norms of the roots still above `Convergence`, or of all roots once none remains; `Remain`: their number; `Applications`: cumulative products A·x up to that row, one per vector; a verification adds two per root, counted from the next row and in the closing line.
 * A root stalled at its rounding level adds the line `n root(s) closed at the roundoff floor (max |R| = …, max phi = …)`.
-* In the fragment P is the whole space, the 7 start vectors are exact, and one iteration converges (8 start + 2 × 7 verification products). With the default 10 stored states the input gives `Roots 115 (whole space, 10 requested)`.
 * `REKS_REPORT_LEVEL` ≥ 4 adds a line per subspace collapse, `SI Davidson: n collapses, shift … Eh`, `P space: m = … columns; rows read: … configurations` (the p of [SI eigensolver](https://reksstudio.github.io/manual/concepts/index.md#si-solver); not for the whole space), per root E, |r| and φ, the `apply calls` counts and the CSR passes.
 
 #### SSR state energies {#ssr-energies}
@@ -389,7 +421,7 @@ Eigenvalues of the SI eigenproblem of each cassette after removal of the overlap
 
 On: SI present
 
-For: every physical root of every SI cassette with at least one configuration, independent of `SI_REKS_STORE_STATES` and `SI_REKS_PRINT_STATES`; on the Davidson path the computed lowest roots ([SI eigensolver](https://reksstudio.github.io/manual/concepts/index.md#si-solver))
+For: every physical root of every SI cassette with at least one configuration, independent of `SI_REKS_STORE_STATES` and `SI_REKS_REPORT_STATES`; on the Davidson path the computed lowest roots ([SI eigensolver](https://reksstudio.github.io/manual/concepts/index.md#si-solver))
 
 Units: E<sub>h</sub> (stored); E<sub>h</sub> and eV relative to the lowest state of the first SI cassette in the order of [Cassette order](https://reksstudio.github.io/manual/setup/index.md#cassette-order), S0 when that cassette is a singlet (printed)
 
@@ -397,15 +429,13 @@ Units: E<sub>h</sub> (stored); E<sub>h</sub> and eV relative to the lowest state
 => Adiabatic states, cassette 0 <=
 
    State            E [Eh]  E-E(S0) [eV]   Leading configurations (w_j in %)
-   ----------------------------------------------------------------------------------------------------
-   S0     -78.300443969671         0.000   PPS1(61.3) PPS2(36.8) DOSS_SPS_1(1.8)
-   S1     -78.181411797824         3.239   OSS4(92.2) OSS_DES4(5.1) OSS3(2.5)
-   S2     -78.172150374308         3.491   DES2(50.6) DOSS_SPS_0(21.0) DES4(11.3) PPS2(7.0)
+   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   S0     -78.300443970464         0.000   PPS1(61.3); PPS2(36.8); DOSS_SPS_1(1.8) 7A(a)->9A(c), 8A(b)->10A(d)
+   S1     -78.181411799600         3.239   OSS4(92.2) 8A(b)->10A(d); OSS_DES4(5.1) 7A(a)->9A(c), 8A(b),8A(b)->10A(d),10A(d); OSS3(2.5) 7A(a)->9A(c)
 [...]
-   S15    -77.485673275779        22.171   DDES1(40.3) DOSS_SPS_0(36.1) DDES2(17.9)
-   ----------------------------------------------------------------------------------------------------
+   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
    w_j = c_j (S c)_j = Chirgwin-Coulson weight of configuration j in the state, sum_j w_j = 100 %;
-   listed: the three largest |w_j| >= 0.1 %, then every further |w_j| > 5 %.
+   listed: the 3 largest |w_j| >= 0.1 %, then every further |w_j| > 5 %.
 ```
 
 ```log
@@ -413,25 +443,23 @@ Units: E<sub>h</sub> (stored); E<sub>h</sub> and eV relative to the lowest state
 
     State            E [Eh]  E-E(S0) [eV]  E-E(S0) [kcal/mol]  lambda [nm]    f_len     Main configurations (w_j in %)
     --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-    S0     -78.300443969671         0.000                0.00            -        -     PPS1(61.3); PPS2(36.8); DOSS_SPS_1(1.8) 7A(a)->9A(c), 8A(b)->10A(d)
-    T1     -78.279831019196         0.561               12.93            -        -     T_PPS2(97.4) 8A(b)->9A(c); T_PPS1(2.2) 7A(a)->10A(d)
-    T2     -78.224960817446         2.054               47.37            -        -     T_PPS4(88.1) 8A(b)->10A(d); T_DES4(7.0) 7A(a)->9A(c), 8A(b),8A(b)->10A(d),10A(d); T_PPS3(4.5) 7A(a)->9A(c)
-    S1     -78.181411797824         3.239               74.69        382.8  0.00000     OSS4(92.2) 8A(b)->10A(d); OSS_DES4(5.1) 7A(a)->9A(c), 8A(b),8A(b)->10A(d),10A(d); OSS3(2.5) 7A(a)->9A(c)
-    S2     -78.172150374308         3.491               80.51        355.1  0.00021     DES2(50.6) 8A(b),8A(b)->9A(c),9A(c); DOSS_SPS_0(21.0) 7A(a)->10A(d), 8A(b)->9A(c); DES4(11.3) 8A(b),8A(b)->10A(d),10A(d)
-    S3     -78.170584976114         3.534               81.49        350.9  0.01195 *   OSS2(68.7) 8A(b)->9A(c); OSS_DES2(21.1) 7A(a)->10A(d), 8A(b),8A(b)->9A(c),9A(c); OSS1(5.5) 7A(a)->10A(d)
+    S0     -78.300443970464         0.000                0.00            -        -     PPS1(61.3); PPS2(36.8); DOSS_SPS_1(1.8) 7A(a)->9A(c), 8A(b)->10A(d)
+    T1     -78.279831017158         0.561               12.93            -        -     T_PPS2(97.4) 8A(b)->9A(c); T_PPS1(2.2) 7A(a)->10A(d); T_DES1(0.3) 7A(a),7A(a)->10A(d),10A(d), 8A(b)->9A(c)
+[...]
+    S1     -78.181411799600         3.239               74.69        382.8  0.00000     OSS4(92.2) 8A(b)->10A(d); OSS_DES4(5.1) 7A(a)->9A(c), 8A(b),8A(b)->10A(d),10A(d); OSS3(2.5) 7A(a)->9A(c)
 [...]
     --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     Printed states of the first cassette of each spin multiplicity, ordered by energy.
     lambda, f_len: - for a spin multiplicity other than S0's (no spin-orbit coupling).
-    Main configurations: the three largest |w_j| >= 1 %, then every further |w_j| > 20 %.
+    Main configurations: the 3 largest |w_j| >= 0.01 %, then every further |w_j| > 20 %.
     * = length and velocity forms differ by more than a factor of 3 (tested when f_len or f_vel > 1e-3):
     the hypervirial relation |p| = dE |mu| does not hold for these approximate states; f is qualitative only.
 ```
 
-Stored: `SSR ENERGIES K=<e>`; bookkeeping `SSR SI LIST`, `SSR CASSETTE 2S K=<e>`, `SSR STORED STATES K=<e>`, `SSR ACTIVE ORBITALS K=<e>`, `SSR CASSETTE SECTOR K=<e>`
+Stored: `SSR TOTAL ENERGIES` (1 × number of roots); stored states: `SSR ROOT <n> TOTAL ENERGY`, `SSR ROOT 0 -> ROOT <n> EXCITATION ENERGY`; `SSR CASSETTES` (their number), `SSR CASSETTE 2S` (1 × number of cassettes), `SSR STORED STATES`, `SSR ACTIVE ORBITALS`
 
-* The four bookkeeping scalars never take the sector prefix.
-* `Adiabatic states` lists `SI_REKS_PRINT_STATES` rows; in later cassettes a `ref` row repeats the lowest state of the first cassette in the order of [Cassette order](https://reksstudio.github.io/manual/setup/index.md#cassette-order) (H₂ with `si_reks_2spin` `[2, 0]`: `ref … T1 of cassette 1`).
+* Names of the other cassettes: [Variable names](#variable-names).
+* `Adiabatic states` lists every state with properties, max(`SI_REKS_REPORT_STATES`, `SI_REKS_STORE_STATES`), or an ordered root; `Leading configurations` gives every configuration except `PPS` with its orbital transitions, e.g. `DES2(39.0) 2A(b),2A(b)->3A(c),3A(c)`. In later cassettes a `ref` row repeats the lowest state of the first cassette in the order of [Cassette order](https://reksstudio.github.io/manual/setup/index.md#cassette-order) (H₂ with `si_reks_2spin` `[2, 0]`: `ref … T1 of cassette 1`).
 * `State summary`, printed with two or more SI cassettes, merges the printed states of the first cassette of each multiplicity by energy.
 * Check E(S0) against `@REKS Final Energy` (`E[SA-REKS]`) and the gaps between neighbouring roots: in the runs of this manual E(S0) lies at most 0.51 E<sub>h</sub> below E<sub>SA</sub>; an E(S0) far below that marks ghost roots ([Ghost states and a collapsed SI spectrum](https://reksstudio.github.io/manual/diagnose/index.md#diag-ghost-states)).
 
@@ -443,14 +471,14 @@ Eigenvector c of each state over the configurations of its cassette, and the Chi
 
 * **Units:** dimensionless (coefficients); % (printed weights)
 
-* **Stored:** `SSR COEFFICIENTS K=<e>` (`REKS_REPORT_LEVEL` ≥ 3)
+* **Stored:** `SSR CONFIGURATION COEFFICIENTS (IN CASSETTE <e>)` (states × configurations; `REKS_REPORT_LEVEL` ≥ 3)
 
 - The weights are printed, not stored.
-- No bare (cassette 0) alias.
+- Sign of a state: its largest coefficient is positive.
 
 #### SI Hamiltonian and overlap {#si-matrices}
 
-Hamiltonian H and overlap S of the cassette over its configurations, before diagonalization; the printed block gives dimensions, the number of overlapping pairs and the rank after Löwdin regularization.
+Hamiltonian H and overlap S of the cassette over its configurations, before diagonalization; the printed block gives dimensions and the rank after Löwdin regularization.
 
 On: SI present
 
@@ -466,7 +494,7 @@ $$
    Configurations        18
    Microstates           37       entering the matrix elements of this cassette
    Matrix elements       171      diagonal 18, off-diagonal 153
-   Overlap               S != I: 16 of 153 pairs overlap
+   Overlap               S != I
    Eigenproblem          H c = E S c, dimension 18
    Regularization        rank-revealing Lowdin, sigma = 2.00e-10: the 18 configurations
                          span 16 dimensions (2 overlap null modes removed)
@@ -477,16 +505,16 @@ $$
 Consistency           max |V| = 2.5706 mEh over pairs with |S_ij|/sqrt(S_ii S_jj) > 0.99 (PPS1 / PPS2)
 ```
 
-Stored: `SSR HAMILTONIAN K=<e>`, `SSR OVERLAP SPARSE K=<e>` (rows \[i n<sub>cfg</sub> + j, S<sub>ij</sub>]), stored at `REKS_REPORT_LEVEL` ≥ 3, up to 8 active orbitals
+Stored: `SSR CONFIGURATION HAMILTONIAN (IN CASSETTE <e>)`, `SSR CONFIGURATION OVERLAP SPARSE (IN CASSETTE <e>)` (rows \[i n<sub>cfg</sub> + j, S<sub>ij</sub>]), with `SI_REKS_DH` also `SSR CONFIGURATION DRESSING (IN CASSETTE <e>)`; stored at `REKS_REPORT_LEVEL` ≥ 3, up to 8 active orbitals
 
-* Matrices printed only at `REKS_REPORT_LEVEL` ≥ 4, up to 8 active orbitals. No bare (cassette 0) alias.
+* Matrices and the number of overlapping pairs are printed at `REKS_REPORT_LEVEL` ≥ 4, matrices up to 8 active orbitals.
 * `Independent states` = `Configurations` − overlap null modes − ghost roots. A `Regularization` line appears when null modes are removed, a `Ghost states` line when ghost roots ([Adiabatic (SSR) states](https://reksstudio.github.io/manual/concepts/index.md#ssr-states)) are removed. On the Davidson path the last line reads `Computed states k of r (lowest roots, Davidson)` ([SI Davidson solver](#si-davidson)).
 * Two configurations with |S̃<sub>ij</sub>| close to 1 are nearly the same function; their coupling then follows from the overlap, and V<sub>ij</sub> vanishes for two identical functions.
-* The `Consistency` line (second fragment, H<sub>4</sub> REKS(4,4)) gives the largest |V<sub>ij</sub>| in mE<sub>h</sub> over the pairs with |S̃<sub>ij</sub>| > 0.99 (a fixed bound, not an option) and the pair where it occurs; without such a pair the line is absent. The code sets no bound on |V<sub>ij</sub>|.
+* The `Consistency` line, from `REKS_REPORT_LEVEL` 4 (second fragment, H<sub>4</sub> REKS(4,4)), gives the largest |V<sub>ij</sub>| in mE<sub>h</sub> over the pairs with |S̃<sub>ij</sub>| > 0.99 (a fixed bound, not an option) and the pair where it occurs; without such a pair the line is absent. The code sets no bound on |V<sub>ij</sub>|.
 
 #### Orbitals of the SI step {#si-orbitals}
 
-MO coefficients of the SI state-property evaluation (the Fock-snapshot orbitals when present, else the SCF orbitals; the basis of the Dyson MO arrays) and the number of core orbitals.
+SA-REKS orbitals in which the SI Hamiltonian, the state properties and the Dyson MO arrays are written (AO × MO), one set for every cassette.
 
 * **On:** SI present
 
@@ -494,9 +522,7 @@ MO coefficients of the SI state-property evaluation (the Fock-snapshot orbitals 
 
 * **Printed:** no
 
-* **Stored:** `REKS C PATH B K=<e>`, `REKS NCORE K=<e>`
-
-- Sector form drops the leading `REKS `: `REKS SECTOR <s> C PATH B K=<e>`.
+* **Stored:** `SA-REKS ORBITALS`
 
 ### Unrelaxed state and transition properties {#unrelaxed-state-and-transition-properties}
 
@@ -527,15 +553,15 @@ $$
 
    Transition   dE [eV]  lambda [nm]  mu_x [e a0]  mu_y [e a0]  mu_z [e a0]  |mu| [e a0]   |mu| [D]      f_len
    -------------------------------------------------------------------------------------------------------------
-   S0->S1         3.239        382.8     0.000000     0.000656     0.000000     0.000656   0.001667    0.00000
-   S0->S2         3.491        355.1     0.000000     0.000000    -0.048983     0.048983   0.124503    0.00021
-   S0->S3         3.534        350.9     0.000000     0.000000     0.371471     0.371471   0.944186    0.01195 *
+   S0->S1         3.239        382.8     0.000000    -0.000655     0.000000     0.000655   0.001665    0.00000
+   S0->S2         3.491        355.1     0.000000     0.000000    -0.048921     0.048921   0.124345    0.00020
+   S0->S3         3.534        350.9     0.000000     0.000000    -0.371480     0.371480   0.944207    0.01195 *
 [...]
    * = length and velocity forms differ by more than a factor of 3 (tested when f_len or f_vel > 1e-3):
    the hypervirial relation |p| = dE |mu| does not hold for these approximate states; f is qualitative only.
 ```
 
-Stored: `SSR TRANSITION DIPOLES K=<e>`, `SSR OSCILLATOR STRENGTHS K=<e>`
+Stored: `SSR ELECTRIC TRANSITION DIPOLE MOMENTS (LEN)` (pairs I \< J × 3), `SSR OSCILLATOR STRENGTHS (LEN)` (states × states, symmetric); from root 0: `SSR ROOT 0 -> ROOT <n> ELECTRIC TRANSITION DIPOLE MOMENT (LEN)`, `SSR ROOT 0 -> ROOT <n> OSCILLATOR STRENGTH (LEN)`
 
 * The `*` flag after f<sub>len</sub> (length and velocity forms differ by more than a factor of 3, tested when f<sub>len</sub> or f<sub>vel</sub> exceeds 10<sup>-3</sup>) appears only when the velocity table is computed too (`E_TDM_VEL` or `M_TDM`).
 * λ prints `-` for a gap that prints as 0.000 eV.
@@ -559,12 +585,12 @@ $$
 
    Transition         p_x         p_y         p_z         m_x         m_y         m_z       f_vel         R_vel
    ------------------------------------------------------------------------------------------------------------
-   S0->S1        0.000000    0.000175    0.000000    0.378467    0.000000    0.000000    0.000000      0.000000
-   S0->S2        0.000000    0.000000    0.002048    0.000000    0.000000    0.000000    0.000022      0.000000
-   S0->S3        0.000000    0.000000   -0.014465    0.000000    0.000000    0.000000    0.001074 *    0.000000
+   S0->S1        0.000000   -0.000175    0.000000   -0.378467    0.000000    0.000000    0.000000      0.000000
+   S0->S2        0.000000    0.000000    0.002049    0.000000    0.000000    0.000000    0.000022      0.000000
+   S0->S3        0.000000    0.000000    0.014465    0.000000    0.000000    0.000000    0.001074 *    0.000000
 ```
 
-Stored: `SSR VELOCITY TRANSITION DIPOLES K=<e>`, `SSR OSCILLATOR STRENGTHS VELOCITY K=<e>`
+Stored: `SSR ELECTRIC TRANSITION DIPOLE MOMENTS (VEL)`, `SSR OSCILLATOR STRENGTHS (VEL)`; from root 0: `SSR ROOT 0 -> ROOT <n> ELECTRIC TRANSITION DIPOLE MOMENT (VEL)`, `SSR ROOT 0 -> ROOT <n> OSCILLATOR STRENGTH (VEL)`
 
 * `*` after f<sub>vel</sub>: same test as after f<sub>len</sub> ([Transition dipole moments and length-form oscillator strengths](#transition-dipole)).
 * The NAC sum-rule check against −p ([Nonadiabatic coupling vectors](#nac)) is printed only when these moments exist.
@@ -583,7 +609,7 @@ $$
 \boldsymbol\mu_{IJ} = -\langle I|\mathbf r|J\rangle, \qquad \mathbf p_{IJ} = \langle I|\nabla|J\rangle, \qquad \mathbf m_{IJ} = -\tfrac12\,\langle I|\mathbf r\times\nabla|J\rangle, \qquad R_{\mathrm{len}} = \boldsymbol\mu_{IJ}\cdot\mathbf m_{IJ}, \qquad R_{\mathrm{vel}} = -\frac{\mathbf p_{IJ}\cdot\mathbf m_{IJ}}{\Delta E}
 $$
 
-Stored: `SSR MAGNETIC TRANSITION DIPOLES K=<e>`, `SSR ROTATORY STRENGTHS K=<e>` (columns \[R<sub>len</sub>, R<sub>vel</sub>])
+Stored: `SSR MAGNETIC TRANSITION DIPOLE MOMENTS` (pairs × 3), `SSR ROTATORY STRENGTHS (LEN)`, `SSR ROTATORY STRENGTHS (VEL)` (states × states, antisymmetric); from root 0: `SSR ROOT 0 -> ROOT <n> MAGNETIC TRANSITION DIPOLE MOMENT`, `SSR ROOT 0 -> ROOT <n> ROTATORY STRENGTH (LEN)`, `SSR ROOT 0 -> ROOT <n> ROTATORY STRENGTH (VEL)`
 
 * μ includes the electron charge −1; m is real (the factor i of the operator is dropped).
 * R<sub>len</sub> is stored, not printed; the table prints R<sub>vel</sub>.
@@ -610,18 +636,17 @@ Units: electrons (occupations)
    occ = natural occupation; NO k = natural orbital k, expansion coefficients over the active MOs.
 ```
 
-Stored: `SSR NATURAL OCCUPATIONS K=<e>`, `SSR NATURAL ORBITALS ACTIVE STATE=<k> K=<e>`, `SSR NATURAL ORBITALS AO STATE=<k> K=<e>`
+Stored: `SSR ROOT <n> NATURAL OCCUPATIONS` (1 × M), `SSR ROOT <n> (IN CASSETTE <e>) ACTIVE NATURAL ORBITALS` (M × M), `SSR ROOT <n> (IN CASSETTE <e>) NATURAL ORBITALS` (AO × M)
 
 Files: `<prefix>.no.<label>_cassette<e>.molden` (`MOLDEN_WRITE`, stored states above 0)
 
 * Stored occupations are in descending order (NO 1 = largest); the printed rows follow the active MOs, each NO on the row of its dominant MO coefficient, and the occ header follows that row order.
-* The occupations of each state sum to the number of active electrons.
 
 #### Radical character {#radical-character}
 
 Indices y<sub>0</sub>, y<sub>1</sub> (occupations of the LUNO and LUNO+1) and the effective numbers of unpaired electrons, over the active natural occupations n<sub>a</sub> of the state (descending).
 
-On: `SI_REKS_ANALYSIS` `RADICAL` (default: on)
+On: `SI_REKS_ANALYSIS` `RADICAL` (default: off)
 
 Units: y dimensionless; N electrons
 
@@ -650,7 +675,7 @@ $$
    (Head-Gordon, nonlinear).
 ```
 
-Stored: `SSR RADICAL INDICES K=<e>` (columns \[y0, y1, N_D, N_U, N_U,nl]), `SSR UNPAIRED ATOMIC POPULATIONS K=<e>`
+Stored: `SSR ROOT <n> RADICAL INDICES` (1 × 5: y0, y1, N_D, N_U, N_U,nl), `SSR ROOT <n> UNPAIRED ATOMIC POPULATIONS` (1 × atoms)
 
 * Unpaired atomic populations are stored, not printed.
 * y<sub>0</sub>, y<sub>1</sub> equal the corresponding occupations in `Natural occupation numbers and natural orbitals` ([Natural orbitals and occupations of the active space](#natural-orbitals)); they are not Yamaguchi's spin-projected index. `-` is printed when the active space has no LUNO or LUNO+1.
@@ -662,7 +687,7 @@ Ref: N<sub>D</sub>: [Takatsuka et al., Theor. Chim. Acta 1978, 48, 175](https://
 
 Dipole moment of each state from the unrelaxed state density, origin 0, and the difference dipole relative to S0.
 
-On: `SI_REKS_ANALYSIS` `DIPOLE` (or `MULTIPOLE(n)`) (default: on)
+On: `SI_REKS_ANALYSIS` `DIPOLE` (or `MULTIPOLE(n)`) (default: off)
 
 For: difference dipoles: two or more states
 
@@ -681,17 +706,19 @@ $$
 
    State       mu_x [e a0]  mu_y [e a0]  mu_z [e a0]  |mu| [e a0]     |mu| [D]
    ---------------------------------------------------------------------------
-   S0             0.000000     0.000000     0.001366     0.001366     0.003472
+   S0             0.000000     0.000000     0.001361     0.001361     0.003460
    S1             0.000000     0.000000     0.014160     0.014160     0.035990
 ```
 
-Stored: `SSR PERMANENT DIPOLES K=<e>`, `SSR DIFFERENCE DIPOLES K=<e>`
+Stored: `SSR ROOT <n> DIPOLE` (1 × 3)
+
+* Difference dipoles are printed, not stored.
 
 #### Quadrupole moments of the states (unrelaxed) {#quadrupole}
 
 Full Cartesian quadrupole of each state (nuclei and electrons, origin 0) from the unrelaxed state density, and its traceless part.
 
-On: `SI_REKS_ANALYSIS` `QUADRUPOLE` (or `MULTIPOLE(n)`, n ≥ 2) (default: on)
+On: `SI_REKS_ANALYSIS` `QUADRUPOLE` (or `MULTIPOLE(n)`, n ≥ 2) (default: off)
 
 Units: e a<sub>0</sub><sup>2</sup>
 
@@ -708,7 +735,7 @@ $$
              Q_tl_ij       0.219291    0.000000    0.000000   -2.779706    0.000000    2.560415
 ```
 
-Stored: `SSR QUADRUPOLES K=<e>`, `SSR TRACELESS QUADRUPOLES K=<e>`
+Stored: `SSR QUADRUPOLES`, `SSR TRACELESS QUADRUPOLES` (states × 6)
 
 * Components xx, xy, xz, yy, yz, zz.
 
@@ -716,7 +743,7 @@ Stored: `SSR QUADRUPOLES K=<e>`, `SSR TRACELESS QUADRUPOLES K=<e>`
 
 Cartesian second moments of the transition density of each pair, trace included.
 
-On: `SI_REKS_ANALYSIS` `TRANSITION_QUADRUPOLE` (or `MULTIPOLE(n)`, n ≥ 2) (default: on)
+On: `SI_REKS_ANALYSIS` `TRANSITION_QUADRUPOLE` (or `MULTIPOLE(n)`, n ≥ 2) (default: off)
 
 For: pairs I \< J
 
@@ -731,13 +758,13 @@ $$
 
    Transition          xx          xy          xz          yy          yz          zz
    ----------------------------------------------------------------------------------
-   S0->S1        0.000000    0.000000    0.000000    0.000000   -0.389350    0.000000
-   S0->S2       -0.056698    0.000000    0.000000   -0.138333    0.000000    0.457178
+   S0->S1        0.000000    0.000000    0.000000    0.000000    0.389350    0.000000
+   S0->S2       -0.056698    0.000000    0.000000   -0.138337    0.000000    0.457194
 [...]
    Its traceless part governs electric-quadrupole transitions, not contained in f_len.
 ```
 
-Stored: `SSR TRANSITION QUADRUPOLES K=<e>`
+Stored: `SSR TRANSITION QUADRUPOLES` (pairs × 6: xx, xy, xz, yy, yz, zz)
 
 #### Cartesian multipole moments of order l ≥ 3 {#multipoles}
 
@@ -762,17 +789,17 @@ $$
 
    State              xxx         xxy         xxz         xyy         xyz         xzz         yyy         yyz         yzz         zzz
    ----------------------------------------------------------------------------------------------------------------------------------
-   S0            0.000000    0.000000   -0.012912    0.000000    0.000000    0.000000    0.000000    0.066619    0.000000    0.140171
-   S1            0.000000    0.000000    0.110874    0.000000    0.000000    0.000000    0.000000    0.088748    0.000000    0.413698
+   S0            0.000000    0.000000   -0.012916    0.000000    0.000000    0.000000    0.000000    0.066607    0.000000    0.140139
+   S1            0.000000    0.000000    0.110874    0.000000    0.000000    0.000000    0.000000    0.088748    0.000000    0.413697
 ```
 
-Stored: `SSR MULTIPOLES L=<l> K=<e>`, `SSR TRANSITION MULTIPOLES L=<l> K=<e>`
+Stored: `SSR OCTUPOLES` (l = 3), `SSR HEXADECAPOLES` (l = 4), `SSR <2^l>-POLES` (l ≥ 5: `SSR 32-POLES`, …); `SSR TRANSITION OCTUPOLES`, `SSR TRANSITION HEXADECAPOLES`, `SSR TRANSITION <2^l>-POLES`
 
 #### Atomic charges of the states (unrelaxed) {#atomic-charges}
 
 Mulliken and Löwdin charges of each state from the spin-summed unrelaxed state density P<sup>(I)</sup> = D<sup>c</sup> + C<sub>a</sub> ρ<sup>(II)</sup> C<sub>a</sub><sup>T</sup> (core D<sup>c</sup> included).
 
-On: `SI_REKS_ANALYSIS` `MULLIKEN_CHARGES` / `LOWDIN_CHARGES` (default: on)
+On: `SI_REKS_ANALYSIS` `MULLIKEN_CHARGES` / `LOWDIN_CHARGES` (default: off)
 
 Units: e
 
@@ -786,32 +813,31 @@ $$
    Mulliken
    Atom                S0          S1          S2          S3          S4
    ----------------------------------------------------------------------
-   H1            0.027357    0.039518    0.006461    0.141519   -0.037032
-   H2           -0.027357   -0.039518   -0.006461   -0.141519    0.037032
-   H3           -0.027357   -0.039518   -0.006461   -0.141519    0.037032
-   H4            0.027357    0.039518    0.006461    0.141519   -0.037032
+   H1            0.027218    0.039518    0.006777    0.142454   -0.038990
+   H2           -0.027218   -0.039518   -0.006777   -0.142454    0.038990
+   H3           -0.027218   -0.039518   -0.006777   -0.142454    0.038990
+   H4            0.027218    0.039518    0.006777    0.142454   -0.038990
    ----------------------------------------------------------------------
 
    Mulliken, change X(Sj) - X(Si); - = |change| < 0.1; unchanged rows and tables omitted
    Atom            S0->S1      S0->S2      S0->S3      S0->S4
    ----------------------------------------------------------
-   H1                   -           -    0.114162           -
-   H2                   -           -   -0.114162           -
-   H3                   -           -   -0.114162           -
-   H4                   -           -    0.114162           -
+   H1                   -           -    0.115237           -
+   H2                   -           -   -0.115237           -
+   H3                   -           -   -0.115237           -
+   H4                   -           -    0.115237           -
    ----------------------------------------------------------
 ```
 
-Stored: `SSR MULLIKEN CHARGES K=<e>`, `SSR LOWDIN CHARGES K=<e>`
+Stored: `SSR ROOT <n> MULLIKEN CHARGES`, `SSR ROOT <n> LOWDIN CHARGES` (1 × atoms)
 
 * Change tables X(S<sub>j</sub>) − X(S<sub>i</sub>) print entries with |change| ≥ `SI_REKS_ANALYSIS_CHANGE_MIN` (default 0.1); rows and tables without such a change are omitted.
-* The charges of each state sum to the molecular charge.
 
 #### Atomic spin populations of the states (2S > 0) {#atomic-spins}
 
 Mulliken and Löwdin spin populations of each state of a 2S > 0 cassette, from the spin density Q = D<sup>α</sup> − D<sup>β</sup> of its M<sub>S</sub> = S component.
 
-On: `SI_REKS_ANALYSIS` `MULLIKEN_SPINS` / `LOWDIN_SPINS` (default: on)
+On: `SI_REKS_ANALYSIS` `MULLIKEN_SPINS` / `LOWDIN_SPINS` (default: off)
 
 For: cassettes with 2S > 0
 
@@ -831,19 +857,19 @@ $$
    Mulliken
    Atom                T1          T2          T3          T4          T5
    ----------------------------------------------------------------------
-   C1            0.316638    0.079442    0.612525    0.197348    0.264300
-   C2            0.316638    0.079442    0.612525    0.197348    0.264300
-   C3            0.208248    0.424755    0.185136    0.266848    0.396167
-   C4            0.208248    0.424755    0.185136    0.266848    0.396167
-   C5            0.475113    0.495803    0.202339    0.535804    0.339533
-   C6            0.475113    0.495803    0.202339    0.535804    0.339533
+   C1            0.316435    0.079392    0.613467    0.196862    0.263937
+   C2            0.316435    0.079392    0.613467    0.196862    0.263937
+   C3            0.208320    0.424777    0.184691    0.266664    0.396561
+   C4            0.208320    0.424777    0.184691    0.266664    0.396561
+   C5            0.475244    0.495831    0.201842    0.536474    0.339502
+   C6            0.475244    0.495831    0.201842    0.536474    0.339502
 [...]
    Spin population of each atom: s_A = sum_{mu in A} (Q S)_mumu (Mulliken),
    (S^1/2 Q S^1/2)_mumu (Lowdin); Q = D^alpha - D^beta of the M_S = S component,
    sum_A s_A = 2 M_S; another M_S scales s_A by M_S/S.
 ```
 
-Stored: `SSR MULLIKEN SPINS K=<e>`, `SSR LOWDIN SPINS K=<e>` (with the sector prefix, [Variable names](#variable-names))
+Stored: `SSR ROOT <n> (IN CASSETTE <e>) MULLIKEN SPINS`, `SSR ROOT <n> (IN CASSETTE <e>) LOWDIN SPINS` (1 × atoms)
 
 * Another M<sub>S</sub> component scales s<sub>A</sub> by M<sub>S</sub>/S.
 * Change tables as for the charges ([Atomic charges of the states (unrelaxed)](#atomic-charges)).
@@ -852,7 +878,7 @@ Stored: `SSR MULLIKEN SPINS K=<e>`, `SSR LOWDIN SPINS K=<e>` (with the sector pr
 
 Mulliken and Löwdin atomic charges of the transition density ρ<sup>(IJ)</sup> of each pair I → J: the formulas of [Atomic charges of the states (unrelaxed)](#atomic-charges) with P<sup>(I)</sup> replaced by C<sub>a</sub> ρ<sup>(IJ)</sup> C<sub>a</sub><sup>T</sup>, without Z<sub>A</sub>; the charges of a pair sum to 0.
 
-On: `SI_REKS_ANALYSIS` `TRANSITION_CHARGES` (default: on)
+On: `SI_REKS_ANALYSIS` `TRANSITION_CHARGES` (default: off)
 
 For: pairs I \< J
 
@@ -864,22 +890,22 @@ Units: e
    Mulliken
    Atom            S0->S1      S0->S2      S0->S3      S0->S4      S1->S2      S1->S3      S1->S4      S2->S3      S2->S4      S3->S4
    ----------------------------------------------------------------------------------------------------------------------------------
-   H1           -0.530557   -0.105539    0.426363   -0.451059   -0.070580   -0.453847   -0.520155   -0.000677   -0.069094   -0.039562
-   H2            0.260284    0.105539   -0.426363    0.451059    0.247025    0.161391    0.067391    0.000677    0.069094    0.039562
-   H3           -0.260284    0.105539   -0.426363    0.451059   -0.247025   -0.161391   -0.067391    0.000677    0.069094    0.039562
-   H4            0.530557   -0.105539    0.426363   -0.451059    0.070580    0.453847    0.520155   -0.000677   -0.069094   -0.039562
+   H1            0.530561    0.102308    0.430130    0.448127   -0.069823    0.449962   -0.524476   -0.000798   -0.069455    0.037488
+   H2           -0.260187   -0.102308   -0.430130   -0.448127    0.246307   -0.160567    0.073151    0.000798    0.069455   -0.037488
+   H3            0.260187   -0.102308   -0.430130   -0.448127   -0.246307    0.160567   -0.073151    0.000798    0.069455   -0.037488
+   H4           -0.530561    0.102308    0.430130    0.448127    0.069823   -0.449962    0.524476   -0.000798   -0.069455    0.037488
    ----------------------------------------------------------------------------------------------------------------------------------
 [...]
    Transition charge of each atom for I -> J (e); measures the localization of the transition density.
 ```
 
-Stored: `SSR TRANSITION MULLIKEN CHARGES K=<e>`, `SSR TRANSITION LOWDIN CHARGES K=<e>`
+Stored: `SSR TRANSITION MULLIKEN CHARGES`, `SSR TRANSITION LOWDIN CHARGES` (pairs × atoms); from root 0: `SSR ROOT 0 -> ROOT <n> TRANSITION MULLIKEN CHARGES`, `SSR ROOT 0 -> ROOT <n> TRANSITION LOWDIN CHARGES`
 
 #### Bond indices of the states (unrelaxed) {#bond-indices}
 
 Mayer and Wiberg–Löwdin bond indices of each atom pair A ≠ B from the spin-summed unrelaxed state density P<sup>(I)</sup> ([Atomic charges of the states (unrelaxed)](#atomic-charges)); in a 2S > 0 cassette also from the spin density Q ([Atomic spin populations of the states (2S > 0)](#atomic-spins)).
 
-On: `SI_REKS_ANALYSIS` `MAYER_INDICES` / `WIBERG_LOWDIN_INDICES` (default: on)
+On: `SI_REKS_ANALYSIS` `MAYER_INDICES` / `WIBERG_LOWDIN_INDICES` (default: off)
 
 For: printed rows: pairs with index ≥ 0.10 in any state; change tables as for the charges ([Atomic charges of the states (unrelaxed)](#atomic-charges))
 
@@ -899,19 +925,19 @@ $$
    Mayer
    Bond                S0          S1          S2          S3          S4
    ----------------------------------------------------------------------
-   H1-H2         0.797047    0.194189   -0.013618   -0.012307   -0.049874
-   H1-H3        -0.011575   -0.037356    0.050642    0.030344    0.217056
-   H1-H4         0.168589    0.126219    0.005759    0.079224   -0.009701
-   H2-H3         0.182871    0.441091    0.295511    0.234255   -0.025628
-   H2-H4        -0.011575   -0.037356    0.050642    0.030344    0.217056
-   H3-H4         0.797047    0.194189   -0.013618   -0.012307   -0.049874
+   H1-H2         0.796155    0.194189   -0.013661   -0.011329   -0.051304
+   H1-H3        -0.011540   -0.037356    0.048768    0.030875    0.213218
+   H1-H4         0.169115    0.126219    0.006133    0.074030   -0.009660
+   H2-H3         0.183719    0.441091    0.292452    0.231159   -0.020854
+   H2-H4        -0.011540   -0.037356    0.048768    0.030875    0.213218
+   H3-H4         0.796155    0.194189   -0.013661   -0.011329   -0.051304
    ----------------------------------------------------------------------
 [...]
    Bond order of each atom pair in each state: Mayer and Wiberg-Lowdin indices; pairs with index >= 0.10 in any state.
    Qualitative for correlated states; compare between states, not with integer bond orders.
 ```
 
-Stored: `SSR MAYER INDICES K=<e>`, `SSR WIBERG LOWDIN INDICES K=<e>` (m × natom<sup>2</sup>, column A·natom + B)
+Stored: `SSR ROOT <n> MAYER INDICES`, `SSR ROOT <n> WIBERG LOWDIN INDICES` (atoms × atoms)
 
 * 2S > 0: the Wiberg–Löwdin index takes S<sup>1/2</sup> X S<sup>1/2</sup> in place of X S for X = D, Q (open-shell form). 2S = 0: the spin-summed density only.
 
@@ -921,7 +947,7 @@ Ref: [Mayer, Chem. Phys. Lett. 1983, 97, 270](https://reksstudio.github.io/manua
 
 Hole/particle orbital pairs of the transition density T<sub>pq</sub> with weights w<sub>k</sub>, the participation ratio PR, and the magnitude Ω of the transition density.
 
-On: `SI_REKS_ANALYSIS` `NTO` (default: on)
+On: `SI_REKS_ANALYSIS` `NTO` (default: off)
 
 For: pairs I \< J
 
@@ -941,8 +967,8 @@ $$
    Transition        w_1        w_2        w_3         PR      Omega
    -----------------------------------------------------------------
    S0->S1       0.971162   0.025870   0.002914   1.059509   0.672885
-   S0->S2       0.652366   0.344339   0.003167   1.837693   0.394267
-   S0->S3       0.744800   0.151000   0.100101   1.701939   0.750873
+   S0->S2       0.652118   0.344599   0.003155   1.838181   0.394246
+   S0->S3       0.744768   0.151028   0.100105   1.702049   0.750894
    S0->S4       0.962585   0.033196   0.003824   1.077951   0.695276
    S0->S5              -          -          -          -   0.028502
 [...]
@@ -953,12 +979,11 @@ $$
    - = Omega < 0.05, NTO decomposition not meaningful.
 ```
 
-Stored: `SSR NTO WEIGHTS K=<e>`, `SSR NTO HOLES AO ROOT <I> -> ROOT <J> K=<e>`, `SSR NTO PARTICLES AO ROOT <I> -> ROOT <J> K=<e>`
+Stored: `SSR NTO WEIGHTS` (pairs × M), `SSR ROOT <I> (IN CASSETTE <e>) -> ROOT <J> (IN CASSETTE <e>) NTO HOLES`, `SSR ROOT <I> (IN CASSETTE <e>) -> ROOT <J> (IN CASSETTE <e>) NTO PARTICLES` (AO × M)
 
-Files: `<prefix>.nto.<label I>-<label J>_cassette<e>.molden` (`MOLDEN_WRITE`, stored states above 0); cube `CUBEPROP_TASKS` `SSR_NTOS` (pairs with w ≥ 0.1)
+Files: `<prefix>.nto.<label I>-<label J>_cassette<e>.molden` (`REKS_MOLDEN_FOR` `NTO`, stored states above 0); cube `CUBEPROP_TASKS` `SSR_NTOS` (pairs with w ≥ 0.1)
 
 * Holes: columns of U, particles: columns of V (active MOs; AO form C<sub>a</sub>U, C<sub>a</sub>V). T is spin-summed, so a pure singlet single excitation has Ω = 1. The first three weights are printed; weights and PR print `-` when Ω \< 0.05.
-* The bare alias of `SSR NTO HOLES`/`PARTICLES` exists only for pairs 0 → J of cassette 0; `SSR NTO WEIGHTS` has the full bare alias.
 
 Ref: [Martin, J. Chem. Phys. 2003, 118, 4775](https://reksstudio.github.io/manual/reference/index.md#martin2003-nto).
 
@@ -966,7 +991,7 @@ Ref: [Martin, J. Chem. Phys. 2003, 118, 4775](https://reksstudio.github.io/manua
 
 Descriptors of the transition density (d<sub>h→e</sub>, σ<sub>h</sub>, σ<sub>e</sub>, d<sub>exc</sub>, R<sub>eh</sub>, p<sub>prom</sub>), Löwdin hole and electron populations per atom, and the eigenpairs of the difference density ρ<sup>(JJ)</sup> − ρ<sup>(II)</sup>.
 
-On: `SI_REKS_ANALYSIS` `EXCITON` (default: on)
+On: `SI_REKS_ANALYSIS` `EXCITON` (default: off)
 
 For: pairs I \< J
 
@@ -998,8 +1023,8 @@ $$
    Transition    d_h->e   sigma_h   sigma_e     d_exc      R_eh    p_prom
    ----------------------------------------------------------------------
    S0->S1        0.0136    2.9284    3.0406    4.3287   -0.0515    0.9612
-   S0->S2        1.3593    2.8900    2.8938    5.2269   -0.5230    1.2420
-   S0->S3        0.7082    2.9026    2.9764    4.9056   -0.3634    0.7083
+   S0->S2        1.3571    2.8903    2.8940    5.2269   -0.5231    1.2418
+   S0->S3        0.7069    2.9027    2.9765    4.9056   -0.3634    0.7079
    S0->S4        0.0077    2.7136    3.0074    4.1706   -0.0604    0.9365
    S0->S5             -         -         -         -         -    1.4233
 [...]
@@ -1017,23 +1042,22 @@ $$
    Hole h_A
    Atom            S0->S1      S0->S2      S0->S3      S0->S4      S1->S2      S1->S3      S1->S4      S2->S3      S2->S4      S3->S4
    ----------------------------------------------------------------------------------------------------------------------------------
-   H1            0.360761    0.079580    0.136098    0.259104    0.162537    0.186595    0.239279    0.204190    0.055933    0.090280
-   H2            0.136494    0.203682    0.140611    0.103833    0.142799    0.154355    0.053909    0.066921    0.064255    0.037291
-   H3            0.136494    0.203682    0.140611    0.103833    0.142799    0.154355    0.053909    0.066921    0.064255    0.037291
-   H4            0.360761    0.079580    0.136098    0.259104    0.162537    0.186595    0.239279    0.204190    0.055933    0.090280
+   H1            0.360887    0.080108    0.137850    0.256246    0.162984    0.185459    0.240645    0.203023    0.057334    0.091526
+   H2            0.136345    0.202971    0.142233    0.102607    0.142353    0.154153    0.054113    0.066620    0.065598    0.037890
+   H3            0.136345    0.202971    0.142233    0.102607    0.142353    0.154153    0.054113    0.066620    0.065598    0.037890
+   H4            0.360887    0.080108    0.137850    0.256246    0.162984    0.185459    0.240645    0.203023    0.057334    0.091526
    ----------------------------------------------------------------------------------------------------------------------------------
 [...]
    Hole (h_A) and electron (e_A) populations of the transition per atom (Lowdin):
    origin and destination of the excited electron; each column sums to Omega of the NTO table.
 ```
 
-Stored: `SSR EXCITON DESCRIPTORS K=<e>` (columns \[Ω, d<sub>h→e</sub>, σ<sub>h</sub>, σ<sub>e</sub>, d<sub>exc</sub>, R<sub>eh</sub>, p]), `SSR DIFFERENCE DENSITY EIGENVALUES K=<e>`, `SSR CT OMEGA ATOMS K=<e>`, `SSR EXCITON HOLE POPULATIONS K=<e>`, `SSR EXCITON PARTICLE POPULATIONS K=<e>`, `SSR NDO AO ROOT <I> -> ROOT <J> K=<e>`
+Stored: `SSR EXCITON DESCRIPTORS` (pairs × 7: Ω, d<sub>h→e</sub>, σ<sub>h</sub>, σ<sub>e</sub>, d<sub>exc</sub>, R<sub>eh</sub>, p), `SSR DIFFERENCE DENSITY EIGENVALUES` (pairs × M), `SSR CT OMEGA ATOMS (IN CASSETTE <e>)` (pairs × atoms<sup>2</sup>), `SSR EXCITON HOLE POPULATIONS (IN CASSETTE <e>)`, `SSR EXCITON PARTICLE POPULATIONS (IN CASSETTE <e>)` (pairs × atoms), `SSR ROOT <I> (IN CASSETTE <e>) -> ROOT <J> (IN CASSETTE <e>) NDO` (AO × M)
 
-Files: `<prefix>.ndo.<label I>-<label J>_cassette<e>.molden` (`MOLDEN_WRITE`, stored states above 0); cube `CUBEPROP_TASKS` `SSR_NDOS` (|λ| ≥ 0.1), `SSR_ATTACHMENT_DETACHMENT`
+Files: `<prefix>.ndo.<label I>-<label J>_cassette<e>.molden` (`REKS_MOLDEN_FOR` `NDO`, stored states above 0); cube `CUBEPROP_TASKS` `SSR_NDOS` (|λ| ≥ 0.1), `SSR_ATTACHMENT_DETACHMENT`
 
 * `-` in the d<sub>h→e</sub> … R<sub>eh</sub> columns = Ω below 0.05 (or a zero transition density); p<sub>prom</sub> is printed for every pair.
 * x<sub>a</sub>, r and r<sup>2</sup> are the AO dipole and second-moment integrals in the active MO basis; Ω<sub>AB</sub> is the Löwdin form, not the Mulliken-type Ω of [Plasser and Lischka, J. Chem. Theory Comput. 2012, 8, 2777](https://reksstudio.github.io/manual/reference/index.md#plasser2012-charge-transfer). h<sub>A</sub>, e<sub>B</sub> are not normalized; each sums to Ω. NDOs are C<sub>a</sub> v<sub>k</sub>.
-* `SSR CT OMEGA ATOMS`, the hole/particle populations and `SSR NDO AO` have no bare (cassette 0) alias.
 
 Ref: [Plasser et al., J. Chem. Phys. 2014, 141, 024106](https://reksstudio.github.io/manual/reference/index.md#plasser2014-exciton-formalism); [Bäppler et al., Phys. Rev. A 2014, 90, 052521](https://reksstudio.github.io/manual/reference/index.md#bappler2014-exciton).
 
@@ -1041,7 +1065,7 @@ Ref: [Plasser et al., J. Chem. Phys. 2014, 141, 024106](https://reksstudio.githu
 
 Charge moved between fragments, TheoDORE CT number, participation ratios PR<sub>h</sub>, PR<sub>e</sub>, PR, DEL, localization POS, and Löwdin hole and electron populations per fragment.
 
-On: `SI_REKS_ANALYSIS` `EXCITON` (default: on)
+On: `SI_REKS_ANALYSIS` `EXCITON` (default: off)
 
 For: a molecule of at least 2 fragments (`--` separators), no ghost fragments or atoms; pairs I \< J
 
@@ -1068,11 +1092,11 @@ $$
 
    Transition   q_moved [e]              CT      PR_h      PR_e        PR       DEL       POS
    ------------------------------------------------------------------------------------------
-   S0->S1          0.001242        0.546581  1.999999  1.999991  1.999995  1.999999  1.500369
-   S0->S2          0.086897        0.990373  1.827131  1.829917  1.828524  1.999996  1.500680
-   S0->S3          0.086659        0.824321  1.950084  1.950696  1.950390  1.999999  1.499748
-   S0->S4          0.000887        0.557573  1.999991  1.999999  1.999995  1.999996  1.500740
-   S0->S5          0.000645               -         -         -         -         -         -
+   S0->S1          0.001243        0.546581  1.999999  1.999991  1.999995  1.999999  1.500368
+   S0->S2          0.086744        0.990392  1.827652  1.830430  1.829041  1.999996  1.500679
+   S0->S3          0.086507        0.824316  1.950256  1.950865  1.950561  1.999999  1.499749
+   S0->S4          0.000886        0.557573  1.999991  1.999999  1.999995  1.999996  1.500741
+   S0->S5          0.000653               -         -         -         -         -         -
 [...]
    dN_F = Lowdin population of F in (J - I). CT = TheoDORE CT number: fraction of
    the excitation with hole and electron on different fragments (both directions summed).
@@ -1087,16 +1111,16 @@ $$
    Hole h_F
    Fragment        S0->S1      S0->S2      S0->S3      S0->S4      S1->S2      S1->S3      S1->S4      S2->S3      S2->S4      S3->S4
    ----------------------------------------------------------------------------------------------------------------------------------
-   F1            0.497255    0.283262    0.276710    0.362937    0.305337    0.340950    0.293188    0.271111    0.120188    0.127571
-   F2            0.497255    0.283262    0.276710    0.362937    0.305337    0.340950    0.293188    0.271111    0.120188    0.127571
+   F1            0.497232    0.283079    0.280083    0.358853    0.305337    0.339612    0.294757    0.269643    0.122932    0.129416
+   F2            0.497232    0.283079    0.280083    0.358853    0.305337    0.339612    0.294757    0.269643    0.122932    0.129416
    ----------------------------------------------------------------------------------------------------------------------------------
 [...]
    h_F, e_F = hole and electron populations of the transition density (Lowdin).
 ```
 
-Stored: `SSR CT FRAGMENT DESCRIPTORS K=<e>` (columns \[CT, PR_h, PR_e, PR, DEL, POS]), `SSR CT FRAGMENT HOLE POPULATIONS K=<e>`, `SSR CT FRAGMENT PARTICLE POPULATIONS K=<e>`
+Stored: `SSR CT FRAGMENT DESCRIPTORS` (pairs × 6: CT, PR_h, PR_e, PR, DEL, POS), `SSR CT FRAGMENT HOLE POPULATIONS (IN CASSETTE <e>)`, `SSR CT FRAGMENT PARTICLE POPULATIONS (IN CASSETTE <e>)` (pairs × fragments)
 
-* q<sub>moved</sub> and Net ΔN<sub>F</sub> are printed, not stored. The fragment populations have no bare (cassette 0) alias.
+* q<sub>moved</sub> and Net ΔN<sub>F</sub> are printed, not stored.
 * Ω<sub>FG</sub> sums the atom-pair Ω<sub>AB</sub> of [Exciton descriptors, hole and electron populations, natural difference orbitals](#exciton) over the fragments; F in POS is 1-based; N<sup>L</sup><sub>F</sub> is the Löwdin active population of fragment F. CT to POS print `-` when Ω \< 0.05; q<sub>moved</sub> is always printed.
 * The fragment line (`F1 = atoms 1-3, F2 = atoms 4-6`) shows the partition used.
 
@@ -1134,8 +1158,8 @@ $$
    FCD (fragment charge difference), all pairs of states
    Coupling     V_F Lowdin [Eh]    V_F Lowdin [meV]   V_F Mulliken [Eh]  V_F Mulliken [meV]
    -------------------------------------------------------------------------------------------
-   S0/S2              -0.013292            -361.700           -0.010127            -275.583
-   S0/S3               0.055030            1497.452            0.049473            1346.228
+   S0/S2              -0.013300            -361.913           -0.010138            -275.881
+   S0/S3              -0.055058           -1498.199           -0.049510           -1347.228
 [...]
    -------------------------------------------------------------------------------------------
    91 of 120 pairs not printed (|D_I - D_J| < 0.1)
@@ -1152,29 +1176,29 @@ $$
 FSD (fragment spin difference), all pairs of states
 Coupling     V_F Lowdin [Eh]    V_F Lowdin [meV]
 ------------------------------------------------
-T1/T2              -0.034032            -926.062
-T1/T3               0.041666            1133.783
-T1/T4               0.087446            2379.528
-T1/T5               0.005415             147.343
+T1/T2               0.033841             920.861
+T1/T3              -0.042301           -1151.079
+T1/T4               0.086969            2366.538
+T1/T5              -0.006455            -175.648
 
-T2/T3              -0.093548           -2545.569
-T2/T4               0.119788            3259.591
-T2/T5              -0.001567             -42.650
+T2/T3              -0.094402           -2568.813
+T2/T4              -0.120260           -3272.430
+T2/T5              -0.002421             -65.886
 
-T3/T4              -0.038379           -1044.358
-T3/T5               0.005782             157.331
+T3/T4               0.037771            1027.799
+T3/T5               0.006001             163.291
 
-T4/T5              -0.011392            -309.979
+T4/T5               0.014133             384.570
 ------------------------------------------------
 Diabatic coupling V_F between F1 and F2: FCD = charge-transfer coupling, D = q(F1) - q(F2);
 FSD = spin energy-transfer coupling, D = s(F1) - s(F2), s = Lowdin spin population.
 Larger |V_F| = stronger inter-fragment coupling. Printed: pairs with |D_I - D_J| >= 0.1.
 ```
 
-Stored: `SSR FCD LOWDIN COUPLINGS <F> <G> K=<e>`, `SSR FCD MULLIKEN COUPLINGS <F> <G> K=<e>`, `SSR FED COUPLINGS <F> <G> K=<e>`, `SSR FSD COUPLINGS <F> <G> K=<e>` (with the sector prefix)
+Stored: `SSR FCD LOWDIN COUPLINGS (FRAGMENTS <F> <G>)`, `SSR FCD MULLIKEN COUPLINGS (FRAGMENTS <F> <G>)`, `SSR FED COUPLINGS (FRAGMENTS <F> <G>)`, `SSR FSD COUPLINGS (FRAGMENTS <F> <G>)` (states × states; F, G from 1)
 
 * States m \< n of one cassette, fragments F \< G; q<sub>A</sub> are the state and transition charges ([Atomic charges of the states (unrelaxed)](#atomic-charges), [Transition charges](#transition-charges)), G<sup>F</sup> the Löwdin projector on the atoms of F. V carries the sign of D<sub>mn</sub>, which follows the state phases; compare |V| with literature values. `*` marks a row where the Löwdin and Mulliken FCD values differ in sign or by more than a factor of 2.
-* Computes the state and transition charges, and in a 2S > 0 cassette the Löwdin spins, without printing or storing them when those blocks are not listed. No bare alias.
+* Computes the state and transition charges, and in a 2S > 0 cassette the Löwdin spins, without printing or storing them when those blocks are not listed.
 * FSD: V is invariant to the scale of D, so the M<sub>S</sub> of s cancels. FED is not computed in a 2S > 0 cassette.
 
 Ref: FCD: [Voityuk and Rösch, J. Chem. Phys. 2002, 117, 5607](https://reksstudio.github.io/manual/reference/index.md#voityuk2002-fcd); FED: [Hsu et al., J. Phys. Chem. C 2008, 112, 1204](https://reksstudio.github.io/manual/reference/index.md#hsu2008-fed); FSD: [You and Hsu, J. Chem. Phys. 2010, 133, 074105](https://reksstudio.github.io/manual/reference/index.md#you2010-fsd).
@@ -1185,7 +1209,7 @@ Active 1-RDMs of the adiabatic states (bra I) and diabatic 1-RDMs over the confi
 
 On: `SI_REKS_ANALYSIS` `DENSITIES`; diabatic: `REKS_REPORT_LEVEL` ≥ 3 (default: on)
 
-For: `SSR 1-RDM ACTIVE STATE=<k>`: k below the number of stored states
+For: the m stored states
 
 Units: electrons
 
@@ -1195,11 +1219,9 @@ $$
 \rho^{(IJ)}_{pq} = \langle I|\hat E_{pq}|J\rangle
 $$
 
-Stored: `SSR 1-RDM ACTIVE STATE=<k> K=<e>`, `SSR 1-RDM ADIABATIC K=<e>` (row I·m + J, column p·N + q), `SSR 1-RDM DIABATIC SPARSE K=<e>`; 2S > 0: `SSR SPIN 1-RDM ACTIVE STATE=<k> K=<e>`, the active spin density of the M<sub>S</sub> = S component, same layout (with the sector prefix)
+Stored: `SSR ACTIVE 1-RDMS (IN CASSETTE <e>)` (row I·m + J, column p·M + q; state k = row k·m + k), `SSR CONFIGURATION 1-RDMS SPARSE (IN CASSETTE <e>)`; 2S > 0: `SSR ROOT <n> (IN CASSETTE <e>) ACTIVE SPIN 1-RDM` (M × M), the active spin density of the M<sub>S</sub> = S component
 
 Files: cube files via `psi4.cubeprop(wfn)` with `CUBEPROP_TASKS` `SSR_DENSITIES` (`SSR_D_<label>_cassette<e>.cube`), `SSR_DIFFERENCE_DENSITIES` (`SSR_DD_<label>-<label 0>_cassette<e>.cube`), `SSR_TRANSITION_DENSITIES` (`SSR_TD_<label I>-<label J>_cassette<e>.cube`)
-
-* `REKS_REPORT_LEVEL` 5 dumps ρ<sup>(k)</sup> and the diabatic blocks as `[DEBUG]` text.
 
 ### Spin energetics {#spin-energetics}
 
@@ -1226,15 +1248,15 @@ $$
 
     Spins  Low-spin state   High-spin state    E(low spin) [Eh]   E(high spin) [Eh]    Gap [eV]        J [Eh]   J [cm^-1]  Lowering(lo) [eV]  Lowering(hi) [eV]
     -----------------------------------------------------------------------------------------------------------------------------------------------------------
-    S/T    S0 (cassette 0)  T1 (cassette 1)    -78.300443969671    -78.279831019196       0.561     -0.010306    -2262.01              0.406              0.106
+    S/T    S0 (cassette 0)  T1 (cassette 1)    -78.300443970464    -78.279831017158       0.561     -0.010306    -2262.01              0.406              0.106
     -----------------------------------------------------------------------------------------------------------------------------------------------------------
-    Spins = the two spin multiplicities compared (S/T = singlet/triplet). Low-/high-spin state = lowest state of each multiplicity over all cassettes.
+    Spins = the two spin multiplicities compared (S, D, T, Qa, Q, Sx, Sp by 2S = 0..6). Low-/high-spin state = lowest state of each multiplicity over all cassettes.
     Gap = E(high spin) - E(low spin). Lowering(lo/hi) = SI lowering of that state, min_i H_ii - E.
     J = -Gap/(2 S_high), for H = -2J S_A.S_B. J is a spin-coupling constant only if
     the two states have the same open-shell orbitals and similar SI lowering.
 ```
 
-Stored: `REKS HEISENBERG J`, `REKS HEISENBERG J SPINS` (rows \[2S_lo, 2S_hi])
+Stored: `SSR HEISENBERG J` (1 × n), `SSR HEISENBERG J SPIN SECTORS` (rows \[2S_lo, 2S_hi])
 
 * With three or more manifolds the block prints the ratio J(T/Q)/J(S/T); ratio 1 = one J for all spin pairs (Landé interval rule).
 * J is a spin-coupling constant only if the two states have the same open-shell orbitals and similar SI lowering (`Lowering(lo)`, `Lowering(hi)`).
@@ -1259,7 +1281,7 @@ Units: e a<sub>0</sub> (dipole; printed also D); e a<sub>0</sub><sup>2</sup> (qu
     State     mu_x [e a0]  mu_y [e a0]  mu_z [e a0]  |mu| [e a0]     |mu| [D]
     -------------------------------------------------------------------------
     S1           0.000000     0.000000    -0.009032     0.009032     0.022956
-    S2           0.000000     0.000000    -0.370331     0.370331     0.941288
+    S2           0.000000     0.000000    -0.370408     0.370408     0.941482
     -------------------------------------------------------------------------
     Dipole moment of each state with orbital relaxation, mu = -dE/d(field).
 ```
@@ -1271,8 +1293,8 @@ Units: e a<sub>0</sub> (dipole; printed also D); e a<sub>0</sub><sup>2</sup> (qu
    ----------------------------------------------------------------------------------------
    S1    Q_ij         -9.043299    0.000000    0.000000  -10.695051    0.000000   -7.602565
          Q_tl_ij       0.070340    0.000000    0.000000   -1.581413    0.000000    1.511073
-   S2    Q_ij         -8.797708    0.000000    0.000000  -11.655691    0.000000   -7.612198
-         Q_tl_ij       0.557491    0.000000    0.000000   -2.300492    0.000000    1.743001
+   S2    Q_ij         -8.797714    0.000000    0.000000  -11.655657    0.000000   -7.612226
+         Q_tl_ij       0.557485    0.000000    0.000000   -2.300458    0.000000    1.742973
    ----------------------------------------------------------------------------------------
    Quadrupole moment of each state with orbital relaxation (e a0^2). Q_ij = full Cartesian
    tensor (nuclei + electrons); Q_tl = traceless part, Q_tl_ij = Q_ij - tr(Q)/3 delta_ij.
@@ -1284,20 +1306,19 @@ Units: e a<sub>0</sub> (dipole; printed also D); e a<sub>0</sub><sup>2</sup> (qu
    Mulliken
    Atom                S1          S2
    ----------------------------------
-   C1           -0.362198   -0.421300
-   H2            0.180277    0.190662
-   H3            0.180277    0.190662
-   C4           -0.360926   -0.365201
-   H5            0.181285    0.202589
-   H6            0.181285    0.202589
+   C1           -0.362198   -0.421503
+   H2            0.180277    0.190664
+   H3            0.180277    0.190664
+   C4           -0.360926   -0.364996
+   H5            0.181285    0.202585
+   H6            0.181285    0.202585
    ----------------------------------
 ```
 
-Stored: `SSR ROOT <r> RELAXED DIPOLE CASSETTE <e>`, `SSR ROOT <r> RELAXED QUADRUPOLES CASSETTE <e>`, `SSR ROOT <r> RELAXED MULLIKEN CHARGES CASSETTE <e>`, `SSR ROOT <r> RELAXED LOWDIN CHARGES CASSETTE <e>`, `SSR ROOT <r> RELAXED DENSITY CASSETTE <e>` (AO); `CURRENT DIPOLE` = relaxed dipole of the followed root when it is listed, otherwise unset
+Stored: `SSR ROOT <n> RELAXED DIPOLE`, `SSR ROOT <n> RELAXED QUADRUPOLES`, `SSR ROOT <n> RELAXED MULLIKEN CHARGES`, `SSR ROOT <n> RELAXED LOWDIN CHARGES`, `SSR ROOT <n> (IN CASSETTE <e>) RELAXED DENSITY` (AO × AO); `CURRENT DIPOLE` = relaxed dipole of the followed root when it is listed, otherwise unset
 
 Files: cube `CUBEPROP_TASKS` `SSR_DENSITIES`: `SSR_D_<label>_relaxed_cassette<e>.cube`
 
-* The charges of each state sum to the molecular charge.
 * The EKT block prints the count of the negative natural occupations of P<sup>r</sup> ([Unrelaxed and relaxed densities](https://reksstudio.github.io/manual/concepts/index.md#densities), [EKT ionization energies, pole strengths and Dyson orbitals of SI states](#ekt-states)).
 
 #### Bond indices of the relaxed density {#relaxed-bond-indices}
@@ -1310,7 +1331,7 @@ Mayer and Wiberg–Löwdin indices of P<sup>r</sup>.
 
 * **Printed:** no
 
-* **Stored:** `SSR ROOT <r> RELAXED MAYER INDICES CASSETTE <e>`, `SSR ROOT <r> RELAXED WIBERG LOWDIN INDICES CASSETTE <e>` (natom × natom)
+* **Stored:** `SSR ROOT <n> RELAXED MAYER INDICES`, `SSR ROOT <n> RELAXED WIBERG LOWDIN INDICES` (atoms × atoms)
 
 #### EKT ionization energies, pole strengths and Dyson orbitals of SI states {#ekt-states}
 
@@ -1340,27 +1361,25 @@ $$
     S1
     Peak    IP [eV]  E(cation)-E(S0) [eV]     eps [Eh]  Strength  occ(MO)   Dyson orbital (MO share [%])   Flag
     ------------------------------------------------------------------------------------------------------------------------------
-       1      4.800                 8.039    -0.176391   0.67274  1.02815   10A(d)  94.1, 12A 5.4          active + off occ/2
+       1      4.800                 8.039    -0.176391   0.67274  1.02815   10A(d)  94.1, 12A 5.5          active + off occ/2
        2      5.415                 8.654    -0.198985   0.48915  0.97185   8A(b)   99.8                   active
        3      9.552                12.791    -0.351039   0.84157  1.91972   7A(a)   99.3                   active + off occ/2
 [...]
     ------------------------------------------------------------------------------------------------------------------------------
-    10 rows = one per natural orbital of P^r with occupation > 1e-06; sum of strengths = 8.05132 (sum rule: half the sum of these occupations).
-    P^r: 8 negative natural occupations, lowest -9.367e-02; strengths may leave 0..1 by as much.
+    10 rows = one per natural orbital of P^r with occupation > 1e-06; sum of strengths = 8.04658 (sum rule: half the sum of these occupations).
+    P^r: 9 negative natural occupations, lowest -8.360e-02; strengths may leave 0..1 by as much.
 [...]
     Strength = pole strength per spin orbital (0..1), ~ occ(MO)/2 for a Dyson orbital dominated by one MO;
     occ(MO) = unrelaxed occupation of the leading MO; Dyson orbital = MO shares d_p^2/Strength in %.
     Flag: active = ionization from an active MO, IP error of order 1 eV possible;
           off occ/2 = strength differs from occ(MO)/2;
-          low-occ = ionization from a weakly occupied MO (occ(MO) < 0.1), not numbered;
-          weak = strength < 0.05.
-    W, P^r = relaxed energy-weighted density and relaxed density of the state.
+[...]
     Absolute IPs carry a functional-dependent shift; only peak spacings are reliable.
 ```
 
-Stored: `SSR EKT IONIZATION ENERGIES ROOT <r> CASSETTE <e>`, `SSR EKT POLE STRENGTHS ROOT <r> CASSETTE <e>`, `SSR EKT NATURAL OCCUPATIONS ROOT <r> CASSETTE <e>`, `SSR DYSON ORBITALS MO ROOT <r> CASSETTE <e>`, `SSR DYSON ORBITALS AO ROOT <r> CASSETTE <e>`
+Stored: `SSR ROOT <n> EKT IONIZATION ENERGIES`, `SSR ROOT <n> EKT POLE STRENGTHS`, `SSR ROOT <n> EKT NATURAL OCCUPATIONS`, `SSR ROOT <n> (IN CASSETTE <e>) MO DYSON ORBITALS`, `SSR ROOT <n> (IN CASSETTE <e>) DYSON ORBITALS` (AO × poles)
 
-Files: `<prefix>.dyson.<label>_cassette<e>.molden` (`MOLDEN_WRITE`; Ene = −IP, Occup = pole strength)
+Files: `<prefix>.dyson.<label>_cassette<e>.molden` (`REKS_MOLDEN_FOR` `DYSON`; Ene = −IP, Occup = pole strength)
 
 * W is the symmetrized energy-weighted density of the state's response, P = P<sup>r</sup> in the MO basis. The problem is solved in the natural orbitals of P with occupations p<sub>a</sub> above `REKS_EKT_OCC_TOL`; smaller and negative ones are dropped.
 * States of a 2S > 0 cassette: spin-averaged EKT (spin-summed P<sup>r</sup>); strength = α/β average of the pole strengths.
@@ -1375,13 +1394,13 @@ Extended Koopmans' theorem on the generalized Fock matrix W and the fractional-o
 
 * **On:** `REKS_EKT` true and no state listed in `SI_REKS_PROPERTY_FOR` (default: off)
 
-* **For:** the SCF finalize of `energy()` and `gradient()`
+* **For:** `energy()` and `gradient()`
 
 * **Units:** E<sub>h</sub> (stored); eV (printed IP), E<sub>h</sub> (printed ε)
 
-* **Stored:** `REKS EKT IONIZATION ENERGIES`, `REKS EKT POLE STRENGTHS`, `REKS EKT NATURAL OCCUPATIONS`, `REKS DYSON ORBITALS MO`, `REKS DYSON ORBITALS AO` (sector form `REKS SECTOR <s> EKT ...` when the SA ensemble lies in run sector s above 0)
+* **Stored:** `SA-REKS EKT IONIZATION ENERGIES`, `SA-REKS EKT POLE STRENGTHS`, `SA-REKS EKT NATURAL OCCUPATIONS`, `SA-REKS MO DYSON ORBITALS (IN SPIN SECTOR <2S>)`, `SA-REKS DYSON ORBITALS (IN SPIN SECTOR <2S>)`, 2S the manifold of the SA pool; the first three without `(IN SPIN SECTOR <2S>)` only when it is the lowest manifold of the run
 
-* **Files:** `<prefix>.dyson.sa.molden` (`sector<s>_sa` for s above 0) (`MOLDEN_WRITE`)
+* **Files:** `<prefix>.dyson.sa.molden`, `<prefix>.dyson.sa_2s<2S>.molden` when the SA pool is not on the lowest manifold (`REKS_MOLDEN_FOR` `DYSON`)
 
 - The equations of [EKT ionization energies, pole strengths and Dyson orbitals of SI states](#ekt-states) with W the symmetrized generalized Fock matrix and P = diag(2f), f = 1 (core), n/2 (active), 0 (virtual).
 - The `State analysis` line of `REKS_EKT` then names the SA-REKS ensemble.
@@ -1415,21 +1434,21 @@ $$
 ```
 
 ```log
-==> Gradient of S2, cassette 0 <==
+==> Gradient of S1, cassette 0 <==
 
-    E = -78.172150374308 Eh
+    E = -78.181411799600 Eh
 
-    Gradient dE/dR of S2 (cassette 0) [Eh/a0]
+    Gradient dE/dR of S1 (cassette 0) [Eh/a0]
     Atom                  X                  Y                  Z
     -------------------------------------------------------------
-    C1       0.000000000000     0.000000000000    -0.075254969375
-    H2       0.004012538035     0.000000000000     0.019099258469
-    H3      -0.004012538035     0.000000000000     0.019099258469
-    C4      -0.000000000001     0.000000000000     0.057911423691
-    H5       0.015107910717     0.000000000000    -0.010427485627
-    H6      -0.015107910717     0.000000000000    -0.010427485627
+    C1       0.000000000000     0.000000000000    -0.044084342974
+    H2       0.007401693887     0.000000000000    -0.001232538380
+    H3      -0.007401693887     0.000000000000    -0.001232538380
+    C4      -0.000000000001     0.000000000000     0.050609934758
+    H5       0.013913877071     0.000000000000    -0.002030257512
+    H6      -0.013913877070     0.000000000000    -0.002030257512
     -------------------------------------------------------------
-    max |g| = 7.525e-02 Eh/a0   rms |g| = 2.410e-02 Eh/a0   |sum over atoms| = 1.1e-14 Eh/a0
+    max |g| = 5.061e-02 Eh/a0   rms |g| = 1.669e-02 Eh/a0   |sum over atoms| = 1.3e-14 Eh/a0
 ```
 
 ```log
@@ -1438,14 +1457,14 @@ $$
 -Total Gradient:
    Atom            X                  Y                   Z
   ------   -----------------  -----------------  -----------------
-     1       -0.000000000000    -0.000000000000    -0.044084341933
-     2        0.007401694804     0.000000000000    -0.001232538601
-     3       -0.007401694804     0.000000000000    -0.001232538601
+     1       -0.000000000000     0.000000000000    -0.044084342974
+     2        0.007401693887    -0.000000000000    -0.001232538380
+     3       -0.007401693887    -0.000000000000    -0.001232538380
 [...]
     Returned gradient of S1 (cassette 0).
 ```
 
-Stored: `SSR ROOT <r> GRADIENT CASSETTE <e>`; `CURRENT ENERGY` and `REKS TARGET STATE ENERGY` (followed root, set in `energy()` too); `CURRENT GRADIENT`, `SCF TOTAL GRADIENT` (followed root)
+Stored: `SSR ROOT <n> TOTAL GRADIENT` (atoms × 3); `CURRENT ENERGY` (followed root, set in `energy()` too); `CURRENT GRADIENT`, `SCF TOTAL GRADIENT` (followed root)
 
 * The followed state (`*`) and `CURRENT ENERGY`: [`SI_REKS_GRAD`](https://reksstudio.github.io/options/SI_REKS_GRAD.md).
 * A root within `REKS_GRAD_DEGEN_TOL` (10<sup>-6</sup> E<sub>h</sub>) of another physical root of its cassette is computed with a warning.
@@ -1493,25 +1512,24 @@ $$
 ```log
 ==> NAC S1/S2, cassette 0 <==
 
-    E(S2) - E(S1) = 0.009261423516 Eh = 0.252 eV
+    E(S2) - E(S1) = 0.009261514036 Eh = 0.252 eV
 
     Nonadiabatic coupling d_12 = <S1|d/dR S2> [1/a0]
     Atom                  X                  Y                  Z
     -------------------------------------------------------------
-    C1       0.000000000000     5.207065892948     0.000000000001
-    H2      -0.000000000001    -1.584259370890    -0.000000000001
-    H3       0.000000000001    -1.584259370891    -0.000000000001
-    C4       0.000000000000    -6.162643638623     0.000000000001
-    H5       0.000000000001     2.059102095021     0.000000000000
-    H6      -0.000000000001     2.059102095022     0.000000000000
+    C1       0.000000000000    -5.912274358561    -0.000000000009
+    H2      -0.000000000001     1.797613165105     0.000000000005
+    H3       0.000000000001     1.797613165103     0.000000000004
+    C4       0.000000000000     6.877938308657    -0.000000000005
+    H5       0.000000000000    -2.277504206816     0.000000000003
+    H6      -0.000000000001    -2.277504206814     0.000000000003
     -------------------------------------------------------------
-    |d_12| = 8.865e+00 1/a0   |E(S2) - E(S1)| |d_12| = 8.210e-02 Eh/a0
-    |d_model| = 5.711e+00, |d_residual| = 3.169e+00 (1/a0)
-    sum over atoms of d_12       = (-3.317e-15, -5.892e-03,  2.197e-13) 1/a0
-    -p from the velocity moments = (-2.675e-15, -5.892e-03,  2.217e-13) 1/a0   consistent (deviation 6.6e-14)
+    |d_12| = 9.955e+00 1/a0   |E(S2) - E(S1)| |d_12| = 9.220e-02 Eh/a0
+    sum over atoms of d_12       = (-2.913e-15,  5.882e-03, -1.922e-13) 1/a0
+    -p from the velocity moments = (-2.515e-15,  5.882e-03, -1.888e-13) 1/a0   consistent (deviation 2.7e-13)
 ```
 
-Stored: `SSR NAC <I> <J> CASSETTE <e>`, `SSR NAC MODEL <I> <J> CASSETTE <e>`, `SSR NAC RESIDUAL <I> <J> CASSETTE <e>`; the root gradients `SSR ROOT <I> GRADIENT CASSETTE <e>`, `SSR ROOT <J> GRADIENT CASSETTE <e>`
+Stored: `SSR ROOT <I> -> ROOT <J> NONADIABATIC COUPLING` (atoms × 3); the root gradients `SSR ROOT <I> TOTAL GRADIENT`, `SSR ROOT <J> TOTAL GRADIENT`
 
 * The sum rule is checked against −p from the velocity moments only when `SI_REKS_ANALYSIS` computes them (`E_TDM_VEL` or `M_TDM`); the line ends with `consistent` when the deviation is ≤ 10<sup>-6</sup>, otherwise it reads `deviation …` without `consistent`. Without the moments the legend prints `-p_12 requires SI_REKS_ANALYSIS E_TDM_VEL`.
 * The header prints the gap of the pair ([Quasi-degenerate roots](https://reksstudio.github.io/manual/diagnose/index.md#diag-quasi-degenerate)).
@@ -1563,7 +1581,7 @@ $$
     |h~|                     Eh/a0     2.373678e-03
 [...]
     P                                  9.808603e+01    sloped (P > 1)
-    B                                  9.158309e-02    bifurcating (B < 1)
+    B                                  9.158325e-02    bifurcating (B < 1)
     ----------------------------------------------------------------------
 [...]
     P < 1 peaked, > 1 sloped;  B < 1 bifurcating, > 1 single path.
@@ -1573,7 +1591,7 @@ $$
 CI topography T1/T2: not printed, E(T2) - E(T1) = 1.493 eV > 0.136 eV (5 mEh, REKS_CI_TOPOGRAPHY_GAP).
 ```
 
-Stored: `SSR CI TOPOGRAPHY <I> <J> CASSETTE <e>` (1 × 12: |g̃|, |h̃|, φ, s<sub>x</sub>, s<sub>y</sub>, δ<sub>gh</sub>, Δ<sub>gh</sub>, σ, θ<sub>s</sub>, P, B, E<sub>B</sub> − E<sub>A</sub>), `SSR CI G <I> <J> CASSETTE <e>`, `SSR CI H <I> <J> CASSETTE <e>`
+Stored: `SSR ROOT <I> -> ROOT <J> CONICAL INTERSECTION TOPOGRAPHY` (1 × 12: |g̃|, |h̃|, φ, s<sub>x</sub>, s<sub>y</sub>, δ<sub>gh</sub>, Δ<sub>gh</sub>, σ, θ<sub>s</sub>, P, B, E<sub>B</sub> − E<sub>A</sub>), `SSR ROOT <I> -> ROOT <J> BRANCHING PLANE G` (g̃), `SSR ROOT <I> -> ROOT <J> BRANCHING PLANE H` (h̃) (atoms × 3)
 
 * A is the lower root; d<sub>AB</sub> is the full NAC (model + residual). The branch of φ gives |g̃| ≥ |h̃|, so Δ<sub>gh</sub> ∈ \[0, 1] and θ<sub>s</sub> ∈ \[0, π/2]. P is infinite when |h̃| vanishes, B when Δ<sub>gh</sub> vanishes.
 

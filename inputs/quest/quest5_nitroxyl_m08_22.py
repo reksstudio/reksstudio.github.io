@@ -1,0 +1,50 @@
+import os
+
+import psi4
+
+psi4.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "8")))
+psi4.set_memory(os.environ.get("PSI4_MEMORY", "10 GB"))
+psi4.core.set_output_file("mac_npi22_TT1_reks22.out", False)
+psi4.geometry("""
+0 1
+O 0.11165478 0.00000000 1.14017824
+N -0.23694895 0.00000000 -0.01899356
+H 0.62529418 0.00000000 -0.62118467
+units angstrom
+symmetry c1
+no_reorient
+no_com
+""")
+psi4.set_options({'basis': 'aug-cc-pvtz',
+ 'scf_type': 'mem_df',
+ 'scf_subtype': 'auto',
+ 'df_scf_guess': False,
+ 'maxiter': 150,
+ 'e_convergence': 9,
+ 'd_convergence': 7,
+ 'level_shift': 0.5,
+ 'level_shift_cutoff': 0.0,
+ 'level_shift_adapt': True,
+ 'dft_grid_name': 'SG1',
+ 'guess': 'read',
+ 'diis': False,
+ 'soscf': False,
+ 'reks_gvb_diis': True,
+ 'reks_diis_formulation': 'ORBITAL',
+ 'reks_use_trah': False,
+ 'fail_on_maxiter': False,
+ 'molden_write': True,
+ 'reks_molden_for': [],
+ 'reference': 'reks',
+ 'reks_report_level': 3,
+ 'reks': [2, 2],
+ 'sa_reks_configs': [['PPS1', 'OSS1'], ['T1']],
+ 'sa_reks_extra': [[1, 1, 0, 0]],
+ 'sa_reks_weights': [0.25, 0.25, 0.25, 0.25],
+ 'sa_reks_2spin': [0, 2],
+ 'si_reks_configs': [[['full']], [['full']]],
+ 'si_reks_2spin': [0, 2],
+ 'si_reks_store_states': [3, 1],
+ 'si_reks_report_states': 20})
+E, wfn = psi4.energy("m08so", restart_file="npi22_TT1_reks22.wfn.npy", return_wfn=True)
+wfn.to_file("mac_npi22_TT1_reks22.wfn")

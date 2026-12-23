@@ -2,13 +2,15 @@
 
 HTML: <https://reksstudio.github.io/main/results/dissociation/h10/>
 
-Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 builds of these outputs: d651cd634 (kk/reks.v42) H₂, H₄, H₆, H₈, C₂H₄, N₂, C₂H₂, C₂; 0f8741657 (kk/reks.v22) H₁₀. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
 # H<sub>10</sub>: SSR(10,10) dissociation
 
-BH\&HLYP/6-31G(d) · 29082SI-7SA-REKS(10,10) · R 0.70–4.80 Å · 83 points · FCI out of reach at this size
+Ten hydrogen atoms are pulled apart at once. S0 − 10 E(H) at 4.80 Å: −47.6 mE<sub>h</sub>.
+
+BH\&HLYP/6-31G(d) · 29082SI-7SA-REKS(10,10) · R 0.70–4.80 Å · 83 points · no FCI reference computed
 
 [Curves](#curves) · [Numbers](#numbers) · [Calculations](#calculations)
 
@@ -24,7 +26,7 @@ H₁₀ SSR(10,10): S0 energy along R(H–H) from 0.7 to 4.8 Å; natural occupat
 
 H₁₀ SSR(10,10): S0 energy along R(H–H) from 0.7 to 4.8 Å; natural occupations below
 
-PECs for H<sub>10</sub> from SSR(10,10)/BH\&HLYP (solid line) and KS-DFT (dashed grey); thin curves denote excited states, and the short dashed segment marks the energy of isolated atoms. Lower panel: natural occupations n<sub>i</sub> of S0; dotted: R<sub>e</sub> of S0.
+H<sub>10</sub>: S0 of SSR(10,10)/BH\&HLYP/6-31G(d) (solid line), KS DFT (dashed grey); thin curves: excited states; short dashed segment: energy of the isolated atoms. Lower panel: natural occupations n<sub>i</sub> of S0; dotted: R<sub>e</sub> of S0.
 
 H10: active orbitals along the dissociation
 
@@ -122,21 +124,25 @@ Table: S0 and n<sub>i</sub> of S0 at every R
 
 ## Calculations
 
-The REKS/SSR calculations for the hydrogen chains were executed using a state-averaged ensemble that included the PPS1 configuration and all OSSx configurations generated within the same GVB orbital pairing scheme. To ensure stable SCF convergence, a high-spin determinant was incorporated into the ensembles. All density functional calculations utilized the BH\&HLYP functional. For the REKS/SSR calculations, initial guess orbitals were generated via standard KS-DFT calculations using the identical density functional and basis set. Potential energy curves were scanned at an increment of 0.05 Å.
+SA ensemble: PPS1 and all OSS configurations of the same pairing scheme; a high-spin determinant in the average keeps the SCF stable. Functional BH\&HLYP throughout. Starting orbitals: KS DFT with the same functional and basis set. Scan at an increment of 0.05 Å. Isolated atoms 10 E(H): the chain at the largest R with the high-spin determinant alone, computed in the REKS module of Psi4.
 
 Method: SI-SA-REKS(10,10) = SSR(10,10); 29082SI-7SA-REKS(10,10)
 
 SA pool: PPS1 0.142857, OSS1 0.142857, OSS2 0.142857, OSS3 0.142857, OSS4 0.142857, OSS5 0.142857, all-α determinant 0.142857
 
-SI: catalogue configuration set full; 2S = 0: 29082 configurations
+SI: catalog configuration set full; 2S = 0: 29082 configurations. Configurations of different pairing schemes overlap; the SI has one state per linearly independent configuration: 29082 configurations, 9744 states
 
 Functional, basis: BH\&HLYP/6-31G(d)
 
-SCF: DF, energy/density thresholds 1.00e-07/1.00e-05, grid 75 × 302
+SCF: DF, energy/density thresholds 1.00e-07/1.00e-05, grid SG1
+
+Orbital solver: TRAH
 
 Coordinate: R(H–H); linear H chain, equal spacing R(H–H)
 
 R window: R 0.700–4.800 Å, 83 points
+
+Psi4: 0f8741657 (kk/reks.v22)
 
 [← H<sub>8</sub>](https://reksstudio.github.io/main/results/dissociation/h8/index.md) · [Back to the curves](https://reksstudio.github.io/main/results/dissociation/index.md#h10) · [C<sub>2</sub>H<sub>4</sub> →](https://reksstudio.github.io/main/results/dissociation/c2h4/index.md)
 

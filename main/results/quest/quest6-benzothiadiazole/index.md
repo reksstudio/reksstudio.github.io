@@ -1,8 +1,8 @@
-# benzothiadiazole — QUEST — REKS Studio
+# benzothiadiazole (QUEST6) — QUEST — REKS Studio
 
 HTML: <https://reksstudio.github.io/main/results/quest/quest6-benzothiadiazole/>
 
-Psi4 commit of these outputs: ddc2f581c (kk/reks.v42). Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 commit of these outputs: baff8fb12 (kk/reks.v42). Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -10,7 +10,11 @@ Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksst
 
 QUEST6: SSR vertical excitation energies of every active space against the TBE; BH\&HLYP / M08-SO / ωB97X; aug-cc-pVTZ.
 
-[S1](#s1) · [S2](#s2) · [T1](#t1) · [T2](#t2) · [Orbitals](#orbitals)
+S1: order in the TBE list of QUEST6, which holds intramolecular charge-transfer states only; S1 is in general not the lowest singlet.
+
+[benzothiadiazole in QUEST7](https://reksstudio.github.io/main/results/quest/quest7-benzothiadiazole/index.md): S1, S2, T1 and T2.
+
+[S1](#s1) · [Orbitals](#orbitals)
 
 ![benzothiadiazole: drawing of the computed geometry](https://reksstudio.github.io/figures/quest/mol/quest6_benzothiadiazole.svg)
 
@@ -19,361 +23,379 @@ Computed geometry: explicit hydrogens, no bond orders.
 * C
 * H
 * N
-* O
 * S
 
 ## States by active space
 
-Δ = E<sub>SSR</sub> − E<sub>TBE</sub>. Bold: the value used on the QUEST page. –: the state is not matched at this active space.
+Δ = E<sub>SSR</sub> − E<sub>TBE</sub>. Bold: the best agreement with the TBE. Active space: link to the orbitals of the calculation. Character: excitation class of the state.
 
 ### S1 {#s1}
 
-TBE: B<sub>2</sub> 4.291 eV
+TBE: B<sub>2</sub> 4.29 eV
 
-| Functional | Active space | SSR / eV | Δ / eV | SSR irrep |
-| - | - | - | - | - |
-| BH\&HLYP | **(2,2)** | **4.335** | **+0.043** | B<sub>2</sub> |
-| | (4,4) | 4.558 | +0.267 | B<sub>2</sub> |
-| | (6,6) | 4.591 | +0.300 | B<sub>2</sub> |
-| | (8,8) | 4.580 | +0.289 | B<sub>2</sub> |
-| M08-SO | **(2,2)** | **4.233** | **−0.058** | B<sub>2</sub> |
-| | (4,4) | 4.453 | +0.162 | B<sub>2</sub> |
-| | (6,6) | 4.402 | +0.111 | B<sub>2</sub> |
-| | (8,8) | 4.379 | +0.088 | B<sub>2</sub> |
-| ωB97X | **(2,2)** | **4.427** | **+0.136** | B<sub>2</sub> |
-| | (4,4) | 4.594 | +0.303 | B<sub>2</sub> |
-| | (6,6) | 4.632 | +0.341 | B<sub>2</sub> |
-| | (8,8) | 4.609 | +0.318 | B<sub>2</sub> |
-
-### S2 {#s2}
-
-TBE: A<sub>1</sub> 4.371 eV
-
-| Functional | Active space | SSR / eV | Δ / eV | SSR irrep |
-| - | - | - | - | - |
-| BH\&HLYP | (2,2) | – | – | – |
-| | (4,4) | 4.887 | +0.516 | A<sub>1</sub> |
-| | (6,6) | 4.782 | +0.411 | A<sub>1</sub> |
-| | **(8,8)** | **4.536** | **+0.165** | A<sub>1</sub> |
-| M08-SO | (2,2) | – | – | – |
-| | (4,4) | 4.827 | +0.456 | A<sub>1</sub> |
-| | (6,6) | 4.807 | +0.436 | A<sub>1</sub> |
-| | **(8,8)** | **4.573** | **+0.202** | A<sub>1</sub> |
-| ωB97X | (2,2) | – | – | – |
-| | (4,4) | 5.192 | +0.821 | A<sub>1</sub> |
-| | (6,6) | 5.057 | +0.686 | A<sub>1</sub> |
-| | **(8,8)** | **4.779** | **+0.408** | A<sub>1</sub> |
-
-### T1 {#t1}
-
-TBE: B<sub>2</sub> 2.820 eV
-
-| Functional | Active space | SSR / eV | Δ / eV | SSR irrep |
-| - | - | - | - | - |
-| BH\&HLYP | **(2,2)** | **2.820** | **+0.000** | B<sub>2</sub> |
-| | (4,4) | 3.091 | +0.271 | B<sub>2</sub> |
-| | (6,6) | 2.919 | +0.099 | B<sub>2</sub> |
-| | (8,8) | 2.911 | +0.091 | B<sub>2</sub> |
-| M08-SO | **(2,2)** | **3.021** | **+0.201** | B<sub>2</sub> |
-| | (4,4) | 3.304 | +0.484 | B<sub>2</sub> |
-| | (6,6) | 3.110 | +0.290 | B<sub>2</sub> |
-| | (8,8) | 3.073 | +0.253 | B<sub>2</sub> |
-| ωB97X | **(2,2)** | **2.982** | **+0.162** | B<sub>2</sub> |
-| | (4,4) | 3.224 | +0.404 | B<sub>2</sub> |
-| | (6,6) | 3.045 | +0.225 | B<sub>2</sub> |
-| | (8,8) | 3.015 | +0.195 | B<sub>2</sub> |
-
-### T2 {#t2}
-
-TBE: A<sub>1</sub> 3.485 eV
-
-| Functional | Active space | SSR / eV | Δ / eV | SSR irrep |
-| - | - | - | - | - |
-| BH\&HLYP | (2,2) | – | – | – |
-| | **(4,4)** | **3.355** | **−0.130** | A<sub>1</sub> |
-| | (6,6) | 3.883 | +0.398 | A<sub>1</sub> |
-| | (8,8) | 3.640 | +0.155 | A<sub>1</sub> |
-| M08-SO | (2,2) | – | – | – |
-| | **(4,4)** | **3.527** | **+0.042** | A<sub>1</sub> |
-| | (6,6) | 4.022 | +0.537 | A<sub>1</sub> |
-| | (8,8) | 3.750 | +0.265 | A<sub>1</sub> |
-| ωB97X | (2,2) | – | – | – |
-| | **(4,4)** | **3.511** | **+0.026** | A<sub>1</sub> |
-| | (6,6) | 4.066 | +0.581 | A<sub>1</sub> |
-| | (8,8) | 3.829 | +0.344 | A<sub>1</sub> |
-
-Irreps: TBE in the molecular point group, SSR in an abelian subgroup (the calculations run without symmetry, C<sub>1</sub>). <sup>a</sup> SSR irrep differs from the TBE irrep; the two are consistent with the correlation tables D<sub>6h</sub> → D<sub>2h</sub>, D<sub>3h</sub> → C<sub>2v</sub>, C<sub>∞v</sub> → C<sub>2v</sub>, D<sub>∞h</sub> → D<sub>2h</sub>. <sup>m</sup> no irrep assigned to the SSR state (–).
+| Functional | Active space | SSR / eV | Δ / eV | SSR irrep | Character |
+| - | - | - | - | - | - |
+| BH\&HLYP | [**(2,2)**](#bh-22) | **4.335** | **+0.045** | B<sub>2</sub> | π→π<sup>\*</sup> |
+| | [(4,4)](#bh-44) | 4.557 | +0.267 | B<sub>2</sub> | π→π<sup>\*</sup> |
+| | [(6,6)](#bh-66) | 4.554 | +0.264 | B<sub>2</sub> | π→π<sup>\*</sup> |
+| | [(8,8)](#bh-88) | 4.579 | +0.289 | B<sub>2</sub> | π→π<sup>\*</sup> |
+| M08-SO | [**(2,2)**](#m08-22) | **4.233** | **−0.057** | B<sub>2</sub> | π→π<sup>\*</sup> |
+| | [(4,4)](#m08-44) | 4.466 | +0.176 | B<sub>2</sub> | π→π<sup>\*</sup> |
+| | [(6,6)](#m08-66) | 4.398 | +0.108 | B<sub>2</sub> | π→π<sup>\*</sup> |
+| | [(8,8)](#m08-88) | 4.380 | +0.090 | B<sub>2</sub> | π→π<sup>\*</sup> |
+| ωB97X | [**(2,2)**](#wb-22) | **4.418** | **+0.128** | B<sub>2</sub> | π→π<sup>\*</sup> |
+| | [(4,4)](#wb-44) | 4.601 | +0.311 | B<sub>2</sub> | π→π<sup>\*</sup> |
+| | [(6,6)](#wb-66) | 4.593 | +0.303 | B<sub>2</sub> | π→π<sup>\*</sup> |
+| | [(8,8)](#wb-88) | 4.604 | +0.314 | B<sub>2</sub> | π→π<sup>\*</sup> |
 
 ## Active orbitals
 
-SA-REKS orbitals of the calculations in the table, slice 0.6 Å above the molecular plane; blue + / copper −. One column per pair of pairing scheme 0: antibonding orbital above, bonding orbital below; slot, MO, FON, ε / E<sub>h</sub>.
+SA-REKS orbitals of the calculations in the tables, slice 0.6 Å above the molecular plane; the frame widens with the orbital. Blue + / copper −; contours 0.03, 0.06, 0.12 a<sub>0</sub><sup>−3/2</sup>, orbitals marked <sup>f</sup>: 0.01, 0.02, 0.04; N and S coloured as in the drawing. One column per pair of pairing scheme 0: the weakly occupied orbital above, the strongly occupied one below; slot, MO, FON, ε / E<sub>h</sub>; π, σ: antisymmetric, symmetric with respect to the molecular plane.
 
-Functional
+Caption: the states taken from the calculation, bold where the value is used on the QUEST page; SA: its state-averaged ensemble, equal weights unless given. The all-α determinant is part of the average in every calculation. Input: geometry, options and ensemble; the file of start orbitals it reads is not on this site.
 
-\[x] BH\&HLYP \[ ] M08-SO \[ ] ωB97X
+Terms: [SA ensemble](https://reksstudio.github.io/manual/concepts/index.md#sa-ensemble) · [configurations PPS, OSS](https://reksstudio.github.io/manual/setup/index.md#catalog) · [FON](https://reksstudio.github.io/manual/concepts/index.md#ensemble-fons) · [pairing scheme, slots](https://reksstudio.github.io/manual/concepts/index.md#pairing-scheme).
 
-BH\&HLYP, (2,2)
+* [BH\&HLYP](#qt-bh)
+* [M08-SO](#qt-m08)
+* [ωB97X](#qt-wb)
 
-(a, b)
+### BH\&HLYP, (2,2)
 
-![benzothiadiazole, BH\&HLYP (2,2), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_22_36A.svg)**b** 36A · 0.000156\
-−0.1532
+**S1**
 
-![benzothiadiazole, BH\&HLYP (2,2), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_22_35A.svg)**a** 35A · 1.999844\
-−0.2952
-
-BH\&HLYP, (4,4)
-
-(a, d)
-
-![benzothiadiazole, BH\&HLYP (4,4), orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_44m_37A.svg)**d** 37A · 0.000001\
-−0.0967
-
-![benzothiadiazole, BH\&HLYP (4,4), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_44m_34A.svg)**a** 34A · 1.999999\
-−0.3188
-
-(b, c)
-
-![benzothiadiazole, BH\&HLYP (4,4), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_44m_36A.svg)**c** 36A · 0.000228\
-−0.1622
-
-![benzothiadiazole, BH\&HLYP (4,4), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_44m_35A.svg)**b** 35A · 1.999772\
-−0.2954
-
-BH\&HLYP, (6,6)
-
-(a, f)
-
-![benzothiadiazole, BH\&HLYP (6,6), orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_37A.svg)**f** 37A · 0.000000\
-−0.0863
-
-![benzothiadiazole, BH\&HLYP (6,6), orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_32A.svg)**a** 32A · 2.000000\
-−0.3917
-
-(b, e)
-
-![benzothiadiazole, BH\&HLYP (6,6), orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_38A.svg)**e** 38A · 0.000002\
-−0.0675
-
-![benzothiadiazole, BH\&HLYP (6,6), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_34A.svg)**b** 34A · 1.999998\
-−0.3161
-
-(c, d)
-
-![benzothiadiazole, BH\&HLYP (6,6), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_36A.svg)**d** 36A · 0.000288\
-−0.1591
-
-![benzothiadiazole, BH\&HLYP (6,6), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_35A.svg)**c** 35A · 1.999712\
-−0.2978
-
-BH\&HLYP, (8,8)
-
-(a, h)
-
-![benzothiadiazole, BH\&HLYP (8,8), orbital 39A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_39A.svg)**h** 39A · 0.000000\
-−0.0143
-
-![benzothiadiazole, BH\&HLYP (8,8), orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_30A.svg)**a** 30A · 2.000000\
-−0.4282
-
-(b, g)
-
-![benzothiadiazole, BH\&HLYP (8,8), orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_37A.svg)**g** 37A · 0.000000\
-−0.1103
-
-![benzothiadiazole, BH\&HLYP (8,8), orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_32A.svg)**b** 32A · 2.000000\
-−0.4051
-
-(c, f)
-
-![benzothiadiazole, BH\&HLYP (8,8), orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_38A.svg)**f** 38A · 0.000003\
-−0.0946
-
-![benzothiadiazole, BH\&HLYP (8,8), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_34A.svg)**c** 34A · 1.999997\
-−0.3338
-
-(d, e)
-
-![benzothiadiazole, BH\&HLYP (8,8), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_36A.svg)**e** 36A · 0.000247\
-−0.1670
-
-![benzothiadiazole, BH\&HLYP (8,8), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_35A.svg)**d** 35A · 1.999753\
-−0.3071
-
-M08-SO, (2,2)
+SA: PPS1, OSS1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_bh_22.py.txt)
 
 (a, b)
 
-![benzothiadiazole, M08-SO (2,2), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_22_36A.svg)**b** 36A · 0.000037\
-−0.1685
+![benzothiadiazole, BH\&HLYP (2,2), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_22_36A.svg)**b** 36A · 0.0002\
+−0.1532 · π
 
-![benzothiadiazole, M08-SO (2,2), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_22_35A.svg)**a** 35A · 1.999963\
-−0.3093
+![benzothiadiazole, BH\&HLYP (2,2), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_22_35A.svg)**a** 35A · 1.9998\
+−0.2952 · π
 
-M08-SO, (4,4)
+### BH\&HLYP, (4,4)
+
+S1
+
+SA: PPS1, OSS1 (a→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_bh_44.py.txt)
 
 (a, d)
 
-![benzothiadiazole, M08-SO (4,4), orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_44m_37A.svg)**d** 37A · 0.000000\
-−0.1142
+![benzothiadiazole, BH\&HLYP (4,4), S1, orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_44_37A.svg)**d** 37A · 0.0000\
+−0.0967 · π
 
-![benzothiadiazole, M08-SO (4,4), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_44m_34A.svg)**a** 34A · 2.000000\
-−0.3320
+![benzothiadiazole, BH\&HLYP (4,4), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_44_34A.svg)**a** 34A · 2.0000\
+−0.3188 · π
 
 (b, c)
 
-![benzothiadiazole, M08-SO (4,4), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_44m_36A.svg)**c** 36A · 0.000043\
-−0.1766
+![benzothiadiazole, BH\&HLYP (4,4), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_44_36A.svg)**c** 36A · 0.0002\
+−0.1622 · π
 
-![benzothiadiazole, M08-SO (4,4), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_44m_35A.svg)**b** 35A · 1.999957\
-−0.3102
+![benzothiadiazole, BH\&HLYP (4,4), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_44_35A.svg)**b** 35A · 1.9998\
+−0.2954 · π
 
-M08-SO, (6,6)
+### BH\&HLYP, (6,6)
+
+S1
+
+SA: PPS1, OSS1 (a→f), OSS16 (a→d), OSS2 (b→e), OSS5 (b→d), OSS18 (c→f), OSS6 (c→e), OSS3 (c→d). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_bh_66.py.txt)
 
 (a, f)
 
-![benzothiadiazole, M08-SO (6,6), orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_37A.svg)**f** 37A · 0.000000\
-−0.1055
+![benzothiadiazole, BH\&HLYP (6,6), S1, orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_37A.svg)**f** 37A · 0.0000\
+−0.0797 · π
 
-![benzothiadiazole, M08-SO (6,6), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_31A.svg)**a** 31A · 2.000000\
-−0.4052
+![benzothiadiazole, BH\&HLYP (6,6), S1, orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_30A.svg)**a** 30A · 2.0000\
+−0.4212 · π
 
 (b, e)
 
-![benzothiadiazole, M08-SO (6,6), orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_38A.svg)**e** 38A · 0.000000\
-−0.0857
+![benzothiadiazole, BH\&HLYP (6,6), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_36A.svg)**e** 36A · 0.0000\
+−0.1622 · π
 
-![benzothiadiazole, M08-SO (6,6), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_34A.svg)**b** 34A · 2.000000\
-−0.3299
+![benzothiadiazole, BH\&HLYP (6,6), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_34A.svg)**b** 34A · 2.0000\
+−0.3171 · π
 
 (c, d)
 
-![benzothiadiazole, M08-SO (6,6), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_36A.svg)**d** 36A · 0.000051\
-−0.1748
+![benzothiadiazole, BH\&HLYP (6,6), S1, orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_38A.svg)**d** 38A · 0.0000\
+−0.0663 · π
 
-![benzothiadiazole, M08-SO (6,6), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_35A.svg)**c** 35A · 1.999949\
-−0.3124
+![benzothiadiazole, BH\&HLYP (6,6), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_66_35A.svg)**c** 35A · 2.0000\
+−0.2945 · π
 
-M08-SO, (8,8)
+### BH\&HLYP, (8,8)
+
+S1
+
+SA: PPS1, OSS1 (a→h), OSS85 (a→e), OSS2 (b→g), OSS22 (b→e), OSS3 (c→f), OSS7 (c→e), OSS88 (d→h), OSS24 (d→g), OSS8 (d→f), OSS4 (d→e). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_bh_88.py.txt)
 
 (a, h)
 
-![benzothiadiazole, M08-SO (8,8), orbital 40A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_40A.svg)**h** 40A · 0.000000\
-−0.0275
+![benzothiadiazole, BH\&HLYP (8,8), S1, orbital 39A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_39A.svg)**h** 39A · 0.0000\
+−0.0143 · π<sup>f</sup>
 
-![benzothiadiazole, M08-SO (8,8), orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_30A.svg)**a** 30A · 2.000000\
-−0.4409
+![benzothiadiazole, BH\&HLYP (8,8), S1, orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_30A.svg)**a** 30A · 2.0000\
+−0.4282 · π
 
 (b, g)
 
-![benzothiadiazole, M08-SO (8,8), orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_37A.svg)**g** 37A · 0.000000\
-−0.1291
+![benzothiadiazole, BH\&HLYP (8,8), S1, orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_37A.svg)**g** 37A · 0.0000\
+−0.1103 · π
 
-![benzothiadiazole, M08-SO (8,8), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_31A.svg)**b** 31A · 2.000000\
-−0.4187
+![benzothiadiazole, BH\&HLYP (8,8), S1, orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_32A.svg)**b** 32A · 2.0000\
+−0.4051 · π
 
 (c, f)
 
-![benzothiadiazole, M08-SO (8,8), orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_38A.svg)**f** 38A · 0.000000\
-−0.1127
+![benzothiadiazole, BH\&HLYP (8,8), S1, orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_38A.svg)**f** 38A · 0.0000\
+−0.0946 · π
 
-![benzothiadiazole, M08-SO (8,8), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_34A.svg)**c** 34A · 2.000000\
-−0.3476
+![benzothiadiazole, BH\&HLYP (8,8), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_34A.svg)**c** 34A · 2.0000\
+−0.3338 · π
 
 (d, e)
 
-![benzothiadiazole, M08-SO (8,8), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_36A.svg)**e** 36A · 0.000047\
-−0.1829
+![benzothiadiazole, BH\&HLYP (8,8), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_36A.svg)**e** 36A · 0.0002\
+−0.1670 · π
 
-![benzothiadiazole, M08-SO (8,8), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_35A.svg)**d** 35A · 1.999953\
-−0.3213
+![benzothiadiazole, BH\&HLYP (8,8), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/bh_88_35A.svg)**d** 35A · 1.9998\
+−0.3071 · π
 
-ωB97X, (2,2)
+### M08-SO, (2,2)
+
+**S1**
+
+SA: PPS1, OSS1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_m08_22.py.txt)
 
 (a, b)
 
-![benzothiadiazole, ωB97X (2,2), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_22_36A.svg)**b** 36A · 0.000091\
-−0.1954
+![benzothiadiazole, M08-SO (2,2), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_22_36A.svg)**b** 36A · 0.0000\
+−0.1685 · π
 
-![benzothiadiazole, ωB97X (2,2), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_22_35A.svg)**a** 35A · 1.999909\
-−0.3432
+![benzothiadiazole, M08-SO (2,2), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_22_35A.svg)**a** 35A · 2.0000\
+−0.3093 · π
 
-ωB97X, (4,4)
+### M08-SO, (4,4)
+
+S1
+
+SA: PPS1, OSS1 (a→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_m08_44.py.txt)
 
 (a, d)
 
-![benzothiadiazole, ωB97X (4,4), orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_44m_37A.svg)**d** 37A · 0.000000\
-−0.1423
+![benzothiadiazole, M08-SO (4,4), S1, orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_44_37A.svg)**d** 37A · 0.0000\
+−0.1154 · π
 
-![benzothiadiazole, ωB97X (4,4), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_44m_34A.svg)**a** 34A · 2.000000\
-−0.3676
+![benzothiadiazole, M08-SO (4,4), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_44_34A.svg)**a** 34A · 2.0000\
+−0.3321 · π
 
 (b, c)
 
-![benzothiadiazole, ωB97X (4,4), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_44m_36A.svg)**c** 36A · 0.000150\
-−0.2055
+![benzothiadiazole, M08-SO (4,4), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_44_36A.svg)**c** 36A · 0.0000\
+−0.1748 · π
 
-![benzothiadiazole, ωB97X (4,4), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_44m_35A.svg)**b** 35A · 1.999850\
-−0.3426
+![benzothiadiazole, M08-SO (4,4), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_44_35A.svg)**b** 35A · 2.0000\
+−0.3101 · π
 
-ωB97X, (6,6)
+### M08-SO, (6,6)
+
+S1
+
+SA: PPS1, OSS1 (a→f), OSS16 (a→d), OSS2 (b→e), OSS5 (b→d), OSS18 (c→f), OSS6 (c→e), OSS3 (c→d). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_m08_66.py.txt)
 
 (a, f)
 
-![benzothiadiazole, ωB97X (6,6), orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_37A.svg)**f** 37A · 0.000000\
-−0.1299
+![benzothiadiazole, M08-SO (6,6), S1, orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_37A.svg)**f** 37A · 0.0000\
+−0.1055 · π
 
-![benzothiadiazole, ωB97X (6,6), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_31A.svg)**a** 31A · 2.000000\
-−0.4414
+![benzothiadiazole, M08-SO (6,6), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_31A.svg)**a** 31A · 2.0000\
+−0.4052 · π
 
 (b, e)
 
-![benzothiadiazole, ωB97X (6,6), orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_38A.svg)**e** 38A · 0.000001\
-−0.1113
+![benzothiadiazole, M08-SO (6,6), S1, orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_38A.svg)**e** 38A · 0.0000\
+−0.0857 · π
 
-![benzothiadiazole, ωB97X (6,6), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_34A.svg)**b** 34A · 1.999999\
-−0.3638
+![benzothiadiazole, M08-SO (6,6), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_34A.svg)**b** 34A · 2.0000\
+−0.3299 · π
 
 (c, d)
 
-![benzothiadiazole, ωB97X (6,6), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_36A.svg)**d** 36A · 0.000153\
-−0.2017
+![benzothiadiazole, M08-SO (6,6), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_36A.svg)**d** 36A · 0.0001\
+−0.1748 · π
 
-![benzothiadiazole, ωB97X (6,6), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_35A.svg)**c** 35A · 1.999847\
-−0.3443
+![benzothiadiazole, M08-SO (6,6), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_66_35A.svg)**c** 35A · 1.9999\
+−0.3124 · π
 
-ωB97X, (8,8)
+### M08-SO, (8,8)
+
+S1
+
+SA: PPS1, OSS1 (a→h), OSS85 (a→e), OSS2 (b→g), OSS22 (b→e), OSS3 (c→f), OSS7 (c→e), OSS88 (d→h), OSS24 (d→g), OSS8 (d→f), OSS4 (d→e). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_m08_88.py.txt)
 
 (a, h)
 
-![benzothiadiazole, ωB97X (8,8), orbital 39A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_39A.svg)**h** 39A · 0.000000\
-−0.0301
+![benzothiadiazole, M08-SO (8,8), S1, orbital 40A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_40A.svg)**h** 40A · 0.0000\
+−0.0275 · π<sup>f</sup>
 
-![benzothiadiazole, ωB97X (8,8), orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_30A.svg)**a** 30A · 2.000000\
-−0.4770
+![benzothiadiazole, M08-SO (8,8), S1, orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_30A.svg)**a** 30A · 2.0000\
+−0.4409 · π
 
 (b, g)
 
-![benzothiadiazole, ωB97X (8,8), orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_37A.svg)**g** 37A · 0.000000\
-−0.1543
+![benzothiadiazole, M08-SO (8,8), S1, orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_37A.svg)**g** 37A · 0.0000\
+−0.1291 · π
 
-![benzothiadiazole, ωB97X (8,8), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_31A.svg)**b** 31A · 2.000000\
-−0.4539
+![benzothiadiazole, M08-SO (8,8), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_31A.svg)**b** 31A · 2.0000\
+−0.4187 · π
 
 (c, f)
 
-![benzothiadiazole, ωB97X (8,8), orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_38A.svg)**f** 38A · 0.000001\
-−0.1385
+![benzothiadiazole, M08-SO (8,8), S1, orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_38A.svg)**f** 38A · 0.0000\
+−0.1126 · π
 
-![benzothiadiazole, ωB97X (8,8), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_34A.svg)**c** 34A · 1.999999\
-−0.3826
+![benzothiadiazole, M08-SO (8,8), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_34A.svg)**c** 34A · 2.0000\
+−0.3476 · π
 
 (d, e)
 
-![benzothiadiazole, ωB97X (8,8), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_36A.svg)**e** 36A · 0.000136\
-−0.2090
+![benzothiadiazole, M08-SO (8,8), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_36A.svg)**e** 36A · 0.0000\
+−0.1829 · π
 
-![benzothiadiazole, ωB97X (8,8), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_35A.svg)**d** 35A · 1.999864\
-−0.3532
+![benzothiadiazole, M08-SO (8,8), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/m08_88_35A.svg)**d** 35A · 2.0000\
+−0.3213 · π
 
-[← azulene](https://reksstudio.github.io/main/results/quest/quest6-azulene/index.md) · [Back to the gallery](https://reksstudio.github.io/main/results/quest/index.md#m-benzothiadiazole) · [dimethylaniline →](https://reksstudio.github.io/main/results/quest/quest6-dimethylaniline/index.md)
+### ωB97X, (2,2)
+
+**S1**
+
+SA: PPS1, OSS1 (a→b); triplet configuration T1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_wb_22.py.txt)
+
+(a, b)
+
+![benzothiadiazole, ωB97X (2,2), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_22_36A.svg)**b** 36A · 0.0001\
+−0.2048 · π
+
+![benzothiadiazole, ωB97X (2,2), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_22_35A.svg)**a** 35A · 1.9999\
+−0.3496 · π
+
+### ωB97X, (4,4)
+
+S1
+
+SA: PPS1, OSS1 (a→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_wb_44.py.txt)
+
+(a, d)
+
+![benzothiadiazole, ωB97X (4,4), S1, orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_44_37A.svg)**d** 37A · 0.0000\
+−0.1443 · π
+
+![benzothiadiazole, ωB97X (4,4), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_44_34A.svg)**a** 34A · 2.0000\
+−0.3679 · π
+
+(b, c)
+
+![benzothiadiazole, ωB97X (4,4), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_44_36A.svg)**c** 36A · 0.0002\
+−0.2033 · π
+
+![benzothiadiazole, ωB97X (4,4), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_44_35A.svg)**b** 35A · 1.9998\
+−0.3429 · π
+
+### ωB97X, (6,6)
+
+S1
+
+SA: PPS1, OSS2 (b→e), OSS7 (a→e); triplet configurations T_PPS2 (b→e), T_PPS7 (a→e). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_wb_66.py.txt)
+
+(a, f)
+
+![benzothiadiazole, ωB97X (6,6), S1, orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_38A.svg)**f** 38A · 0.0000\
+−0.1782 · π
+
+![benzothiadiazole, ωB97X (6,6), S1, orbital 29A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_29A.svg)**a** 29A · 2.0000\
+−0.4786 · π
+
+(b, e)
+
+![benzothiadiazole, ωB97X (6,6), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_36A.svg)**e** 36A · 0.0000\
+−0.2138 · π
+
+![benzothiadiazole, ωB97X (6,6), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_34A.svg)**b** 34A · 2.0000\
+−0.3703 · π
+
+(c, d)
+
+![benzothiadiazole, ωB97X (6,6), S1, orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_37A.svg)**d** 37A · 0.0000\
+−0.1830 · π
+
+![benzothiadiazole, ωB97X (6,6), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_66_35A.svg)**c** 35A · 2.0000\
+−0.3516 · π
+
+### ωB97X, (8,8)
+
+S1
+
+SA: PPS1, OSS1 (a→h), OSS85 (a→e), OSS2 (b→g), OSS22 (b→e), OSS3 (c→f), OSS7 (c→e), OSS88 (d→h), OSS24 (d→g), OSS8 (d→f), OSS4 (d→e). [Input](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_wb_88.py.txt)
+
+(a, h)
+
+![benzothiadiazole, ωB97X (8,8), S1, orbital 39A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_39A.svg)**h** 39A · 0.0000\
+−0.0297 · π<sup>f</sup>
+
+![benzothiadiazole, ωB97X (8,8), S1, orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_30A.svg)**a** 30A · 2.0000\
+−0.4795 · π
+
+(b, g)
+
+![benzothiadiazole, ωB97X (8,8), S1, orbital 37A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_37A.svg)**g** 37A · 0.0000\
+−0.1545 · π
+
+![benzothiadiazole, ωB97X (8,8), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_31A.svg)**b** 31A · 2.0000\
+−0.4540 · π
+
+(c, f)
+
+![benzothiadiazole, ωB97X (8,8), S1, orbital 38A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_38A.svg)**f** 38A · 0.0000\
+−0.1386 · π
+
+![benzothiadiazole, ωB97X (8,8), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_34A.svg)**c** 34A · 2.0000\
+−0.3802 · π
+
+(d, e)
+
+![benzothiadiazole, ωB97X (8,8), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_36A.svg)**e** 36A · 0.0001\
+−0.2091 · π
+
+![benzothiadiazole, ωB97X (8,8), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_benzothiadiazole/wb_88_35A.svg)**d** 35A · 1.9999\
+−0.3532 · π
+
+[← benzonitrile](https://reksstudio.github.io/main/results/quest/quest6-benzonitrile/index.md) · [Back to the gallery](https://reksstudio.github.io/main/results/quest/index.md#m-quest6-benzothiadiazole) · [dimethylaniline →](https://reksstudio.github.io/main/results/quest/quest6-dimethylaniline/index.md)
+
+## Linked files
+
+[inputs/quest/quest6_benzothiadiazole_bh_22.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_bh_22.py.txt)
+
+[inputs/quest/quest6_benzothiadiazole_bh_44.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_bh_44.py.txt)
+
+[inputs/quest/quest6_benzothiadiazole_bh_66.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_bh_66.py.txt)
+
+[inputs/quest/quest6_benzothiadiazole_bh_88.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_bh_88.py.txt)
+
+[inputs/quest/quest6_benzothiadiazole_m08_22.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_m08_22.py.txt)
+
+[inputs/quest/quest6_benzothiadiazole_m08_44.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_m08_44.py.txt)
+
+[inputs/quest/quest6_benzothiadiazole_m08_66.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_m08_66.py.txt)
+
+[inputs/quest/quest6_benzothiadiazole_m08_88.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_m08_88.py.txt)
+
+[inputs/quest/quest6_benzothiadiazole_wb_22.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_wb_22.py.txt)
+
+[inputs/quest/quest6_benzothiadiazole_wb_44.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_wb_44.py.txt)
+
+[inputs/quest/quest6_benzothiadiazole_wb_66.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_wb_66.py.txt)
+
+[inputs/quest/quest6_benzothiadiazole_wb_88.py](https://reksstudio.github.io/inputs/quest/quest6_benzothiadiazole_wb_88.py.txt)

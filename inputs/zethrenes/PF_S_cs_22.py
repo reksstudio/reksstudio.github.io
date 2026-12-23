@@ -79,6 +79,6 @@ psi4.set_options({'basis': 'cc-pvtz',
  'si_reks_configs': [[['full']], [['full']]],
  'si_reks_2spin': [0, 2],
  'si_reks_store_states': [3, 1],
- 'si_reks_print_states': 20})
+ 'si_reks_report_states': 20})
 E, wfn = psi4.energy("bhhlyp", restart_file="PF_S_cs_ref_reks22.npy", return_wfn=True)
 wfn.to_file("PF_S_cs_ref_reks22.wfn")

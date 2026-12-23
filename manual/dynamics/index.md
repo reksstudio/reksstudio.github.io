@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/manual/dynamics/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -10,13 +10,15 @@ Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksst
 
 # Optimization and Dynamics
 
-Chapter 5 of the REKS Studio user manual
+Chapter 4 of the REKS Studio user manual
 
-## 5. Optimization and Dynamics {#opt-dynamics}
+## 4. Optimization and Dynamics {#opt-dynamics}
 
 After the solution check ([Check the solution](https://reksstudio.github.io/manual/first-calculation/index.md#check-solution)), the nuclear gradients of the SSR states and their nonadiabatic coupling vectors (NAC, $\mathbf d_{IJ} = \langle I|\partial J/\partial\mathbf R\rangle$, [Nonadiabatic coupling vectors](https://reksstudio.github.io/manual/properties/index.md#nac)) drive a geometry optimization with DL-FIND or a trajectory with PyUNIxMD, where each point corresponds to a single `psi4.gradient()` call. Procedure: one `gradient()` → optimization → check → dynamics → check.
 
 Start: every run on this page starts from orbitals checked as in [Check the solution](https://reksstudio.github.io/manual/first-calculation/index.md#check-solution); each further point reads the REKS orbitals of the previous one ([Scans](https://reksstudio.github.io/manual/first-calculation/index.md#first-scans)).
+
+Psi4 revision: the hexatriene optimization ran on `cf0bacc93`, the trajectories on `b0c2d45a7` (C₂H₄; hexatriene with default thresholds) and `832e58ef2` (hexatriene); their orbital lines print n<sub>a</sub> as `n_a =`; the current label is `n0_a =`.
 
 Integrals: `scf_type df` for optimizations and trajectories (all runs on this page); `pk` (exact integrals) for an estimate of the DF error at single points.
 
@@ -58,63 +60,63 @@ g, wfn = psi4.gradient("bhhlyp", return_wfn=True, restart_file="first_c2h4_90_rk
     For                   gradients of S1 (cassette 0);
                           NAC S0/S1, S0/S2, S1/S2 (cassette 0)
     States                S0, S1, S2 (cassette 0)
-    Equations             9: 3 states + 6 for NAC S0/S1 (cassette 0), S0/S2 (cassette 0), S1/S2 (cassette 0)
+    Equations             6: 3 states + 3 for NAC S0/S1 (cassette 0), S0/S2 (cassette 0), S1/S2 (cassette 0)
 [...]
-    Z-vectors converged in 9 iterations.
+    Z-vectors converged in 10 iterations.
 ```
 
-One CP-REKS solve covers every target ([`REKS_CPREKS_CONV`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md)). Wall time of the whole call (SCF included, 4 threads, Apple M1 Pro; two runs agree to 0.07 s):
+One CP-REKS solve covers every target ([`REKS_CPREKS_CONV`](https://reksstudio.github.io/options/REKS_CPREKS_CONV.md)). Wall time of the whole call (SCF included, 4 threads, Apple M1 Pro; faster of two runs, which agree to 0.14 s):
 
 | `si_reks_grad` | `si_reks_nac` | Equations | Wall / s | Returned |
 | - | - | - | - | - |
-| `[[1]]` | — | 1 | 1.2 | S1 |
-| `[[1, 0]]` | — | 2 | 1.2 | S1 |
-| `[[1, 0, 2]]` | — | 3 | 1.3 | S1 |
-| `[[1]]` | three pairs | 9 | 1.7 | S1 |
+| `[[1]]` | — | 1 | 1.08 | S1 |
+| `[[1, 0]]` | — | 2 | 1.24 | S1 |
+| `[[1, 0, 2]]` | — | 3 | 1.22 | S1 |
+| `[[1]]` | three pairs | 6 | 1.72 | S1 |
 
 Target root: the first entry of `si_reks_grad`, marked `*` in the output ([`SI_REKS_GRAD`](https://reksstudio.github.io/options/SI_REKS_GRAD.md)); `[[1, 0]]` prints `S1 *, S0`.
 
-Arrays: the wavefunction holds `SSR ROOT r GRADIENT CASSETTE 0` for every target ([Nuclear gradients of SSR states](https://reksstudio.github.io/manual/properties/index.md#state-gradient)) and `SSR NAC I J CASSETTE 0` for every pair ([Nonadiabatic coupling vectors](https://reksstudio.github.io/manual/properties/index.md#nac)).
+Arrays: the wavefunction holds `SSR ROOT <n> TOTAL GRADIENT` for every target ([Nuclear gradients of SSR states](https://reksstudio.github.io/manual/properties/index.md#state-gradient)) and `SSR ROOT <I> -> ROOT <J> NONADIABATIC COUPLING` for every pair ([Nonadiabatic coupling vectors](https://reksstudio.github.io/manual/properties/index.md#nac)).
 
 ### Gradients and couplings against finite differences {#grad-fd}
 
-One `gradient()` with `si_reks_grad` listing every state and `si_reks_nac` listing every pair gives all analytic gradients and NAC vectors; one loop of energies at displaced geometries gives the finite-difference (FD) gradients of all states from the same `SSR ENERGIES K=0` arrays and, from the same points, the FD couplings
+Analytic gradients of the SSR states and full NAC vectors against finite differences (FD) of the energies and of the overlaps of the SSR wavefunctions at displaced geometries, projected on orthonormal directions **u** of the atomic displacements:
 
 $$
-d_{IJ} \approx \frac{\langle\Psi_I(\mathbf R - h)|\Psi_J(\mathbf R + h)\rangle - \langle\Psi_J(\mathbf R - h)|\Psi_I(\mathbf R + h)\rangle}{4h},
+D_I(h) = \frac{E_I(\mathbf R + h\mathbf u) - E_I(\mathbf R - h\mathbf u)}{2h}
 $$
 
-with the SSR states written in their PPS, OSS and DES determinants (SSR(2,2)). For SI-SA-REKS(4,4) the FD covers the part of the coupling from the mixing of the configurations in the SI states,
-
 $$
-d_{IJ}^{\text{model}} = \frac{\mathbf a_I^{\mathsf T}\,(\partial\mathbf H - E_J\,\partial\mathbf S)\,\mathbf a_J}{E_J - E_I},
+D_{IJ}(h) = \frac{\langle\Psi_I(\mathbf R - h\mathbf u)|\Psi_J(\mathbf R + h\mathbf u)\rangle - \langle\Psi_J(\mathbf R - h\mathbf u)|\Psi_I(\mathbf R + h\mathbf u)\rangle}{4h}
 $$
 
-from the FD of `SSR HAMILTONIAN K=0` and `SSR OVERLAP SPARSE K=0`, against `SSR NAC MODEL I J`. Gradients and model part: five-point central differences; NAC of C₂H₄: the central formula above; h = 0.005 a₀; every displaced point reads the same REKS file; state phases of the `gradient()` run are aligned with the FD centre. BH\&HLYP/6-31G(d), DF:
+$$
+R(h) = \frac{4D(h) - D(2h)}{3}, \qquad \text{FD} = \frac{16R(h) - R(2h)}{15}
+$$
 
-| Molecule | n<sub>min</sub> | Quantity | Components | max \|analytic − FD\| | Calls |
-| - | - | - | - | - | - |
-| C₂H₄, 60° twist, C1; SSR(2,2) | 1.93 | gradients S0–S2 | 54 | 5.6 · 10⁻⁷ E<sub>h</sub> a₀⁻¹ | 1 `gradient()`, 72 energies |
-| s-trans-butadiene, distorted in plane; SI-SA-REKS(4,4), full 2S = 0 cassette | 2.00 | gradients S0–S9 | 200 | 8.0 · 10⁻⁶ E<sub>h</sub> a₀⁻¹ | 1 `gradient()`, 80 energies |
-| butadiene, both CH₂ twisted 75°, C1; as above | 1.48 | gradients S0–S9 | 300 | 3.2 · 10⁻⁶ E<sub>h</sub> a₀⁻¹ | 1 `gradient()`, 120 energies |
-| butadiene, both CH₂ twisted 80°, C1; as above | 1.37 | gradients S0–S9 | 300 | 7.1 · 10⁻⁵ E<sub>h</sub> a₀⁻¹ (S8, S9: 2.0 mE<sub>h</sub> apart, \|FD5 − FD3\| 6–7 · 10⁻⁴) | 1 `gradient()`, 120 energies |
-| C₂H₄, as above | 1.93 | NAC S0/S1, S0/S2, S1/S2 | 18 each | 4.3 · 10⁻², 2.9 · 10⁻³, 2.9 · 10⁻² a₀⁻¹ | same run as the gradients |
-| butadiene, 75° | 1.48 | model part, 45 pairs of S0–S9 | 1350 | 4.5 · 10⁻⁴ a₀⁻¹ (median 1.3 · 10⁻⁶) | same run as the gradients |
-| butadiene, 80° | 1.37 | model part, 45 pairs of S0–S9 | 1350 | 9.7 · 10⁻⁴ a₀⁻¹ (median 2.3 · 10⁻⁶) | same run as the gradients |
+Every spin manifold of the active space with its full cassette, the lowest 11 states of each (all when fewer; at one decapentaene geometry the lowest 5 for 2S ≤ 6), NAC between neighbouring states. Maximum and median of |analytic − FD|, gradients in E<sub>h</sub> a₀⁻¹, NAC in a₀⁻¹:
 
-n<sub>min</sub>: smallest n<sub>a</sub> (FON of the occupied member) over the SA pairs at the FD centre.
+| Active space | Molecule: geometries | Gradients | max | NAC | median | max | Excluded: gradients, NAC |
+| - | - | - | - | - | - | - | - |
+| (2,2) | ethylene: 3 | 180 | 1.1·10<sup>−8</sup> | 90 | 1.1·10<sup>−9</sup> | 2.8·10<sup>−8</sup> | 0, 0 |
+| (4,4) | butadiene: 3 | 1809 | 5.8·10<sup>−8</sup> | 1566 | 5.7·10<sup>−9</sup> | 1.2·10<sup>−6</sup> | 54, 54 |
+| (6,6) | hexatriene: 3; thymine: 1 | 5244 | 5.9·10<sup>−7</sup> | 4527 | 1.7·10<sup>−8</sup> | 1.2·10<sup>−4</sup> | 162, 243 |
+| (8,8) | octatetraene: 3 | 6885 | 1.2·10<sup>−6</sup> | 6120 | 3.6·10<sup>−8</sup> | 9.1·10<sup>−5</sup> | 0, 0 |
+| (10,10) | decapentaene: 3 | 2040 | 7.5·10<sup>−7</sup> | 1725 | 3.4·10<sup>−8</sup> | 6.8·10<sup>−4</sup> | 120, 165 |
 
-![Analytic against finite-difference gradient components of C2H4 and of planar and twisted butadiene, NAC components of C2H4 and model-part couplings of twisted butadiene; absolute difference against the size of the component](https://reksstudio.github.io/figures/grad_fd.svg)
+![Analytic against finite-difference projections of SSR gradients and NAC vectors for REKS(2,2) to REKS(10,10), and the absolute difference against the size of the projection](https://reksstudio.github.io/figures/grad_fd.svg)
 
-(a) Analytic against FD gradient components: C₂H₄ 60° (S0–S2), butadiene planar, 75°, 80° (S0–S9). (b) |analytic − FD| against |FD| for the same. (c), (d) The same for the NAC vectors of C₂H₄ (3 pairs) and the model part of butadiene 75° and 80° (45 pairs each).
+(a) Analytic against FD projections of the gradients. (b) |analytic − FD| against |FD| for the same. (c), (d) The same for the NAC vectors. Comparisons of the table, excluded states left out.
 
-Grid: the gradient difference falls with the DFT grid. Planar butadiene, C1 x, all ten states: 7.8 · 10⁻⁶ on the default grid, 6.5 · 10⁻⁷ with `dft_radial_points 99`, `dft_spherical_points 590`.
+Excluded: states with another state of their spin closer than 0.05 eV, and every pair with such a state. There the NAC changes within the FD step: for quintets 3 and 4 of thymine, 0.021 eV apart, the largest difference falls from 1.9 to 4.1 · 10⁻⁴ a₀⁻¹ at a four times smaller step.
 
-Planar molecule: the out-of-plane components of planar butadiene vanish by symmetry (analytic ≤ 2.8 · 10⁻¹³) and are not displaced.
+FD error: |FD − R(h)|. At the NAC maxima of (6,6), (8,8) and (10,10) it is 1.2 · 10⁻³, 4.6 · 10⁻⁴ and 2.0 · 10⁻³ a₀⁻¹, larger than |analytic − FD|.
 
-NAC of C₂H₄: the difference sits in the residual part. C1 z: `SSR NAC MODEL I J` agrees with the model formula above (S = I) from the FD of `SSR HAMILTONIAN K=0` to 4 · 10⁻⁵; `SSR NAC RESIDUAL I J` / residual from the FD = 0.870 (S0/S1), 1.001 (S0/S2), 0.870 (S1/S2). Largest NAC component: 0.12 (S0/S1), 1.22 (S0/S2), 0.52 a₀⁻¹ (S1/S2).
+Directions: all 3N<sub>at</sub> − 3 that do not rotate the DFT grid; (10,10): 15 directions per geometry, so its maxima can be too low.
 
-Twisted butadiene: both CH₂ twisted by 85° (n<sub>min</sub> 1.28) or more: the FD is not an estimate of the derivative (85°: |FD5 − FD3| up to 1.6 · 10⁻² E<sub>h</sub> a₀⁻¹; 87°, C2 x: second difference of E(S0) 0.17 mE<sub>h</sub> around −h, 1.37 mE<sub>h</sub> around +h; n<sub>min</sub> 1.2563 at the centre, 1.2626 at +2h).
+Geometries: the larger FON of the most open pair is between 2.000 (thymine) and 1.112 (hexatriene).
+
+Settings: Psi4 `baff8fb12`; BH\&HLYP/6-31G(d), DF, grid (99,590); SA ensemble PPS, every OSS and the all-α determinant, equal weights; orbital gradient and CP-REKS residual 10⁻¹²; h = 0.0025 a₀, one octatetraene geometry 0.00125 a₀; displaced points read the orbitals of the centre.
 
 ### Geometry optimization {#geometry-optimization}
 
@@ -165,7 +167,7 @@ DL-FIND prints its cycles to the terminal; the last one:
 
 ```log
 Testing convergence  in cycle    8
-    Energy  2.6942E-07 Target: 1.0000E-06 converged?  yes
+    Energy  2.6939E-07 Target: 1.0000E-06 converged?  yes
   Max step  1.2441E-03 Target: 1.8000E-03 converged?  yes component     7
   RMS step  4.8905E-04 Target: 1.2000E-03 converged?  yes
   Max grad  9.0958E-06 Target: 4.5000E-04 converged?  yes component    12
@@ -174,7 +176,7 @@ Convergence reached
 
  Optimisation converged
  ----------------------
- Final converged energy:     -78.528630422602
+ Final converged energy:     -78.528630422648
 [...]
 E(S0) = -78.5286304226
 ```
@@ -190,8 +192,8 @@ gradient: seeding orbital guess from dlfind_orbitals.wfn.npy (GUESS set to READ)
     ----------------
            0  S0 *
 [...]
-       8A     -0.299767  (a)    n_a =  1.997742
-       9A     -0.018589  (b)    n_b =  0.002258
+       8A     -0.299767  (a)    n0_a =  1.997742
+       9A     -0.018589  (b)    n0_b =  0.002258
 ```
 
 Start point: `restart_file` seeds the first point; each later point reads the orbitals of the previous one.
@@ -225,7 +227,7 @@ The minimum is planar (|z| \< 10⁻⁷ Å).
 
 Converged: all five criteria were `yes` in the last cycle and `Optimisation converged`. Necessary, not sufficient: the endpoint is a stationary point, and the gradient criteria cannot distinguish a minimum from a saddle point.
 
-Solution: n<sub>a</sub> of the active pair at every point, `grep "n_a =" opt_c2h4.out`: here 1.999484 → 1.997742, and no `[GRAD-FON] … pinned` line ([FON pinned at a bound, symmetry-broken charges](https://reksstudio.github.io/manual/diagnose/index.md#diag-fon-pinned)).
+Solution: n<sub>a</sub> of the active pair at every point, `grep "n0_a =" opt_c2h4.out`: here 1.999484 → 1.997742. No jump between points, no FON at 2.000000 ([FON pinned at a bound, symmetry-broken charges](https://reksstudio.github.io/manual/diagnose/index.md#diag-fon-pinned)).
 
 Target root: `S0 *` (`T1 *` for hexatriene) in every `Gradient request`.
 
@@ -271,7 +273,7 @@ gradient: seeding orbital guess from .../opt_c2h4_reks.wfn.npy (GUESS set to REA
     -------------------------------------
            0  S1 *    S0/S1, S0/S2, S1/S2
 [...]
-    Equations             9: 3 states + 6 for NAC S0/S1 (cassette 0), S0/S2 (cassette 0), S1/S2 (cassette 0)
+    Equations             6: 3 states + 3 for NAC S0/S1 (cassette 0), S0/S2 (cassette 0), S1/S2 (cassette 0)
 ```
 
 Start: `molecule()` reads the geometry and draws one set of velocities from the Maxwell–Boltzmann distribution at 300 K (`seed=1`); the instantaneous temperature of this draw, printed at step 0, is 93.6 K. PyUNIxMD counts 3N − 6 = 12 degrees of freedom; over 10 000 draws (`seed` 1–10 000) the printed value has mean 376 K and standard deviation 136 K. Another `seed` gives another draw. One demonstration trajectory: a study samples initial conditions (e.g., Wigner) and runs an ensemble.
@@ -334,7 +336,7 @@ Left: C₂H₄ on S1; right: hexatriene on T1. Top: E<sub>kin</sub>, E<sub>pot</
 
 Energy: C₂H₄ exchanges 59 kcal mol⁻¹ between kinetic and potential energy, hexatriene 7 kcal mol⁻¹. At dt 0.5 fs, the C₂H₄ E<sub>tot</sub> drops by 2.95 kcal mol⁻¹ at 62.0 fs, 1.96 at 84.0 fs, and 4.97 at 94.5 fs: at 62.0 and 94.5 fs the SCF solution changes (Solution), at 84.0 fs a hop rescales the velocities uniformly (State). For hexatriene, the range of E<sub>tot</sub> is 0.18 kcal mol⁻¹ at dt 0.5 fs and 0.16 kcal mol⁻¹ at 0.25 fs.
 
-Solution: n<sub>a</sub> of the active pair per step, `grep "n_a =" md_c2h4.out`. A two-orbital pair keeps its orbitals in their slots, so n<sub>a</sub> may fall below 1 ([§12](https://reksstudio.github.io/manual/run-control/index.md#fons)). dt 0.25 fs: (a) is 8A at all 401 steps, n<sub>a</sub> ≥ 1.010412, continuous. dt 0.5 fs: n<sub>a</sub> jumps from 1.760221 to 1.998407 between steps 123 and 124, and from 1.999810 to 1.368579 between steps 188 and 189, after (a) is 9A at steps 185–188; E<sub>tot</sub> drops at the same steps. If n<sub>a</sub> and the Total column jump together between two steps, the solution has changed. Steps with an unconverged SCF: [SCF hits MAXITER or continues unconverged](https://reksstudio.github.io/manual/diagnose/index.md#diag-maxiter).
+Solution: n<sub>a</sub> of the active pair per step, `grep "n0_a =" md_c2h4.out`. A pair keeps its orbitals in their slots, so n<sub>a</sub> may fall below 1 ([§11](https://reksstudio.github.io/manual/run-control/index.md#fons)). dt 0.25 fs: (a) is 8A at all 401 steps, n<sub>a</sub> ≥ 1.010412, continuous. dt 0.5 fs: n<sub>a</sub> jumps from 1.760221 to 1.998407 between steps 123 and 124, and from 1.999810 to 1.368579 between steps 188 and 189, after (a) is 9A at steps 185–188; E<sub>tot</sub> drops at the same steps. If n<sub>a</sub> and the Total column jump together between two steps, the solution has changed. Steps with an unconverged SCF: [SCF hits MAXITER or continues unconverged](https://reksstudio.github.io/manual/diagnose/index.md#diag-maxiter).
 
 State: `md/SHSTATE`. C₂H₄, dt 0.25 fs: S1 → S2 at 37.75 and 80.25 fs, back at 39.25 and 87.25 fs; at 37.75 and 80.25 fs the velocities are rescaled uniformly (`no solution to find rescale factor, but velocity is simply rescaled`). C₂H₄, dt 0.5 fs: S1 → S0 at 83.5 and 90.5 fs, S0 → S1 at 84.0 fs (rescaled uniformly). Hexatriene: T1 throughout. The target root is an energy index, not a state character ([Quasi-degenerate roots](https://reksstudio.github.io/manual/diagnose/index.md#diag-quasi-degenerate)).
 
@@ -344,7 +346,7 @@ Scripts in run order, in one directory with `reks_dlfind.py` and `reks_unixmd.py
 
 | File | Calculation | Result |
 | - | - | - |
-| [`reks_dlfind.py`](https://reksstudio.github.io/inputs/reks_dlfind.py.txt) | `optimize(method, molecule, restart_file, tolerance=4.5e-4, maxcycle=100)`: DL-FIND L-BFGS in delocalized internal coordinates on the target root; `tolerance`: largest gradient component in those coordinates, atomic units | — |
+| [`reks_dlfind.py`](https://reksstudio.github.io/inputs/reks_dlfind.py.txt) | `optimize(method, molecule, restart_file, tolerance=4.5e-4, maxcycle=100, **options)`: DL-FIND L-BFGS in delocalized internal coordinates on the target root; `tolerance`: largest gradient component in those coordinates, atomic units; `options`: other DL-FIND parameters (`iopt`, `icoord`, …) | — |
 | [`reks_unixmd.py`](https://reksstudio.github.io/inputs/reks_unixmd.py.txt) | `molecule(xyz_file, nstates, temperature, charge=0, seed=1)`, `REKS(molecule, method, restart_file)`: PyUNIxMD QM interface, roots of cassette 0 | — |
 | [`first_c2h4_90.py`](https://reksstudio.github.io/inputs/first_c2h4_90.py.txt) | [Worked inputs](https://reksstudio.github.io/manual/first-calculation/index.md#first-inputs); `python first_c2h4_90.py rks` writes `first_c2h4_90_rks.wfn.npy`, read by [One gradient() call](#one-gradient) | — |
 | [`opt_c2h4.py`](https://reksstudio.github.io/inputs/opt_c2h4.py.txt) | S0 of C₂H₄, SSR(2,2) BH\&HLYP/6-31G(d), DF, RKS seed, DL-FIND | E(S0) = −78.52863042 E<sub>h</sub>, 8 gradients |
@@ -361,11 +363,16 @@ Scripts in run order, in one directory with `reks_dlfind.py` and `reks_unixmd.py
 import numpy as np
 import psi4
 from libdlfind import dl_find
-from libdlfind.callback import dlf_get_gradient_wrapper, dlf_put_coords_wrapper, make_dlf_get_params
+from libdlfind.callback import (
+    dlf_get_gradient_wrapper,
+    dlf_put_coords_wrapper,
+    make_dlf_get_params,
+)
 
 
-def optimize(method, molecule, restart_file, tolerance=4.5e-4, maxcycle=100):
+def optimize(method, molecule, restart_file, tolerance=4.5e-4, maxcycle=100, **options):
     """Minimize the state that si_reks_grad follows (tolerance: largest gradient component, a.u.).
+    options: DL-FIND parameters in place of the defaults below, e.g. another iopt or icoord.
     Returns its energy and wavefunction; molecule ends at the optimized geometry."""
     molecule.fix_com(True)
     molecule.fix_orientation(True)
@@ -398,8 +405,8 @@ def optimize(method, molecule, restart_file, tolerance=4.5e-4, maxcycle=100):
     spec = np.concatenate([np.ones(natom, dtype=int),
                            [round(molecule.Z(i)) for i in range(natom)],
                            np.zeros(natom, dtype=int)])
-    params = make_dlf_get_params(coords=x0, spec=spec, nz=natom, icoord=3, iopt=3, tolerance=tolerance,
-                                 tolerance_e=tolerance / 450, maxcycle=maxcycle, printl=2)
+    params = make_dlf_get_params(coords=x0, spec=spec, nz=natom, tolerance=tolerance, tolerance_e=tolerance / 450,
+                                 maxcycle=maxcycle, printl=2, **{"icoord": 3, "iopt": 3, **options})
     dl_find(nvarin=x0.size, nspec=spec.size, dlf_get_gradient=gradient, dlf_get_params=params,
             dlf_put_coords=dlf_put_coords_wrapper(lambda *args: None))
     if errors:
@@ -414,6 +421,7 @@ def optimize(method, molecule, restart_file, tolerance=4.5e-4, maxcycle=100):
 """PyUNIxMD interface to Psi4 REKS: SSR energies, gradients and NACs from one gradient() per step."""
 import os
 import random
+
 import numpy as np
 import psi4
 from molecule import Molecule
@@ -455,14 +463,12 @@ class REKS(QM_calculator):
         self.restart_file = os.path.join(base_dir, "md_orbitals.wfn.npy")
         wfn.to_file(self.restart_file)
 
-        # roots of cassette 0; a 2S > 0 cassette carries a sector prefix (REKS SECTOR s SSR ENERGIES K=0)
-        key = next(k for k in wfn.array_variables() if k.endswith("SSR ENERGIES K=0"))
-        energies = wfn.array_variable(key).np.ravel()
+        energies = wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()    # roots of cassette 0
         for i in range(n):
             molecule.states[i].energy = energies[i]
-            molecule.states[i].force = -wfn.array_variable(f"SSR ROOT {i} GRADIENT CASSETTE 0").np
+            molecule.states[i].force = -wfn.array_variable(f"SSR ROOT {i} TOTAL GRADIENT").np
             for j in range(i + 1, n):
-                d = wfn.array_variable(f"SSR NAC {i} {j} CASSETTE 0").np
+                d = wfn.array_variable(f"SSR ROOT {i} -> ROOT {j} NONADIABATIC COUPLING").np
                 molecule.nac[i, j], molecule.nac[j, i] = d, -d
 ```
 
@@ -556,6 +562,7 @@ md.run(qm=qm)
 python first_c2h4_90.py rks   -> RKS orbitals: first_c2h4_90_rks.wfn.npy + Molden file to inspect
 python first_c2h4_90.py reks  -> REKS(2,2) from them: first_c2h4_90_reks.wfn.npy"""
 import sys
+
 import psi4
 
 stage = sys.argv[1]
@@ -584,7 +591,7 @@ else:
     e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True, restart_file="first_c2h4_90_rks.wfn.npy")
     wfn.to_file("first_c2h4_90_reks.wfn")
     print(f"E(SA) = {e_sa:.10f}")
-    print("SSR states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])
+    print("SSR states:", wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()[:3])
 ```
 
 [inputs/opt_c2h4.py](https://reksstudio.github.io/inputs/opt_c2h4.py.txt)

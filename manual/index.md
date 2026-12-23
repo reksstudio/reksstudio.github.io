@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/manual/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -12,12 +12,12 @@ User Manual
 
 A guide to the REKS(N,M) / SA-REKS / SI-REKS implementation in Psi4
 
-[Psi4 revision `e95c2d234`, 2026-10-19](https://reksstudio.github.io/docs/index.md#version)
+[Psi4 revision `d651cd634`, 2026-12-22](https://reksstudio.github.io/docs/index.md#version)
 
 Spin-Restricted Ensemble-referenced Kohn-Sham DFT\
 State-Averaged (SA-REKS) and State-Interaction (SI-SA-REKS = SSR)\
 Konstantin Komarov, Michael Filatov, Seung Kyu Min\
-Ulsan National Institute of Science and Technology (UNIST), South Korea
+UNIST; IBS Center for Multidimensional Carbon Materials
 
 ## 1. Start {#overview}
 
@@ -25,7 +25,7 @@ REKS Studio is the REKS solver of this Psi4 branch, selected with `reference rek
 
 * **REKS(N,M)**: ensemble DFT with `N` active electrons in `M` active orbitals, distributed over GVB-like geminal (paired-orbital) configurations whose fractional occupation numbers (FONs) are optimized self-consistently together with the orbitals.
 * **SA-REKS**: an ensemble of such configurations averaged with fixed weights; its energy is optimized during SCF.
-* **SI-SA-REKS** (SSR): a post-SCF eigenproblem in a basis of catalog configurations (a cassette, chosen independently of the SA ensemble) that gives adiabatic state energies, densities and transition properties, gradients and couplings, from one SCF.
+* **SI-SA-REKS** (SSR): a post-SCF eigenproblem in a basis of catalog configurations (a cassette, [SI cassette](https://reksstudio.github.io/manual/concepts/index.md#si-cassette), chosen independently of the SA ensemble) that gives adiabatic state energies, densities and transition properties, gradients and couplings, from one SCF.
 
 A functional, a basis, and an SCF type are chosen as for any Psi4 reference, and `psi4.energy("<functional>")` is called as usual, e.g. `psi4.energy("bhhlyp")`; the functional builds the Kohn–Sham matrices of every microstate ([Microstate](https://reksstudio.github.io/manual/concepts/index.md#microstate)). `psi4.energy("scf")` runs REKS with Hartree–Fock exchange and no functional; its setup block then has no `XC evaluation` line.
 
@@ -34,20 +34,20 @@ A functional, a basis, and an SCF type are chosen as for any Psi4 reference, and
 | Task | Input | Output |
 | - | - | - |
 | First calculation of a new molecule | RKS seed, `restart_file`, [`GUESS_ACTIVE_WINDOW`](https://reksstudio.github.io/options/GUESS_ACTIVE_WINDOW.md) ([§3](https://reksstudio.github.io/manual/first-calculation/index.md#first-calculation)) | [Check the solution](https://reksstudio.github.io/manual/first-calculation/index.md#check-solution) |
-| Geminal over 3 or more orbitals: REKS(2,3), (4,5), (4,6) | [`REKS_GEMINAL_WIDTHS`](https://reksstudio.github.io/options/REKS_GEMINAL_WIDTHS.md), seed chain ([Bond and lone pair: REKS(4,5), REKS(4,6)](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-two-pairs)) | [Check the solution](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-check) |
-| Radical (odd N), hole geminal, doublet unit: REKS(3,3), (4,3), (5,4), … | [`REKS`](https://reksstudio.github.io/options/REKS.md), [`REKS_GEMINAL_WIDTHS`](https://reksstudio.github.io/options/REKS_GEMINAL_WIDTHS.md), catalog table ([§6](https://reksstudio.github.io/manual/setup/index.md#catalog)) | [SSR state energies](https://reksstudio.github.io/manual/properties/index.md#ssr-energies) |
 | Energies of several states | default cassette, or [`SI_REKS_CONFIGS`](https://reksstudio.github.io/options/SI_REKS_CONFIGS.md) | [SSR state energies](https://reksstudio.github.io/manual/properties/index.md#ssr-energies) |
 | S1 gradient and S1/S2 coupling | `"si_reks_grad": [[1]]`, `"si_reks_nac": [[[1, 2]]]`, `psi4.gradient(...)` ([One gradient() call](https://reksstudio.github.io/manual/dynamics/index.md#one-gradient)) | [Nuclear gradients of SSR states](https://reksstudio.github.io/manual/properties/index.md#state-gradient), [Nonadiabatic coupling vectors](https://reksstudio.github.io/manual/properties/index.md#nac) |
 | Geometry optimization of a state | `reks_dlfind.py`, [Geometry optimization](https://reksstudio.github.io/manual/dynamics/index.md#geometry-optimization) | [Check the optimization](https://reksstudio.github.io/manual/dynamics/index.md#check-optimization) |
 | Surface-hopping dynamics | `reks_unixmd.py`, [Surface hopping](https://reksstudio.github.io/manual/dynamics/index.md#surface-hopping) | [Check the trajectory](https://reksstudio.github.io/manual/dynamics/index.md#check-trajectory) |
 | Transition dipoles, oscillator strengths | default [`SI_REKS_ANALYSIS`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS.md) | [Transition dipole moments and length-form oscillator strengths](https://reksstudio.github.io/manual/properties/index.md#transition-dipole) |
-| Dipoles, charges, bond indices, NTOs, relaxed properties, EKT | [State properties](https://reksstudio.github.io/manual/setup/index.md#state-properties) | [Print order](https://reksstudio.github.io/manual/properties/index.md#print-order) |
+| Dipoles, charges, bond indices, NTOs | names in [`SI_REKS_ANALYSIS`](https://reksstudio.github.io/options/SI_REKS_ANALYSIS.md) | [Print order](https://reksstudio.github.io/manual/properties/index.md#print-order) |
+| Relaxed properties; ionization energies by the extended Koopmans' theorem (EKT) | [State properties](https://reksstudio.github.io/manual/setup/index.md#state-properties) | [Relaxed dipole, quadrupole and atomic charges](https://reksstudio.github.io/manual/properties/index.md#relaxed-properties), [EKT ionization energies, pole strengths and Dyson orbitals of SI states](https://reksstudio.github.io/manual/properties/index.md#ekt-states) |
+| Continuum solvent, polarizable environment | [Environment terms](https://reksstudio.github.io/manual/setup/index.md#environment-terms) | — |
 | Triplet states | `"si_reks_2spin": [2]` ([Input patterns](https://reksstudio.github.io/manual/setup/index.md#input-patterns)) | [SSR state energies](https://reksstudio.github.io/manual/properties/index.md#ssr-energies) |
 | Singlet–triplet gaps | [`SI_REKS_2SPIN`](https://reksstudio.github.io/options/SI_REKS_2SPIN.md) with two manifolds | [Spin-state gaps and Heisenberg J](https://reksstudio.github.io/manual/properties/index.md#spin-state-energetics) |
 | Scan with restarts | [Restart mechanism](https://reksstudio.github.io/manual/run-control/index.md#restart), [`GUESS_ACTIVE_WINDOW`](https://reksstudio.github.io/options/GUESS_ACTIVE_WINDOW.md) | [Scans](https://reksstudio.github.io/manual/first-calculation/index.md#first-scans) |
-| Look up an option | [§18](https://reksstudio.github.io/manual/reference/index.md#option-table), [Index](https://reksstudio.github.io/manual/reference/index.md#index) | — |
+| Look up an option | [§17](https://reksstudio.github.io/manual/reference/index.md#option-table), [Index](https://reksstudio.github.io/manual/reference/index.md#index) | — |
 | Identify a printed block | — | [Print order](https://reksstudio.github.io/manual/properties/index.md#print-order) |
-| A problem in the output | — | [§17](https://reksstudio.github.io/manual/diagnose/index.md#diagnose) |
+| A problem in the output | — | [§16](https://reksstudio.github.io/manual/diagnose/index.md#diagnose) |
 
 ### Minimal input {#minimal-input}
 
@@ -59,11 +59,11 @@ set {
 energy('bhhlyp')
 ```
 
-Only `reference reks` and `reks [N, M]` are required. Absent `sa_reks_configs`: the catalog's default SA pool ([`SA_REKS_CONFIGS`](https://reksstudio.github.io/options/SA_REKS_CONFIGS.md)). Absent `sa_reks_weights`: uniform weights. Absent `si_reks_configs`: one cassette spanning the full configuration block of the run's lowest manifold ([`SI_REKS_CONFIGS`](https://reksstudio.github.io/options/SI_REKS_CONFIGS.md)). For `reks [2, 2]`, the defaults are SA = PPS1, OSS1 (weights 0.5) and the cassette PPS1, OSS1, DES1, printed as `3SI-2SA-REKS(2,2)`. A new molecule starts from seeded and checked active orbitals ([§3](https://reksstudio.github.io/manual/first-calculation/index.md#first-calculation)).
+Besides the molecule (`symmetry c1`) and the basis, only `reference reks` and `reks [N, M]` are required; a complete file: [`reks22_h2.dat`](https://reksstudio.github.io/inputs/reks22_h2.dat.txt). Absent `sa_reks_configs`: the catalog's default SA pool ([`SA_REKS_CONFIGS`](https://reksstudio.github.io/options/SA_REKS_CONFIGS.md)). Absent `sa_reks_weights`: uniform weights. Absent `si_reks_configs`: one cassette spanning the full configuration block of the run's lowest manifold ([`SI_REKS_CONFIGS`](https://reksstudio.github.io/options/SI_REKS_CONFIGS.md)). For `reks [2, 2]`, the defaults are SA = PPS1, OSS1 (weights 0.5) and the cassette PPS1, OSS1, DES1, printed as `3SI-2SA-REKS(2,2)`. A new molecule starts from seeded and checked active orbitals ([§3](https://reksstudio.github.io/manual/first-calculation/index.md#first-calculation)).
 
 ### Explicit SA pool and SI cassettes {#explicit-input}
 
-SI-SA-REKS(4,4) with an explicit SA pool and weights and four SI cassettes, written as one group (one spin manifold) of four cassettes `[[[…], […], […], […]]]` ([`SI_REKS_CONFIGS`](https://reksstudio.github.io/options/SI_REKS_CONFIGS.md)). Each cassette is its own eigenproblem in the same SA orbitals; `PPS2` belongs to pairing scheme 1 (`SI pools` prints the definition of every name, [Pairing scheme](https://reksstudio.github.io/manual/concepts/index.md#pairing-scheme); tokens: [§7](https://reksstudio.github.io/manual/setup/index.md#bulk-tokens)):
+SI-SA-REKS(4,4) with an explicit SA pool and weights and four SI cassettes, written as one group (one spin manifold) of four cassettes `[[[…], […], […], […]]]` ([`SI_REKS_CONFIGS`](https://reksstudio.github.io/options/SI_REKS_CONFIGS.md)). Each cassette is its own eigenproblem in the same SA orbitals; `PPS2` belongs to pairing scheme 1 (`SI pools` prints the definition of every name, [Pairing scheme](https://reksstudio.github.io/manual/concepts/index.md#pairing-scheme); tokens: [§6](https://reksstudio.github.io/manual/setup/index.md#bulk-tokens)). After the molecule and the basis, which every input sets:
 
 ```python
 psi4.set_options({
@@ -93,10 +93,10 @@ Linear H₄ (sto-3g, H–H 0.9 Å, `symmetry c1`), HF: one SCF, E<sub>SA</sub> =
 
 | Cassette | Configurations (states) | S0 | S1 | S2 |
 | - | - | - | - | - |
-| 0: `PPS1`, `PPS2`, `OSS1`, `OSS2` | 4 (4) | −2.125272976235 | −1.575184105930 | −0.754226404381 |
-| 1: `single-scheme` (scheme 0 + `DOSS_SPS_0`, `_1`) | 10 (10) | −2.140622335856 | −1.578546559161 | −1.311136456214 |
-| 2: `mixed-scheme` | 9 (9) | −2.143592670888 | −1.575184105930 | −1.475834553802 |
-| 3: `full` | 18 (16) | −2.157804217606 | −1.578546559161 | −1.556892128760 |
+| 0: `PPS1`, `PPS2`, `OSS1`, `OSS2` | 4 (4) | −2.125272976235 | −1.575184105930 | −0.754226404380 |
+| 1: `single-scheme` (scheme 0 + `DOSS_SPS_0`, `_1`) | 10 (10) | −2.140622335856 | −1.578546559103 | −1.311136456215 |
+| 2: `mixed-scheme` | 9 (9) | −2.143592670888 | −1.575184105930 | −1.475834553803 |
+| 3: `full` | 18 (16) | −2.157804217606 | −1.578546559103 | −1.556892128760 |
 
 S0 falls by 32.5 mE<sub>h</sub> from cassette 0 to the full block. S1 is the `OSS2` state in every cassette; it is lower in cassettes 1 and 3, which add `OSS_DES1`. S2 changes character with the cassette: `OSS1` in cassette 0, `DES2` in cassette 1, an `OSS3`/`DES2` mixture in cassettes 2 and 3 (with `DES3` 7.7 % in cassette 3). The first four states of each cassette in `Adiabatic states`:
 
@@ -104,50 +104,50 @@ S0 falls by 32.5 mE<sub>h</sub> from cassette 0 to the full block. S1 is the `OS
 => Adiabatic states, cassette 0 <=
 
    State           E [Eh]  E-E(S0) [eV]   Leading configurations (w_j in %)
-   ------------------------------------------------------------------------
-   S0     -2.125272976235         0.000   PPS1(51.1) PPS2(48.9)
-   S1     -1.575184105930        14.969   OSS2(99.7) OSS1(0.3)
-   S2     -0.754226404381        37.308   OSS1(99.7) OSS2(0.3)
-   S3      3.641662279045       156.926   PPS2(51.1) PPS1(48.9)
-   ------------------------------------------------------------------------
+   --------------------------------------------------------------------------------------
+   S0     -2.125272976235         0.000   PPS1(51.1); PPS2(48.9)
+   S1     -1.575184105930        14.969   OSS2(99.7) 2A(b)->3A(c); OSS1(0.3) 1A(a)->4A(d)
+   S2     -0.754226404380        37.308   OSS1(99.7) 1A(a)->4A(d); OSS2(0.3) 2A(b)->3A(c)
+   S3      3.641662279036       156.926   PPS2(51.1); PPS1(48.9)
+   --------------------------------------------------------------------------------------
    w_j = c_j (S c)_j = Chirgwin-Coulson weight of configuration j in the state, sum_j w_j = 100 %;
-   listed: the three largest |w_j| >= 0.1 %, then every further |w_j| > 5 %.
+   listed: the 3 largest |w_j| >= 0.1 %, then every further |w_j| > 5 %.
 ```
 
 ```log
 => Adiabatic states, cassette 1 <=
 
    State           E [Eh]  E-E(S0) [eV]   Leading configurations (w_j in %)
-   -----------------------------------------------------------------------------------
+   -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
    ref    -2.125272976235         0.000   S0 of cassette 0
-   S0[1]  -2.140622335856        -0.418   PPS1(98.9) DOSS_SPS_1(1.0)
-   S1[1]  -1.578546559161        14.877   OSS2(99.5) OSS1(0.3) OSS_DES1(0.1)
-   S2[1]  -1.311136456214        22.154   DES2(94.3) DOSS_SPS_1(5.0) DDES1(0.3)
-   S3[1]  -0.759700282426        37.159   OSS1(99.0) OSS_DES2(0.7) OSS2(0.3)
+   S0[1]  -2.140622335856        -0.418   PPS1(98.9); DOSS_SPS_1(1.0) 1A(a)->3A(c), 2A(b)->4A(d)
+   S1[1]  -1.578546559103        14.877   OSS2(99.5) 2A(b)->3A(c); OSS1(0.3) 1A(a)->4A(d); OSS_DES1(0.1) 1A(a),1A(a)->4A(d),4A(d), 2A(b)->3A(c)
+   S2[1]  -1.311136456215        22.154   DES2(94.3) 2A(b),2A(b)->3A(c),3A(c); DOSS_SPS_1(5.0) 1A(a)->3A(c), 2A(b)->4A(d); DDES1(0.3) 1A(a),1A(a)->4A(d),4A(d), 2A(b),2A(b)->3A(c),3A(c)
+   S3[1]  -0.759700282426        37.159   OSS1(99.0) 1A(a)->4A(d); OSS_DES2(0.7) 1A(a)->4A(d), 2A(b),2A(b)->3A(c),3A(c); OSS2(0.3) 2A(b)->3A(c)
 ```
 
 ```log
 => Adiabatic states, cassette 2 <=
 
    State           E [Eh]  E-E(S0) [eV]   Leading configurations (w_j in %)
-   -----------------------------------------------------------------------------------
+   --------------------------------------------------------------------------------------------------------------------------------------------------------------------
    ref    -2.125272976235         0.000   S0 of cassette 0
-   S0[2]  -2.143592670888        -0.499   PPS1(98.5) DOSS_SPS_1(0.9) OSS3(0.3)
-   S1[2]  -1.575184105930        14.969   OSS2(99.7) OSS1(0.3)
-   S2[2]  -1.475834553802        17.672   OSS3(53.3) DES2(39.0) OSS4(5.3)
-   S3[2]  -1.222179421667        24.574   DES2(50.3) OSS3(43.3) DOSS_SPS_1(3.7)
+   S0[2]  -2.143592670888        -0.499   PPS1(98.5); DOSS_SPS_1(0.9) 1A(a)->3A(c), 2A(b)->4A(d); OSS3(0.3) 1A(a)->3A(c)
+   S1[2]  -1.575184105930        14.969   OSS2(99.7) 2A(b)->3A(c); OSS1(0.3) 1A(a)->4A(d)
+   S2[2]  -1.475834553803        17.672   OSS3(53.3) 1A(a)->3A(c); DES2(39.0) 2A(b),2A(b)->3A(c),3A(c); OSS4(5.3) 2A(b)->4A(d)
+   S3[2]  -1.222179421667        24.574   DES2(50.3) 2A(b),2A(b)->3A(c),3A(c); OSS3(43.3) 1A(a)->3A(c); DOSS_SPS_1(3.7) 1A(a)->3A(c), 2A(b)->4A(d)
 ```
 
 ```log
 => Adiabatic states, cassette 3 <=
 
    State            E [Eh]  E-E(S0) [eV]   Leading configurations (w_j in %)
-   -----------------------------------------------------------------------------------------------------------------------
+   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
    ref     -2.125272976235         0.000   S0 of cassette 0
-   S0[3]   -2.157804217606        -0.885   PPS1(49.1) PPS2(48.3) DOSS_SPS_1(1.1)
-   S1[3]   -1.578546559161        14.877   OSS2(99.5) OSS1(0.3) OSS_DES1(0.1)
-   S2[3]   -1.556892128760        15.466   OSS3(46.2) DES2(35.6) DES3(7.7)
-   S3[3]   -1.243261461583        24.001   OSS3(45.4) DES2(44.7) OSS4(4.7)
+   S0[3]   -2.157804217606        -0.885   PPS1(49.1); PPS2(48.3); DOSS_SPS_1(1.1) 1A(a)->3A(c), 2A(b)->4A(d)
+   S1[3]   -1.578546559103        14.877   OSS2(99.5) 2A(b)->3A(c); OSS1(0.3) 1A(a)->4A(d); OSS_DES1(0.1) 1A(a),1A(a)->4A(d),4A(d), 2A(b)->3A(c)
+   S2[3]   -1.556892128760        15.466   OSS3(46.2) 1A(a)->3A(c); DES2(35.6) 2A(b),2A(b)->3A(c),3A(c); DES3(7.7) 1A(a),1A(a)->3A(c),3A(c)
+   S3[3]   -1.243261461584        24.001   OSS3(45.4) 1A(a)->3A(c); DES2(44.7) 2A(b),2A(b)->3A(c),3A(c); OSS4(4.7) 2A(b)->4A(d)
 ```
 
 The first cassette of a spin is its main list: only its roots carry plain labels (`S0`, `S1`, …), `State summary` lists them, and `Alternative configuration lists` matches the states of the later cassettes (`S0[1]`, …) to them. `ref` and the eV column refer to the lowest state of the first cassette of the run ([Cassette order](https://reksstudio.github.io/manual/setup/index.md#cassette-order)). S3 of cassette 0, the other `PPS1`/`PPS2` combination, lies at +3.64 E<sub>h</sub>.
@@ -158,18 +158,18 @@ Without `si_reks_grad` and `si_reks_nac`, as in both inputs above, `energy()` re
 | - | - | - |
 | SA-REKS ensemble energy E<sub>SA</sub> | `@REKS Final Energy` (`@DF-REKS` with density fitting), `Energetics` | `SCF TOTAL ENERGY` |
 | SA configuration energies (PPS, OSS, …), not states | `SA-REKS energy decomposition` | — |
-| SSR states S0, S1, … of cassette e | `Adiabatic states` | `SSR ENERGIES K=e` |
+| SSR states S0, S1, … of cassette e | `Adiabatic states` | `SSR TOTAL ENERGIES (IN CASSETTE e)` |
 | Followed state, gradient | `Gradient request` (`*`), `Returned gradient` | `CURRENT ENERGY`, `CURRENT GRADIENT` |
 
 From Python:
 
 ```python
 e, wfn = psi4.energy("bhhlyp", return_wfn=True)
-ssr = wfn.array_variable("SSR ENERGIES K=0").np.ravel()   # S0, S1, ... of cassette 0
+ssr = wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()   # S0, S1, ... of cassette 0
 e_sa = psi4.variable("SCF TOTAL ENERGY")
 ```
 
-### Required and rejected settings {#required-and-rejected-settings}
+### Required and rejected settings {#required-settings}
 
 | Setting | Rule |
 | - | - |
@@ -177,8 +177,12 @@ e_sa = psi4.variable("SCF TOTAL ENERGY")
 | Molecule multiplicity | The canonical value ([`REKS`](https://reksstudio.github.io/options/REKS.md)). |
 | `DIIS`, `SOSCF` | Switched off by REKS. |
 | `LEVEL_SHIFT`, `LEVEL_SHIFT_CUTOFF` | Unset: REKS defaults ([Level shift](https://reksstudio.github.io/manual/run-control/index.md#level-shift)). |
-| `PCM`, `DDX`, `PE`, `MOM_START`, `FRAC_START` | Rejected with an input error. |
-| VV10 functionals (`-V`, `-NL`), Laplacian-dependent meta-GGAs (e.g. `zlp`), `DFT_GRAC_SHIFT` ≠ 0 | Rejected with an input error. |
+| `ORBITAL_OPTIMIZER_PACKAGE` | `INTERNAL`; another package is an input error. |
+| `PCM`, `DDX`, `PE` | Accepted ([Environment terms](https://reksstudio.github.io/manual/setup/index.md#environment-terms)). |
+| `BASIS_GUESS`, `MOM_START`, `FRAC_START`, `DAMPING_PERCENTAGE`, `STABILITY_ANALYSIS`, `TDSCF_STATES`, `SCF_PROPERTIES`, EFP fragments | Rejected with an input error. |
+| VV10 functionals (`-V`, `-NL`), double hybrids, Laplacian-dependent meta-GGAs (e.g. `zlp`), `DFT_GRAC_SHIFT` ≠ 0 | Rejected with an input error. |
+| A post-SCF method (MP2, CC, CI) on a REKS reference | Stops with `MissingMethodError`: `Method=mp2 is not available for any derivative level under conditions …, REFERENCE=REKS, …`. |
+| `gradient()` without an analytic gradient, `hessian()`, `frequency()` | Stop unless finite differences are permitted ([`REKS_GRAD_FD_FALLBACK`](https://reksstudio.github.io/options/REKS_GRAD_FD_FALLBACK.md), [`REKS_HESS_FD`](https://reksstudio.github.io/options/REKS_HESS_FD.md)). |
 
 H₂ without `symmetry c1`:
 
@@ -190,13 +194,13 @@ REKS requires C1 symmetry, but the molecule has 8 irreps. Add 'symmetry c1' to t
 
 ### Worked inputs {#worked-inputs}
 
-Complete inputs, each running with this build. Run a `.dat` file with `psi4 file.dat`, a `.py` file with `python file.py`. Seeded initial calculations: [Worked inputs](https://reksstudio.github.io/manual/first-calculation/index.md#first-inputs); wide geminals: [Worked inputs](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-inputs); optimization and dynamics: [Worked inputs](https://reksstudio.github.io/manual/dynamics/index.md#dynamics-inputs).
+Complete inputs, each running with this build. Run a `.dat` file with `psi4 file.dat`, a `.py` file with `python file.py`. Seeded initial calculations: [Worked inputs](https://reksstudio.github.io/manual/first-calculation/index.md#first-inputs); optimization and dynamics: [Worked inputs](https://reksstudio.github.io/manual/dynamics/index.md#dynamics-inputs).
 
 | File | Calculation | Result |
 | - | - | - |
 | [`reks22_h2.dat`](https://reksstudio.github.io/inputs/reks22_h2.dat.txt) | SI-SA-REKS(2,2), H₂ (0.74 Å), BH\&HLYP/cc-pVDZ, default pools | S0 = −1.159238310496 Eh |
-| [`reks44_h4_singlet_triplet.py`](https://reksstudio.github.io/inputs/reks44_h4_singlet_triplet.py.txt) | SI-SA-REKS(4,4), linear H₄ (1.6 Å), BH\&HLYP/6-31G, DF; default SA pool, all-α determinant for SCF stability; full SI cassette on 2S = 0 and 2S = 2 | S0 = −2.100482886123, T1 = −2.049090638114 Eh |
-| [`reks44_h4_heisenberg.dat`](https://reksstudio.github.io/inputs/reks44_h4_heisenberg.dat.txt) | SI-SA-REKS(4,4), linear H₄ (1.6 Å), BH\&HLYP/6-31G, PK; default SA pool, all-α determinant for SCF stability; full SI cassettes on 2S = 0, 2, 4; [Spin-state gaps and Heisenberg J](https://reksstudio.github.io/manual/properties/index.md#spin-state-energetics) | S0 = −2.100474673257, T1 = −2.049091247233, Q1 = −1.889644027865 Eh |
+| [`reks44_h4_singlet_triplet.py`](https://reksstudio.github.io/inputs/reks44_h4_singlet_triplet.py.txt) | SI-SA-REKS(4,4), linear H₄ (1.6 Å), BH\&HLYP/6-31G, DF; default SA pool, all-α determinant for SCF stability; full SI cassette on 2S = 0 and 2S = 2 | S0 = −2.100629996034, T1 = −2.049090635182 Eh |
+| [`reks44_h4_heisenberg.dat`](https://reksstudio.github.io/inputs/reks44_h4_heisenberg.dat.txt) | SI-SA-REKS(4,4), linear H₄ (1.6 Å), BH\&HLYP/6-31G, PK; default SA pool, all-α determinant for SCF stability; full SI cassettes on 2S = 0, 2, 4; [Spin-state gaps and Heisenberg J](https://reksstudio.github.io/manual/properties/index.md#spin-state-energetics) | S0 = −2.100621767999, T1 = −2.049091246110, Q1 = −1.889644028732 Eh |
 | [`reks22_h2_triplet_gradient.dat`](https://reksstudio.github.io/inputs/reks22_h2_triplet_gradient.dat.txt) | SI-SA-REKS(2,2), H₂ (1.6 Å), BH\&HLYP/6-31G(d); analytic gradient and relaxed properties of T1 ([`SI_REKS_GRAD`](https://reksstudio.github.io/options/SI_REKS_GRAD.md)) | T1 = −0.959546621300 Eh; dE/dz(H1) = 0.041765470832 Eh/bohr |
 
 ## Contents {#contents}
@@ -207,7 +211,7 @@ Complete inputs, each running with this build. Run a `.dat` file with `psi4 file
 * [Tasks](#tasks)
 * [Minimal input](#minimal-input)
 * [Explicit SA pool and SI cassettes](#explicit-input)
-* [Required and rejected settings](#required-and-rejected-settings)
+* [Required and rejected settings](#required-settings)
 * [Worked inputs](#worked-inputs)
 
 ### [Concepts](https://reksstudio.github.io/manual/concepts/index.md)
@@ -248,20 +252,9 @@ Complete inputs, each running with this build. Run a `.dat` file with `psi4 file
 * [Scans](https://reksstudio.github.io/manual/first-calculation/index.md#first-scans)
 * [If the SCF does not converge](https://reksstudio.github.io/manual/first-calculation/index.md#no-convergence)
 
-### [Wide Geminals](https://reksstudio.github.io/manual/wide-geminals/index.md)
-
-* [4. Wide Geminals](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-geminals)
-* [Geminal of width w](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-pps)
-* [Lone pair: REKS(2,3)](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-lone-pair)
-* [Bond and lone pair: REKS(4,5), REKS(4,6)](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-two-pairs)
-* [Check the solution](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-check)
-* [Gradients](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-gradients)
-* [States: SI-SA-REKS(2,3)](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-states)
-* [Worked inputs](https://reksstudio.github.io/manual/wide-geminals/index.md#wide-inputs)
-
 ### [Optimization and Dynamics](https://reksstudio.github.io/manual/dynamics/index.md)
 
-* [5. Optimization and Dynamics](https://reksstudio.github.io/manual/dynamics/index.md#opt-dynamics)
+* [4. Optimization and Dynamics](https://reksstudio.github.io/manual/dynamics/index.md#opt-dynamics)
 * [Requirements](https://reksstudio.github.io/manual/dynamics/index.md#dyn-requirements)
 * [One gradient() call](https://reksstudio.github.io/manual/dynamics/index.md#one-gradient)
 * [Gradients and couplings against finite differences](https://reksstudio.github.io/manual/dynamics/index.md#grad-fd)
@@ -273,44 +266,45 @@ Complete inputs, each running with this build. Run a `.dat` file with `psi4 file
 
 ### [Input](https://reksstudio.github.io/manual/setup/index.md)
 
-* [6. Active Space and Catalog](https://reksstudio.github.io/manual/setup/index.md#catalog)
+* [5. Active Space and Catalog](https://reksstudio.github.io/manual/setup/index.md#catalog)
 * [Active space](https://reksstudio.github.io/manual/setup/index.md#active-space)
 * [Naming convention](https://reksstudio.github.io/manual/setup/index.md#naming-convention)
 * [FON sets](https://reksstudio.github.io/manual/setup/index.md#fon-sets)
 * [Pairing schemes](https://reksstudio.github.io/manual/setup/index.md#pairing-schemes)
-* [7. Bulk Tokens and Pattern Syntax](https://reksstudio.github.io/manual/setup/index.md#bulk-tokens)
-* [8. SA Pool and SI Cassettes](https://reksstudio.github.io/manual/setup/index.md#selecting)
+* [6. Bulk Tokens and Pattern Syntax](https://reksstudio.github.io/manual/setup/index.md#bulk-tokens)
+* [7. SA Pool and SI Cassettes](https://reksstudio.github.io/manual/setup/index.md#selecting)
 * [SA pool](https://reksstudio.github.io/manual/setup/index.md#sa-pool)
 * [SI cassettes](https://reksstudio.github.io/manual/setup/index.md#si-cassettes)
-* [9. Spin Manifolds (2S) and Multi-Sector Runs](https://reksstudio.github.io/manual/setup/index.md#spin-manifolds)
+* [8. Spin Manifolds (2S) and Multi-Sector Runs](https://reksstudio.github.io/manual/setup/index.md#spin-manifolds)
 * [Input patterns](https://reksstudio.github.io/manual/setup/index.md#input-patterns)
 * [State labels](https://reksstudio.github.io/manual/setup/index.md#state-labels)
 * [Output](https://reksstudio.github.io/manual/setup/index.md#output)
 * [Cassette order](https://reksstudio.github.io/manual/setup/index.md#cassette-order)
-* [10. Properties, Gradients, Couplings](https://reksstudio.github.io/manual/setup/index.md#response)
+* [9. Properties, Gradients, Couplings](https://reksstudio.github.io/manual/setup/index.md#response)
 * [State properties](https://reksstudio.github.io/manual/setup/index.md#state-properties)
 * [Gradients and couplings](https://reksstudio.github.io/manual/setup/index.md#gradients-couplings)
+* [Environment terms](https://reksstudio.github.io/manual/setup/index.md#environment-terms)
 
 ### [Run control](https://reksstudio.github.io/manual/run-control/index.md)
 
-* [11. Guesses and Restarts](https://reksstudio.github.io/manual/run-control/index.md#guesses)
+* [10. Guesses and Restarts](https://reksstudio.github.io/manual/run-control/index.md#guesses)
 * [Restart mechanism](https://reksstudio.github.io/manual/run-control/index.md#restart)
-* [12. Fractional Occupation Numbers (FONs)](https://reksstudio.github.io/manual/run-control/index.md#fons)
-* [13. SCF Convergence Engines](https://reksstudio.github.io/manual/run-control/index.md#scf-engines)
+* [11. Fractional Occupation Numbers (FONs)](https://reksstudio.github.io/manual/run-control/index.md#fons)
+* [12. SCF Convergence Engines](https://reksstudio.github.io/manual/run-control/index.md#scf-engines)
 * [The three engines](https://reksstudio.github.io/manual/run-control/index.md#engines)
 * [Level shift](https://reksstudio.github.io/manual/run-control/index.md#level-shift)
 * [Expert stabilizers](https://reksstudio.github.io/manual/run-control/index.md#expert-stabilizers)
-* [14. Geminal Delocalization](https://reksstudio.github.io/manual/run-control/index.md#geminal-deloc)
+* [13. Geminal Delocalization](https://reksstudio.github.io/manual/run-control/index.md#geminal-deloc)
 
 ### [Output and properties](https://reksstudio.github.io/manual/properties/index.md)
 
-* [15. Reading the Output](https://reksstudio.github.io/manual/properties/index.md#reading-output)
+* [14. Reading the Output](https://reksstudio.github.io/manual/properties/index.md#reading-output)
 * [Print order](https://reksstudio.github.io/manual/properties/index.md#print-order)
 * [Run report](https://reksstudio.github.io/manual/properties/index.md#run-report)
 * [Report level](https://reksstudio.github.io/manual/properties/index.md#report-level)
 * [Variable names](https://reksstudio.github.io/manual/properties/index.md#variable-names)
 * [Files](https://reksstudio.github.io/manual/properties/index.md#files)
-* [16. Properties](https://reksstudio.github.io/manual/properties/index.md#properties)
+* [15. Properties](https://reksstudio.github.io/manual/properties/index.md#properties)
 * [Rules for all entries](https://reksstudio.github.io/manual/properties/index.md#rules-for-all-entries)
 * [Summary](https://reksstudio.github.io/manual/properties/index.md#summary)
 * [SCF](https://reksstudio.github.io/manual/properties/index.md#scf)
@@ -322,28 +316,28 @@ Complete inputs, each running with this build. Run a `.dat` file with `psi4 file
 
 ### [Diagnose](https://reksstudio.github.io/manual/diagnose/index.md)
 
-* [17. Diagnose](https://reksstudio.github.io/manual/diagnose/index.md#diagnose)
+* [16. Diagnose](https://reksstudio.github.io/manual/diagnose/index.md#diagnose)
 
 ### [Reference](https://reksstudio.github.io/manual/reference/index.md)
 
-* [18. Option Table](https://reksstudio.github.io/manual/reference/index.md#option-table)
+* [17. Option Table](https://reksstudio.github.io/manual/reference/index.md#option-table)
 * [Active space](https://reksstudio.github.io/manual/reference/index.md#active-space)
-* [Catalog](https://reksstudio.github.io/manual/reference/index.md#catalog)
 * [SA pool](https://reksstudio.github.io/manual/reference/index.md#sa-pool)
 * [SI cassettes](https://reksstudio.github.io/manual/reference/index.md#si-cassettes)
 * [Spin manifolds](https://reksstudio.github.io/manual/reference/index.md#spin-manifolds)
 * [State properties](https://reksstudio.github.io/manual/reference/index.md#state-properties)
 * [Gradients and couplings](https://reksstudio.github.io/manual/reference/index.md#gradients-and-couplings)
+* [Environment](https://reksstudio.github.io/manual/reference/index.md#environment)
 * [Guess](https://reksstudio.github.io/manual/reference/index.md#guess)
 * [FONs](https://reksstudio.github.io/manual/reference/index.md#fons)
 * [FON micro-solver](https://reksstudio.github.io/manual/reference/index.md#fon-micro-solver)
 * [Convergence engines](https://reksstudio.github.io/manual/reference/index.md#convergence-engines)
 * [Level shift](https://reksstudio.github.io/manual/reference/index.md#level-shift)
 * [GVB-DIIS conditioning chain (expert)](https://reksstudio.github.io/manual/reference/index.md#gvb-diis-conditioning-chain-expert)
-* [GVB-DIIS monitors / verdicts (expert)](https://reksstudio.github.io/manual/reference/index.md#gvb-diis-monitors-verdicts-expert)
+* [GVB-DIIS monitors (expert)](https://reksstudio.github.io/manual/reference/index.md#gvb-diis-monitors-expert)
 * [Geminal delocalization](https://reksstudio.github.io/manual/reference/index.md#geminal-delocalization)
 * [Reporting](https://reksstudio.github.io/manual/reference/index.md#reporting)
-* [19. References](https://reksstudio.github.io/manual/reference/index.md#references)
+* [18. References](https://reksstudio.github.io/manual/reference/index.md#references)
 
 ## Linked files
 
@@ -400,9 +394,9 @@ psi4.set_options({
 
 e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True)
 print(f"E(SA) = {e_sa:.10f}")
-print("S states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])
-print("T states:", wfn.array_variable("REKS SECTOR 1 SSR ENERGIES K=1").np.ravel()[:3])
-print("J [Eh]  :", wfn.array_variable("REKS HEISENBERG J").np.ravel())
+print("S states:", wfn.array_variable("SSR TOTAL ENERGIES (IN CASSETTE 0)").np.ravel()[:3])
+print("T states:", wfn.array_variable("SSR TOTAL ENERGIES (IN CASSETTE 1)").np.ravel()[:3])
+print("J [Eh]  :", wfn.array_variable("SSR HEISENBERG J").np.ravel())
 ```
 
 [inputs/reks44_h4_heisenberg.dat](https://reksstudio.github.io/inputs/reks44_h4_heisenberg.dat.txt)

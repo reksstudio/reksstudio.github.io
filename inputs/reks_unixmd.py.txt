@@ -1,6 +1,7 @@
 """PyUNIxMD interface to Psi4 REKS: SSR energies, gradients and NACs from one gradient() per step."""
 import os
 import random
+
 import numpy as np
 import psi4
 from molecule import Molecule
@@ -42,12 +43,10 @@ class REKS(QM_calculator):
         self.restart_file = os.path.join(base_dir, "md_orbitals.wfn.npy")
         wfn.to_file(self.restart_file)
 
-        # roots of cassette 0; a 2S > 0 cassette carries a sector prefix (REKS SECTOR s SSR ENERGIES K=0)
-        key = next(k for k in wfn.array_variables() if k.endswith("SSR ENERGIES K=0"))
-        energies = wfn.array_variable(key).np.ravel()
+        energies = wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()    # roots of cassette 0
         for i in range(n):
             molecule.states[i].energy = energies[i]
-            molecule.states[i].force = -wfn.array_variable(f"SSR ROOT {i} GRADIENT CASSETTE 0").np
+            molecule.states[i].force = -wfn.array_variable(f"SSR ROOT {i} TOTAL GRADIENT").np
             for j in range(i + 1, n):
-                d = wfn.array_variable(f"SSR NAC {i} {j} CASSETTE 0").np
+                d = wfn.array_variable(f"SSR ROOT {i} -> ROOT {j} NONADIABATIC COUPLING").np
                 molecule.nac[i, j], molecule.nac[j, i] = d, -d

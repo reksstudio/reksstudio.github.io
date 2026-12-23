@@ -2,7 +2,7 @@
 
 HTML: <https://reksstudio.github.io/learn/path/p4/>
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
@@ -64,7 +64,7 @@ else:
     })  # changed
     e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True, restart_file="first_butadiene_pairs_rks.wfn.npy")
     print(f"E(SA) = {e_sa:.10f}")
-    print("S states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])  # changed
+    print("S states:", wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()[:3])  # changed
 ```
 
 Highlighted: changed from [Twisted ethylene, REKS(2,2)](https://reksstudio.github.io/learn/path/p2/index.md#case-c2h4-90); removed:
@@ -80,12 +80,12 @@ H   0.920840   0.000000  -1.231300
 H  -0.920840   0.000000  -1.231300
     psi4.set_options({"reference": "reks", "reks": [2, 2]})
     wfn.to_file("first_c2h4_90_reks.wfn")
-    print("SSR states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])
+    print("SSR states:", wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()[:3])
 ```
 
 Run settings
 
-Active space: catalog `reks44` = REKS(4,4); units `[2, 2]`: 2 × electron geminal (FON n); 2S = 0 (18 configurations), 2 (11 configurations), 4 (1 configuration)
+Active space: catalog `reks44` = REKS(4,4); 2 pairs; 2S = 0 (18 configurations), 2 (11 configurations), 4 (1 configuration)
 
 SA: [`sa_reks_extra`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_extra) `[[1, 1, 1, 1, 0, 0, 0, 0]]`
 
@@ -93,13 +93,24 @@ SI: default ([SI cassette](https://reksstudio.github.io/learn/concepts/index.md#
 
 Look at: `MO columns` and `swaps` of the setup ([`GUESS_ACTIVE_WINDOW`](https://reksstudio.github.io/learn/reference/run-control/index.md#guess_active_window)), then `Pairing scheme 0` in `Post-Iterations`
 
-Output: to be computed
-
-Orbitals: orbitals will be shown
+Output: pairs (14A,17A) & (15A,16A); n<sub>b</sub> = 1.998741; E<sub>SA</sub> = -155.63288419982848 E<sub>h</sub>
 
 Check: every index of `Pairing scheme 0` belongs to the π set: pairs (π₁, π₄<sup>\*</sup>) and (π₂, π₃<sup>\*</sup>)
 
 Try: replace `HOMO-1` by `HOMO-2` in the window: the SCF converges with the σ orbital 13A in a pair and E<sub>SA</sub> lower, by 1.2 mE<sub>h</sub> (runs without [`sa_reks_extra`](https://reksstudio.github.io/learn/reference/options/index.md#row-sa_reks_extra), below); the lower E<sub>SA</sub> is not the criterion ([Check the solution](https://reksstudio.github.io/learn/procedure/index.md#check-solution), [SCF converges instantly to a wrong energy after a restart](https://reksstudio.github.io/learn/diagnose/index.md#diag-wrong-window))
+
+```log
+GUESS READ: active window ['HOMO-1', 'HOMO', 'LUMO', 'LUMO+1'] -> MO columns [13, 14, 15, 16] (swaps [])
+[...]
+      Pairing scheme 0: (a,d) & (b,c) = (14A,17A) & (15A,16A)
+
+      14A     -0.378013  (a)    n0_a =  1.999999    m0_a =  1.999998
+      15A     -0.278631  (b)    n0_b =  1.998741    m0_b =  1.997331
+      16A     -0.123483  (c)    n0_c =  0.001259    m0_c =  0.002669
+      17A     -0.024675  (d)    n0_d =  0.000001    m0_d =  0.000002
+[...]
+@REKS Final Energy:  -155.63288419982848
+```
 
 Why
 
@@ -114,12 +125,12 @@ GUESS READ: active window ['HOMO-1', 'HOMO', 'LUMO', 'LUMO+1'] -> MO columns [13
 [...]
       Pairing scheme 0: (a,d) & (b,c) = (14A,17A) & (15A,16A)
 
-      14A     -0.363513  (a)    n_a =  1.999999    m_a =  1.999999
-      15A     -0.263077  (b)    n_b =  1.999138    m_b =  1.998295
-      16A     -0.049633  (c)    n_c =  0.000862    m_c =  0.001705
-      17A      0.034326  (d)    n_d =  0.000001    m_d =  0.000001
+      14A     -0.363513  (a)    n0_a =  1.999999    m0_a =  1.999999
+      15A     -0.263077  (b)    n0_b =  1.999138    m0_b =  1.998295
+      16A     -0.049633  (c)    n0_c =  0.000862    m0_c =  0.001705
+      17A      0.034326  (d)    n0_d =  0.000001    m0_d =  0.000001
 [...]
-@REKS Final Energy:  -155.67033132749052
+@REKS Final Energy:  -155.67033132749040
 ```
 
 The same seed with `HOMO-2` (13A, σ) in place of `HOMO-1` converges as well; 13A sits in the pair of 17A at n = 2, and E<sub>SA</sub> equals that of the cold start to 2·10<sup>−11</sup> E<sub>h</sub>:
@@ -129,17 +140,17 @@ GUESS READ: active window ['HOMO-2', 'HOMO', 'LUMO', 'LUMO+1'] -> MO columns [13
 [...]
       Pairing scheme 0: (a,d) & (b,c) = (13A,17A) & (15A,16A)
 
-      13A     -0.416025  (a)    n_a =  2.000000    m_a =  2.000000
-      15A     -0.262249  (b)    n_b =  1.998861    m_b =  1.998188
-      16A     -0.049148  (c)    n_c =  0.001139    m_c =  0.001812
-      17A     -0.006608  (d)    n_d =  0.000000    m_d =  0.000000
+      13A     -0.416025  (a)    n0_a =  2.000000    m0_a =  2.000000
+      15A     -0.262249  (b)    n0_b =  1.998861    m0_b =  1.998188
+      16A     -0.049148  (c)    n0_c =  0.001139    m0_c =  0.001812
+      17A     -0.006608  (d)    n0_d =  0.000000    m0_d =  0.000000
 [...]
-@REKS Final Energy:  -155.67155759813028
+@REKS Final Energy:  -155.67155759813019
 ```
 
 Next step: [P5. Spin states](https://reksstudio.github.io/learn/path/p5/index.md#p5) — Where is the triplet?
 
-Branches from here: [Bond and lone pair: BH, REKS(4,5) 2 3](https://reksstudio.github.io/learn/branch/units/index.md#case-wide-bh-45) · [Hole geminal and pair: REKS(6,5) h3 2](https://reksstudio.github.io/learn/branch/units/index.md#case-hole-pair-65) · [TRAH for the whole SCF: states of BH](https://reksstudio.github.io/learn/branch/solvers/index.md#case-trah-bh)
+Branches from here: [Four SI cassettes from one SCF](https://reksstudio.github.io/learn/branch/solvers/index.md#case-cassettes-h4) · [Scan with restarts: linear H₄](https://reksstudio.github.io/learn/branch/solvers/index.md#case-scan-h4) · [Second-order orbital solver (TRAH): linear H₄](https://reksstudio.github.io/learn/branch/solvers/index.md#case-trah-h4)
 
 ## Linked files
 

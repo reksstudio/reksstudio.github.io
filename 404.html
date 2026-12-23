@@ -60,6 +60,10 @@
       'gvb-diis-monitors-verdicts-expert': P + '#gvb-diis-monitors-verdicts-expert',
       '18-references': P + '#references',
     }],
+    '/manual/wide-geminals/': [M, {}],
+    '/learn/branch/units/': ['/learn/', {}],
+    '/main/results/large-molecules/tns/': ['/main/results/large-molecules/', {}],
+    '/main/results/exactness/': ['/main/results/', {}],
     '/reks-studio-team.html': ['/team/', {}],
     '/BFN_energies.svg': ['/', {}],
     '/kkomarov.jpg': ['/team/', {}],
@@ -67,6 +71,7 @@
     '/skmin.jpg': ['/team/', {}],
   };
   const { pathname: p, search: q, hash } = location, h = decodeURIComponent(hash.slice(1));
+  const old = OLD[p] ?? OLD[p + '/'];
   let to = null;
   if (/^\/v2\/assets\/(kkomarov|mfilatov|skmin)\./.test(p)) {
     to = '/team/';
@@ -74,8 +79,8 @@
     to = p.slice(3) || '/';
     if (!to.endsWith('/') && !/\.[A-Za-z0-9]+$/.test(to)) to += '/';
     to += q + hash;
-  } else if (OLD[p]) {
-    const [page, ids] = OLD[p], m = h && ids[h];
+  } else if (old) {
+    const [page, ids] = old, m = h && ids[h];
     to = !m ? page + q + hash : m.includes('#') ? m.replace('#', q + '#') : m + q;
   }
   if (to) location.replace(to);

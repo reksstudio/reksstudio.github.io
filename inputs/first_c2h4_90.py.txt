@@ -2,6 +2,7 @@
 python first_c2h4_90.py rks   -> RKS orbitals: first_c2h4_90_rks.wfn.npy + Molden file to inspect
 python first_c2h4_90.py reks  -> REKS(2,2) from them: first_c2h4_90_reks.wfn.npy"""
 import sys
+
 import psi4
 
 stage = sys.argv[1]
@@ -30,4 +31,4 @@ else:
     e_sa, wfn = psi4.energy("bhhlyp", return_wfn=True, restart_file="first_c2h4_90_rks.wfn.npy")
     wfn.to_file("first_c2h4_90_reks.wfn")
     print(f"E(SA) = {e_sa:.10f}")
-    print("SSR states:", wfn.array_variable("SSR ENERGIES K=0").np.ravel()[:3])
+    print("SSR states:", wfn.array_variable("SSR TOTAL ENERGIES").np.ravel()[:3])

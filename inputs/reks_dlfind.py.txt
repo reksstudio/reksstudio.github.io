@@ -2,11 +2,16 @@
 import numpy as np
 import psi4
 from libdlfind import dl_find
-from libdlfind.callback import dlf_get_gradient_wrapper, dlf_put_coords_wrapper, make_dlf_get_params
+from libdlfind.callback import (
+    dlf_get_gradient_wrapper,
+    dlf_put_coords_wrapper,
+    make_dlf_get_params,
+)
 
 
-def optimize(method, molecule, restart_file, tolerance=4.5e-4, maxcycle=100):
+def optimize(method, molecule, restart_file, tolerance=4.5e-4, maxcycle=100, **options):
     """Minimize the state that si_reks_grad follows (tolerance: largest gradient component, a.u.).
+    options: DL-FIND parameters in place of the defaults below, e.g. another iopt or icoord.
     Returns its energy and wavefunction; molecule ends at the optimized geometry."""
     molecule.fix_com(True)
     molecule.fix_orientation(True)
@@ -39,8 +44,8 @@ def optimize(method, molecule, restart_file, tolerance=4.5e-4, maxcycle=100):
     spec = np.concatenate([np.ones(natom, dtype=int),
                            [round(molecule.Z(i)) for i in range(natom)],
                            np.zeros(natom, dtype=int)])
-    params = make_dlf_get_params(coords=x0, spec=spec, nz=natom, icoord=3, iopt=3, tolerance=tolerance,
-                                 tolerance_e=tolerance / 450, maxcycle=maxcycle, printl=2)
+    params = make_dlf_get_params(coords=x0, spec=spec, nz=natom, tolerance=tolerance, tolerance_e=tolerance / 450,
+                                 maxcycle=maxcycle, printl=2, **{"icoord": 3, "iopt": 3, **options})
     dl_find(nvarin=x0.size, nspec=spec.size, dlf_get_gradient=gradient, dlf_get_params=params,
             dlf_put_coords=dlf_put_coords_wrapper(lambda *args: None))
     if errors:

@@ -10,7 +10,7 @@ Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksst
 
 Seven PAHs of Hu et al. (2016), 32–70 atoms, 20 geometries (three per compound, two for IF); SA-REKS and SI-SA-REKS from (2,2) to (10,10), BH\&HLYP/cc-pVTZ; 98 calculations; energies, occupations and active orbitals of every one, with its input.
 
-Reference class: trend without reference
+Reference class: model vs experiment
 
 7 compounds · 20 geometries · 98 calculations · up to 70 atoms, 1716 basis functions · SI up to 29 082 configurations (2S = 0)
 
@@ -24,7 +24,7 @@ Part of: [Large molecules →](https://reksstudio.github.io/main/results/large-m
 
 Same geometry, same active space; S0, T1, Q1 = lowest state with 2S = 0, 2, 4; positive: T1 (Q1) above S0. Spin gaps and ΔE<sub>geom</sub> in kcal mol⁻¹ (1 decimal, with sign); SI state energies E − E(S0) in eV.
 
-R<sub>cs</sub>, R<sub>os</sub>, R<sub>T</sub>: optima of the closed-shell singlet, the broken-symmetry open-shell singlet and the triplet (SI appendix blocks “Singlet Closed Shell”, “Singlet Biradical Open Shell”, “Triplet”; UCAM-B3LYP/6-31G\*, Hu et al. 2016, SI p. S16).
+R<sub>cs</sub>, R<sub>os</sub>, R<sub>T</sub>: optima of the closed-shell singlet, the broken-symmetry open-shell singlet and the triplet (SI appendix blocks “Singlet Closed Shell”, “Singlet Biradical Open Shell”, “Triplet”; UCAM-B3LYP/6-31G(d), Hu et al. 2016, SI p. S16).
 
 [SA-REKS](https://reksstudio.github.io/manual/concepts/index.md#sa-ensemble): ensemble SCF, gives the orbitals and their FONs · [SI](https://reksstudio.github.io/manual/concepts/index.md#si-cassette): configurations of one spin manifold diagonalized in the SA-REKS orbitals, gives the states S0, T1, Q1, … · [FON](https://reksstudio.github.io/manual/concepts/index.md#ensemble-fons): fractional occupation of an active orbital in the SA-REKS ensemble · [natural occupation](https://reksstudio.github.io/manual/properties/index.md#natural-orbitals): eigenvalue of the active 1-RDM of one SI state.
 
@@ -223,7 +223,7 @@ Absorption maximum / eV, experiment and REKS(10,10): 9 molecules; values in Tabl
 
 Experiment. T1: Pt-porphyrin-sensitized phosphorescence (Lukman et al. 2017). Absorption: band maximum in solution (Hu et al. 2016, Li et al. 2012; ‡ Hu and Wu 2017, review). Substituents: mesityl (M), pentafluorophenyl (F), TIPS-ethynyl (TIPS), 3,5-bis(CF3)phenyl (CF3).
 
-REKS. Parent hydrocarbon without substituents, isolated molecule (gas phase); SI-SA-REKS(10,10)/BH\&HLYP/cc-pVTZ at the UCAM-B3LYP/6-31G\* geometries of Hu et al. (2016), not reoptimized; electronic energies without zero-point energy; absorption as a vertical energy.
+REKS. Parent hydrocarbon without substituents, isolated molecule (gas phase); SI-SA-REKS(10,10)/BH\&HLYP/cc-pVTZ at the UCAM-B3LYP/6-31G(d) geometries of Hu et al. (2016), not reoptimized; electronic energies without zero-point energy; absorption as a vertical energy.
 
 Tables, definitions and every active space · further measurements: E(S1) absorption (Lukman et al. 2017), PF-F 627 nm, FP-M SQUID 2J, FP-M 1096 nm, PF-M 436 nm
 
@@ -244,7 +244,7 @@ E(T1) − E(S0) / eV; REKS at (10,10)
 
 Exp.: Lukman et al. (2017), Table 1, Pt-porphyrin-sensitized phosphorescence after triplet energy transfer from Pt-octaethylporphyrin (PtOEP). PS: column “sol”, read as the polystyrene sample of the Methods (molecule:PtOEP:polystyrene 1:5:94 wt %, drop-cast, for isolated chromophores); derived from the Methods, not stated by the authors. Film: column “film”, molecule:PtOEP 95:5 to 98:2 wt %. Vert.: REKS vertical emission.
 
-E(T1) at R<sub>T</sub> − E(S0) at R<sub>os</sub> corresponds to the 0-0 band without zero-point energy, the vertical emission to the band maximum; Lukman et al. (2017) do not state which one Table 1 gives (Supplementary Fig. 1, not archived).
+E(T1) at R<sub>T</sub> − E(S0) at R<sub>os</sub> corresponds to the 0-0 band without zero-point energy, the vertical emission to the band maximum; Table 1 of Lukman et al. (2017) does not state which one it gives.
 
 Absorption maximum / eV; REKS at (10,10)
 
@@ -264,7 +264,7 @@ Solvent: CH<sub>2</sub>Cl<sub>2</sub>: HZ-M, PF-M, FP-M, IFD-CF3, IF-M; toluene:
 
 Hu et al. 2016, p. 1068, on the one-photon spectra: “Their one-photon absorption spectra (OPA) in dichloromethane (DCM) are shown in Figure 2d and Figure S12”; the SI Fig. S12 caption names toluene.
 
-The authors' TD-DFT (B3LYP/6-31G\*) assigns the band to HOMO→LUMO for HZ-M, PF-M, IFD-CF3 and IF-M. HZ-F, HZ-TIPS and IF-CF3: the same band of the core, not assigned in the source. FP-M: the band of largest ε<sub>max</sub>, not assigned in the source; its H→L pairing is ours.
+The authors' TD-DFT (B3LYP/6-31G(d)) assigns the band to HOMO→LUMO for HZ-M, PF-M, IFD-CF3 and IF-M. HZ-F, HZ-TIPS and IF-CF3: the same band of the core, not assigned in the source. FP-M: the band of largest ε<sub>max</sub>, not assigned in the source; paired here with H→L.
 
 ‡ HZ (parent): Clar and Macpherson (1962) as quoted by Hu and Wu 2017 (review), p. 223.
 
@@ -330,17 +330,19 @@ Method: SA-REKS(M,M), ensemble PPS + OSSs + all-α determinant; SI-SA-REKS over 
 
 Active spaces: (2,2), (4,4), (6,6), (8,8), (10,10); SI configurations at (10,10), 2S = 0: 29 082
 
-Functional, basis: BH\&HLYP/cc-pVTZ
+Functional: BH\&HLYP \[[Becke 1993](https://reksstudio.github.io/manual/reference/index.md#becke1993-half-and-half), [Becke 1988](https://reksstudio.github.io/manual/reference/index.md#becke1988-b88), [Lee et al. 1988](https://reksstudio.github.io/manual/reference/index.md#lee1988-lyp)]
 
-Geometries: R<sub>cs</sub>, R<sub>os</sub>, R<sub>T</sub>: optima of the closed-shell singlet, the broken-symmetry open-shell singlet and the triplet of the parent hydrocarbons (SI appendix blocks “Singlet Closed Shell”, “Singlet Biradical Open Shell”, “Triplet”; UCAM-B3LYP/6-31G\*, Hu et al. 2016, SI p. S16); three per compound, two for IF
+Basis: cc-pVTZ \[[Dunning 1989](https://reksstudio.github.io/manual/reference/index.md#dunning1989-cc)]
+
+Geometries: R<sub>cs</sub>, R<sub>os</sub>, R<sub>T</sub>: optima of the closed-shell singlet, the broken-symmetry open-shell singlet and the triplet of the parent hydrocarbons (SI appendix blocks “Singlet Closed Shell”, “Singlet Biradical Open Shell”, “Triplet”; UCAM-B3LYP/6-31G(d), Hu et al. 2016, SI p. S16); three per compound, two for IF
 
 Not computed: IF R<sub>cs</sub> (6,6), PIF R<sub>T</sub> (10,10)
 
-Inputs: as run, on the compound pages; starting orbitals read from a seed file (RKS or ROHF orbitals; for HZ and HZD the orbitals of an earlier REKS(2,2) run), active pairs set per rung
+Inputs: on the compound pages, option names updated; starting orbitals read from a seed file (RKS or ROHF orbitals; for HZ and HZD the orbitals of an earlier REKS(2,2) run), active pairs set per rung
 
-Code: Psi4 kk/reks.v42; builds b0c2d45a7 (PC-2, 10 runs, 2026-10-12); d40267fc2 (PC-2, PC-3, 82 runs, 2026-10-13 to 2026-10-16); 2424fb773 (PC-1, 6 runs, 2026-10-16); the .out headers carry no revision
+Code: Psi4 kk/reks.v42; the commit of each run on its run line
 
-Numbers: every number from the .out of its calculation; orbital energies and FONs of the SA-REKS SCF, states and natural occupations of the SI
+Numbers: orbital energies and FONs: SA-REKS SCF; states and natural occupations: SI
 
 Experiment: 4 sources, cited in the experiment block
 
@@ -348,14 +350,12 @@ Experiment: 4 sources, cited in the experiment block
 
 Geometries: [Hu et al. 2016](https://reksstudio.github.io/manual/reference/index.md#hu2016-tetraradicaloid).
 
-**Provenance:** to be added
-
 **Scope:** Calculated values: these calculations. Experiment: values as printed in the cited sources, in the experiment block; wavelengths there also in eV (E = 1239.84 / λ).
 
 ## Run, ask, cite
 
-* Catalogues (8,8) and (10,10) not installed; their 39 inputs run on request. Ask via [Contact](https://reksstudio.github.io/docs/index.md#contact).
+* Catalogs (2,2), (4,4) and (6,6) are installed; (8,8) and (10,10) on request. Ask via [Contact](https://reksstudio.github.io/docs/index.md#contact).
 * [Manual: Start](https://reksstudio.github.io/manual/index.md#overview) · [Install](https://reksstudio.github.io/docs/index.md#install) · [Cite](https://reksstudio.github.io/docs/index.md#cite) · [Contact](https://reksstudio.github.io/docs/index.md#contact)
 * [Back to the Results index](https://reksstudio.github.io/main/results/index.md#row-zethrenes)
 
-Other results: [Exactness](https://reksstudio.github.io/main/results/exactness/index.md) · [Dissociation](https://reksstudio.github.io/main/results/dissociation/index.md) · [QUEST](https://reksstudio.github.io/main/results/quest/index.md) · [Large molecules](https://reksstudio.github.io/main/results/large-molecules/index.md) · [C<sub>2</sub>H<sub>4</sub> photochemistry](https://reksstudio.github.io/main/results/c2h4-photochemistry/index.md)
+Other results: [Dissociation](https://reksstudio.github.io/main/results/dissociation/index.md) · [QUEST](https://reksstudio.github.io/main/results/quest/index.md) · [Large molecules](https://reksstudio.github.io/main/results/large-molecules/index.md) · [C<sub>2</sub>H<sub>4</sub> photochemistry](https://reksstudio.github.io/main/results/c2h4-photochemistry/index.md)

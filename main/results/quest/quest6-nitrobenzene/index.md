@@ -2,13 +2,15 @@
 
 HTML: <https://reksstudio.github.io/main/results/quest/quest6-nitrobenzene/>
 
-Psi4 commit of these outputs: ddc2f581c (kk/reks.v42). Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 commit of these outputs: baff8fb12 (kk/reks.v42). Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
 # nitrobenzene
 
 QUEST6: SSR vertical excitation energies of every active space against the TBE; BH\&HLYP / M08-SO / ωB97X; aug-cc-pVTZ.
+
+S1: order in the TBE list of QUEST6, which holds intramolecular charge-transfer states only; S1 is in general not the lowest singlet.
 
 [S1](#s1) · [Orbitals](#orbitals)
 
@@ -20,273 +22,378 @@ Computed geometry: explicit hydrogens, no bond orders.
 * H
 * N
 * O
-* S
 
 ## States by active space
 
-Δ = E<sub>SSR</sub> − E<sub>TBE</sub>. Bold: the value used on the QUEST page. –: the state is not matched at this active space.
+Δ = E<sub>SSR</sub> − E<sub>TBE</sub>. Bold: the best agreement with the TBE. Active space: link to the orbitals of the calculation. Character: excitation class of the state. q: charge moved between donor and acceptor.
 
 ### S1 {#s1}
 
 TBE: A<sub>1</sub> 5.41 eV
 
-| Functional | Active space | SSR / eV | Δ / eV | SSR irrep |
-| - | - | - | - | - |
-| BH\&HLYP | (2,2) | – | – | – |
-| | **(4,4)** | **5.345** | **−0.065** | A<sub>1</sub> |
-| | (6,6) | 5.262 | −0.148 | A<sub>1</sub> |
-| | (8,8) | 5.003 | −0.407 | A<sub>1</sub> |
-| M08-SO | (2,2) | – | – | – |
-| | **(4,4)** | **5.252** | **−0.158** | A<sub>1</sub> |
-| | (6,6) | 5.079 | −0.331 | A<sub>1</sub> |
-| | (8,8) | 4.882 | −0.528 | A<sub>1</sub> |
-| ωB97X | (2,2) | – | – | – |
-| | (4,4) | 5.457 | +0.047 | A<sub>1</sub> |
-| | **(6,6)** | **5.402** | **−0.008** | A<sub>1</sub> |
-| | (8,8) | 5.159 | −0.251 | A<sub>1</sub> |
-
-Irreps: TBE in the molecular point group, SSR in an abelian subgroup (the calculations run without symmetry, C<sub>1</sub>). <sup>a</sup> SSR irrep differs from the TBE irrep; the two are consistent with the correlation tables D<sub>6h</sub> → D<sub>2h</sub>, D<sub>3h</sub> → C<sub>2v</sub>, C<sub>∞v</sub> → C<sub>2v</sub>, D<sub>∞h</sub> → D<sub>2h</sub>. <sup>m</sup> no irrep assigned to the SSR state (–).
+| Functional | Active space | SSR / eV | Δ / eV | SSR irrep | Character | q / e |
+| - | - | - | - | - | - | - |
+| BH\&HLYP | [(2,2)](#bh-22) | 5.213 | −0.197 | A<sub>1</sub> | π→π<sup>\*</sup> | 0.26 |
+| | [**(4,4)**](#bh-44) | **5.345** | **−0.065** | A<sub>1</sub> | π→π<sup>\*</sup> | 0.21 |
+| | [(6,6)](#bh-66) | 5.261 | −0.149 | A<sub>1</sub> | π→π<sup>\*</sup> | 0.26 |
+| | [(8,8)](#bh-88) | 5.008 | −0.402 | A<sub>1</sub> | π→π<sup>\*</sup> | 0.28 |
+| M08-SO | [(2,2)](#m08-22) | 5.233 | −0.177 | A<sub>1</sub> | π→π<sup>\*</sup> | 0.22 |
+| | [**(4,4)**](#m08-44) | **5.252** | **−0.158** | A<sub>1</sub> | π→π<sup>\*</sup> | 0.17 |
+| | [(6,6)](#m08-66) | 6.270 | +0.860 | A<sub>1</sub> | π→π<sup>\*</sup> | 0.18 |
+| | [(8,8)](#m08-88) | 6.273 | +0.863 | A<sub>1</sub> | π→π<sup>\*</sup> | 0.18 |
+| ωB97X | [(2,2)](#wb-22) | 5.484 | +0.074 | A<sub>1</sub> | π→π<sup>\*</sup> | 0.23 |
+| | [**(4,4)**](#wb-44) | **5.457** | **+0.047** | A<sub>1</sub> | π→π<sup>\*</sup> | 0.20 |
+| | [(6,6)](#wb-66) | 6.622 | +1.212 | A<sub>1</sub> | π→π<sup>\*</sup> | 0.19 |
+| | [(8,8)](#wb-88) | 5.159 | −0.251 | A<sub>1</sub> | π→π<sup>\*</sup> | 0.22 |
 
 ## Active orbitals
 
-SA-REKS orbitals of the calculations in the table, slice 0.6 Å above the molecular plane; blue + / copper −. One column per pair of pairing scheme 0: antibonding orbital above, bonding orbital below; slot, MO, FON, ε / E<sub>h</sub>.
+SA-REKS orbitals of the calculations in the tables, slice 0.6 Å above the molecular plane; the frame widens with the orbital. Blue + / copper −; contours 0.03, 0.06, 0.12 a<sub>0</sub><sup>−3/2</sup>; N and O coloured as in the drawing. One column per pair of pairing scheme 0: the weakly occupied orbital above, the strongly occupied one below; slot, MO, FON, ε / E<sub>h</sub>; π, σ: antisymmetric, symmetric with respect to the molecular plane.
 
-Functional
+Caption: the states taken from the calculation, bold where the value is used on the QUEST page; SA: its state-averaged ensemble, equal weights unless given. The all-α determinant is part of the average in every calculation. Input: geometry, options and ensemble; the file of start orbitals it reads is not on this site.
 
-\[x] BH\&HLYP \[ ] M08-SO \[ ] ωB97X
+Terms: [SA ensemble](https://reksstudio.github.io/manual/concepts/index.md#sa-ensemble) · [configurations PPS, OSS](https://reksstudio.github.io/manual/setup/index.md#catalog) · [FON](https://reksstudio.github.io/manual/concepts/index.md#ensemble-fons) · [pairing scheme, slots](https://reksstudio.github.io/manual/concepts/index.md#pairing-scheme).
 
-BH\&HLYP, (4,4)
+* [BH\&HLYP](#qt-bh)
+* [M08-SO](#qt-m08)
+* [ωB97X](#qt-wb)
 
-(a, d)
+### BH\&HLYP, (2,2)
 
-![nitrobenzene, BH\&HLYP (4,4), orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_44m_33A.svg)**d** 33A · 0.000013\
-−0.1670
+S1
 
-![nitrobenzene, BH\&HLYP (4,4), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_44m_31A.svg)**a** 31A · 1.999987\
-−0.3494
+SA: PPS1, OSS1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_bh_22.py.txt)
 
-(b, c)
+(a, b)
 
-![nitrobenzene, BH\&HLYP (4,4), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_44m_34A.svg)**c** 34A · 0.000159\
-−0.1322
+![nitrobenzene, BH\&HLYP (2,2), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_22_33A.svg)**b** 33A · 0.0000\
+−0.1602 · π
 
-![nitrobenzene, BH\&HLYP (4,4), orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_44m_32A.svg)**b** 32A · 1.999841\
-−0.3438
+![nitrobenzene, BH\&HLYP (2,2), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_22_31A.svg)**a** 31A · 2.0000\
+−0.3485 · π
 
-BH\&HLYP, (6,6)
+### BH\&HLYP, (4,4)
 
-(a, f)
+**S1**
 
-![nitrobenzene, BH\&HLYP (6,6), orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_33A.svg)**f** 33A · 0.000087\
-−0.1693
-
-![nitrobenzene, BH\&HLYP (6,6), orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_30A.svg)**a** 30A · 1.999913\
-−0.3680
-
-(b, e)
-
-![nitrobenzene, BH\&HLYP (6,6), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_35A.svg)**e** 35A · 0.000001\
-−0.0844
-
-![nitrobenzene, BH\&HLYP (6,6), orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_32A.svg)**b** 32A · 1.999999\
-−0.3408
-
-(c, d)
-
-![nitrobenzene, BH\&HLYP (6,6), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_34A.svg)**d** 34A · 0.000013\
-−0.1063
-
-![nitrobenzene, BH\&HLYP (6,6), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_31A.svg)**c** 31A · 1.999987\
-−0.3427
-
-BH\&HLYP, (8,8)
-
-(a, h)
-
-![nitrobenzene, BH\&HLYP (8,8), orbital 39A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_39A.svg)**h** 39A · 0.000000\
-0.0215
-
-![nitrobenzene, BH\&HLYP (8,8), orbital 26A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_26A.svg)**a** 26A · 2.000000\
-−0.4748
-
-(b, g)
-
-![nitrobenzene, BH\&HLYP (8,8), orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_33A.svg)**g** 33A · 0.000026\
-−0.1698
-
-![nitrobenzene, BH\&HLYP (8,8), orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_30A.svg)**b** 30A · 1.999974\
-−0.3709
-
-(c, f)
-
-![nitrobenzene, BH\&HLYP (8,8), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_35A.svg)**f** 35A · 0.000000\
-−0.0981
-
-![nitrobenzene, BH\&HLYP (8,8), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_31A.svg)**c** 31A · 2.000000\
-−0.3486
-
-(d, e)
-
-![nitrobenzene, BH\&HLYP (8,8), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_34A.svg)**e** 34A · 0.000061\
-−0.1433
-
-![nitrobenzene, BH\&HLYP (8,8), orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_32A.svg)**d** 32A · 1.999939\
-−0.3472
-
-M08-SO, (4,4)
+SA: PPS1, OSS1 (a→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_bh_44.py.txt)
 
 (a, d)
 
-![nitrobenzene, M08-SO (4,4), orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_44m_33A.svg)**d** 33A · 0.000005\
-−0.1828
+![nitrobenzene, BH\&HLYP (4,4), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_44_33A.svg)**d** 33A · 0.0000\
+−0.1670 · π
 
-![nitrobenzene, M08-SO (4,4), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_44m_31A.svg)**a** 31A · 1.999995\
-−0.3631
+![nitrobenzene, BH\&HLYP (4,4), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_44_31A.svg)**a** 31A · 2.0000\
+−0.3494 · π
 
 (b, c)
 
-![nitrobenzene, M08-SO (4,4), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_44m_34A.svg)**c** 34A · 0.000024\
-−0.1515
+![nitrobenzene, BH\&HLYP (4,4), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_44_34A.svg)**c** 34A · 0.0002\
+−0.1322 · π
 
-![nitrobenzene, M08-SO (4,4), orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_44m_32A.svg)**b** 32A · 1.999976\
-−0.3586
+![nitrobenzene, BH\&HLYP (4,4), S1, orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_44_32A.svg)**b** 32A · 1.9998\
+−0.3438 · π
 
-M08-SO, (6,6)
+### BH\&HLYP, (6,6)
+
+S1
+
+SA: PPS1, OSS1 (a→f), OSS8 (b→f), OSS2 (b→e), OSS18 (c→f), OSS6 (c→e), OSS3 (c→d). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_bh_66.py.txt)
 
 (a, f)
 
-![nitrobenzene, M08-SO (6,6), orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_33A.svg)**f** 33A · 0.000029\
-−0.1841
+![nitrobenzene, BH\&HLYP (6,6), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_33A.svg)**f** 33A · 0.0001\
+−0.1693 · π
 
-![nitrobenzene, M08-SO (6,6), orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_30A.svg)**a** 30A · 1.999971\
-−0.3798
+![nitrobenzene, BH\&HLYP (6,6), S1, orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_30A.svg)**a** 30A · 1.9999\
+−0.3680 · π
 
 (b, e)
 
-![nitrobenzene, M08-SO (6,6), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_35A.svg)**e** 35A · 0.000000\
-−0.1012
+![nitrobenzene, BH\&HLYP (6,6), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_35A.svg)**e** 35A · 0.0000\
+−0.0844 · π
 
-![nitrobenzene, M08-SO (6,6), orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_32A.svg)**b** 32A · 2.000000\
-−0.3553
+![nitrobenzene, BH\&HLYP (6,6), S1, orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_32A.svg)**b** 32A · 2.0000\
+−0.3408 · π
 
 (c, d)
 
-![nitrobenzene, M08-SO (6,6), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_34A.svg)**d** 34A · 0.000002\
-−0.1244
+![nitrobenzene, BH\&HLYP (6,6), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_34A.svg)**d** 34A · 0.0000\
+−0.1063 · π
 
-![nitrobenzene, M08-SO (6,6), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_31A.svg)**c** 31A · 1.999998\
-−0.3575
+![nitrobenzene, BH\&HLYP (6,6), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_66_31A.svg)**c** 31A · 2.0000\
+−0.3427 · π
 
-M08-SO, (8,8)
+### BH\&HLYP, (8,8)
+
+S1
+
+SA: PPS1, OSS1 (a→h), OSS25 (a→g), OSS2 (b→g), OSS11 (c→g), OSS3 (c→f), OSS88 (d→h), OSS24 (d→g), OSS8 (d→f), OSS4 (d→e). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_bh_88.py.txt)
 
 (a, h)
 
-![nitrobenzene, M08-SO (8,8), orbital 42A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_42A.svg)**h** 42A · 0.000000\
-0.0047
+![nitrobenzene, BH\&HLYP (8,8), S1, orbital 39A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_39A.svg)**h** 39A · 0.0000\
+0.0216 · π
 
-![nitrobenzene, M08-SO (8,8), orbital 25A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_25A.svg)**a** 25A · 2.000000\
-−0.4869
+![nitrobenzene, BH\&HLYP (8,8), S1, orbital 26A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_26A.svg)**a** 26A · 2.0000\
+−0.4752 · π
 
 (b, g)
 
-![nitrobenzene, M08-SO (8,8), orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_33A.svg)**g** 33A · 0.000006\
-−0.1843
+![nitrobenzene, BH\&HLYP (8,8), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_33A.svg)**g** 33A · 0.0000\
+−0.1700 · π
 
-![nitrobenzene, M08-SO (8,8), orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_30A.svg)**b** 30A · 1.999994\
-−0.3811
+![nitrobenzene, BH\&HLYP (8,8), S1, orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_30A.svg)**b** 30A · 2.0000\
+−0.3711 · π
 
 (c, f)
 
-![nitrobenzene, M08-SO (8,8), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_35A.svg)**f** 35A · 0.000000\
-−0.1133
+![nitrobenzene, BH\&HLYP (8,8), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_35A.svg)**f** 35A · 0.0000\
+−0.0992 · π
 
-![nitrobenzene, M08-SO (8,8), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_31A.svg)**c** 31A · 2.000000\
-−0.3611
+![nitrobenzene, BH\&HLYP (8,8), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_31A.svg)**c** 31A · 2.0000\
+−0.3489 · π
 
 (d, e)
 
-![nitrobenzene, M08-SO (8,8), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_34A.svg)**e** 34A · 0.000007\
-−0.1579
+![nitrobenzene, BH\&HLYP (8,8), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_34A.svg)**e** 34A · 0.0001\
+−0.1439 · π
 
-![nitrobenzene, M08-SO (8,8), orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_32A.svg)**d** 32A · 1.999993\
-−0.3606
+![nitrobenzene, BH\&HLYP (8,8), S1, orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/bh_88_32A.svg)**d** 32A · 1.9999\
+−0.3476 · π
 
-ωB97X, (4,4)
+### M08-SO, (2,2)
+
+S1
+
+SA: PPS1, OSS1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_m08_22.py.txt)
+
+(a, b)
+
+![nitrobenzene, M08-SO (2,2), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_22_33A.svg)**b** 33A · 0.0000\
+−0.1761 · π
+
+![nitrobenzene, M08-SO (2,2), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_22_31A.svg)**a** 31A · 2.0000\
+−0.3609 · π
+
+### M08-SO, (4,4)
+
+**S1**
+
+SA: PPS1, OSS1 (a→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_m08_44.py.txt)
 
 (a, d)
 
-![nitrobenzene, ωB97X (4,4), orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_44_33A.svg)**d** 33A · 0.000009\
-−0.1932
+![nitrobenzene, M08-SO (4,4), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_44_33A.svg)**d** 33A · 0.0000\
+−0.1828 · π
 
-![nitrobenzene, ωB97X (4,4), orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_44_30A.svg)**a** 30A · 1.999991\
-−0.3974
+![nitrobenzene, M08-SO (4,4), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_44_31A.svg)**a** 31A · 2.0000\
+−0.3631 · π
 
 (b, c)
 
-![nitrobenzene, ωB97X (4,4), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_44_34A.svg)**c** 34A · 0.000089\
-−0.1762
+![nitrobenzene, M08-SO (4,4), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_44_34A.svg)**c** 34A · 0.0000\
+−0.1515 · π
 
-![nitrobenzene, ωB97X (4,4), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_44_31A.svg)**b** 31A · 1.999911\
-−0.3942
+![nitrobenzene, M08-SO (4,4), S1, orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_44_32A.svg)**b** 32A · 2.0000\
+−0.3586 · π
 
-ωB97X, (6,6)
+### M08-SO, (6,6)
+
+S1
+
+SA: PPS1, OSS1 (a→f), OSS8 (b→f), OSS2 (b→e), OSS18 (c→f), OSS6 (c→e), OSS3 (c→d). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_m08_66.py.txt)
 
 (a, f)
 
-![nitrobenzene, ωB97X (6,6), orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_33A.svg)**f** 33A · 0.000043\
-−0.2112
+![nitrobenzene, M08-SO (6,6), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_33A.svg)**f** 33A · 0.0000\
+−0.1841 · π
 
-![nitrobenzene, ωB97X (6,6), orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_30A.svg)**a** 30A · 1.999957\
-−0.4072
+![nitrobenzene, M08-SO (6,6), S1, orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_30A.svg)**a** 30A · 2.0000\
+−0.3798 · π
 
 (b, e)
 
-![nitrobenzene, ωB97X (6,6), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_35A.svg)**e** 35A · 0.000001\
-−0.1219
+![nitrobenzene, M08-SO (6,6), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_35A.svg)**e** 35A · 0.0000\
+−0.1012 · π
 
-![nitrobenzene, ωB97X (6,6), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_31A.svg)**b** 31A · 1.999999\
-−0.3898
+![nitrobenzene, M08-SO (6,6), S1, orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_32A.svg)**b** 32A · 2.0000\
+−0.3553 · π
 
 (c, d)
 
-![nitrobenzene, ωB97X (6,6), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_34A.svg)**d** 34A · 0.000013\
-−0.1515
+![nitrobenzene, M08-SO (6,6), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_34A.svg)**d** 34A · 0.0000\
+−0.1244 · π
 
-![nitrobenzene, ωB97X (6,6), orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_32A.svg)**c** 32A · 1.999987\
-−0.3898
+![nitrobenzene, M08-SO (6,6), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_66_31A.svg)**c** 31A · 2.0000\
+−0.3575 · π
 
-ωB97X, (8,8)
+### M08-SO, (8,8)
+
+S1
+
+SA: PPS1, OSS1 (a→h), OSS25 (a→g), OSS2 (b→g), OSS11 (c→g), OSS3 (c→f), OSS88 (d→h), OSS24 (d→g), OSS8 (d→f), OSS4 (d→e). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_m08_88.py.txt)
 
 (a, h)
 
-![nitrobenzene, ωB97X (8,8), orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_36A.svg)**h** 36A · 0.000000\
-−0.0111
+![nitrobenzene, M08-SO (8,8), S1, orbital 42A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_42A.svg)**h** 42A · 0.0000\
+0.0046 · π
 
-![nitrobenzene, ωB97X (8,8), orbital 25A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_25A.svg)**a** 25A · 2.000000\
-−0.5242
+![nitrobenzene, M08-SO (8,8), S1, orbital 25A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_25A.svg)**a** 25A · 2.0000\
+−0.4869 · π
 
 (b, g)
 
-![nitrobenzene, ωB97X (8,8), orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_33A.svg)**g** 33A · 0.000009\
-−0.2098
+![nitrobenzene, M08-SO (8,8), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_33A.svg)**g** 33A · 0.0000\
+−0.1843 · π
 
-![nitrobenzene, ωB97X (8,8), orbital 29A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_29A.svg)**b** 29A · 1.999991\
-−0.4067
+![nitrobenzene, M08-SO (8,8), S1, orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_30A.svg)**b** 30A · 2.0000\
+−0.3812 · π
 
 (c, f)
 
-![nitrobenzene, ωB97X (8,8), orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_35A.svg)**f** 35A · 0.000000\
-−0.1324
+![nitrobenzene, M08-SO (8,8), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_35A.svg)**f** 35A · 0.0000\
+−0.1133 · π
 
-![nitrobenzene, ωB97X (8,8), orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_31A.svg)**c** 31A · 2.000000\
-−0.3945
+![nitrobenzene, M08-SO (8,8), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_31A.svg)**c** 31A · 2.0000\
+−0.3611 · π
 
 (d, e)
 
-![nitrobenzene, ωB97X (8,8), orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_34A.svg)**e** 34A · 0.000054\
-−0.1839
+![nitrobenzene, M08-SO (8,8), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_34A.svg)**e** 34A · 0.0000\
+−0.1579 · π
 
-![nitrobenzene, ωB97X (8,8), orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_32A.svg)**d** 32A · 1.999946\
-−0.3931
+![nitrobenzene, M08-SO (8,8), S1, orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/m08_88_32A.svg)**d** 32A · 2.0000\
+−0.3607 · π
 
-[← nitroaniline](https://reksstudio.github.io/main/results/quest/quest6-nitroaniline/index.md) · [Back to the gallery](https://reksstudio.github.io/main/results/quest/index.md#m-nitrobenzene) · [nitrodimethylaniline →](https://reksstudio.github.io/main/results/quest/quest6-nitrodimethylaniline/index.md)
+### ωB97X, (2,2)
+
+S1
+
+SA: PPS1, OSS1 (a→b). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_wb_22.py.txt)
+
+(a, b)
+
+![nitrobenzene, ωB97X (2,2), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_22_33A.svg)**b** 33A · 0.0000\
+−0.2000 · π
+
+![nitrobenzene, ωB97X (2,2), S1, orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_22_30A.svg)**a** 30A · 2.0000\
+−0.3954 · π
+
+### ωB97X, (4,4)
+
+**S1**
+
+SA: PPS1, OSS1 (a→d), OSS4 (b→d), OSS2 (b→c). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_wb_44.py.txt)
+
+(a, d)
+
+![nitrobenzene, ωB97X (4,4), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_44_33A.svg)**d** 33A · 0.0000\
+−0.1933 · π
+
+![nitrobenzene, ωB97X (4,4), S1, orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_44_30A.svg)**a** 30A · 2.0000\
+−0.3974 · π
+
+(b, c)
+
+![nitrobenzene, ωB97X (4,4), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_44_34A.svg)**c** 34A · 0.0001\
+−0.1762 · π
+
+![nitrobenzene, ωB97X (4,4), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_44_31A.svg)**b** 31A · 1.9999\
+−0.3942 · π
+
+### ωB97X, (6,6)
+
+S1
+
+SA: PPS1, OSS1 (a→f), OSS8 (b→f), OSS2 (b→e), OSS18 (c→f), OSS6 (c→e), OSS3 (c→d). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_wb_66.py.txt)
+
+(a, f)
+
+![nitrobenzene, ωB97X (6,6), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_33A.svg)**f** 33A · 0.0000\
+−0.2112 · π
+
+![nitrobenzene, ωB97X (6,6), S1, orbital 30A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_30A.svg)**a** 30A · 2.0000\
+−0.4072 · π
+
+(b, e)
+
+![nitrobenzene, ωB97X (6,6), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_35A.svg)**e** 35A · 0.0000\
+−0.1219 · π
+
+![nitrobenzene, ωB97X (6,6), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_31A.svg)**b** 31A · 2.0000\
+−0.3898 · π
+
+(c, d)
+
+![nitrobenzene, ωB97X (6,6), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_34A.svg)**d** 34A · 0.0000\
+−0.1515 · π
+
+![nitrobenzene, ωB97X (6,6), S1, orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_66_32A.svg)**c** 32A · 2.0000\
+−0.3898 · π
+
+### ωB97X, (8,8)
+
+S1
+
+SA: PPS1, OSS1 (a→h), OSS25 (a→g), OSS2 (b→g), OSS11 (c→g), OSS3 (c→f), OSS88 (d→h), OSS24 (d→g), OSS8 (d→f), OSS4 (d→e). [Input](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_wb_88.py.txt)
+
+(a, h)
+
+![nitrobenzene, ωB97X (8,8), S1, orbital 36A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_36A.svg)**h** 36A · 0.0000\
+−0.0110 · π
+
+![nitrobenzene, ωB97X (8,8), S1, orbital 25A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_25A.svg)**a** 25A · 2.0000\
+−0.5242 · π
+
+(b, g)
+
+![nitrobenzene, ωB97X (8,8), S1, orbital 33A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_33A.svg)**g** 33A · 0.0000\
+−0.2098 · π
+
+![nitrobenzene, ωB97X (8,8), S1, orbital 29A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_29A.svg)**b** 29A · 2.0000\
+−0.4067 · π
+
+(c, f)
+
+![nitrobenzene, ωB97X (8,8), S1, orbital 35A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_35A.svg)**f** 35A · 0.0000\
+−0.1325 · π
+
+![nitrobenzene, ωB97X (8,8), S1, orbital 31A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_31A.svg)**c** 31A · 2.0000\
+−0.3945 · π
+
+(d, e)
+
+![nitrobenzene, ωB97X (8,8), S1, orbital 34A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_34A.svg)**e** 34A · 0.0001\
+−0.1839 · π
+
+![nitrobenzene, ωB97X (8,8), S1, orbital 32A](https://reksstudio.github.io/figures/quest/orb/quest6_nitrobenzene/wb_88_32A.svg)**d** 32A · 1.9999\
+−0.3931 · π
+
+[← nitroaniline](https://reksstudio.github.io/main/results/quest/quest6-nitroaniline/index.md) · [Back to the gallery](https://reksstudio.github.io/main/results/quest/index.md#m-quest6-nitrobenzene) · [nitrodimethylaniline →](https://reksstudio.github.io/main/results/quest/quest6-nitrodimethylaniline/index.md)
+
+## Linked files
+
+[inputs/quest/quest6_nitrobenzene_bh_22.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_bh_22.py.txt)
+
+[inputs/quest/quest6_nitrobenzene_bh_44.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_bh_44.py.txt)
+
+[inputs/quest/quest6_nitrobenzene_bh_66.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_bh_66.py.txt)
+
+[inputs/quest/quest6_nitrobenzene_bh_88.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_bh_88.py.txt)
+
+[inputs/quest/quest6_nitrobenzene_m08_22.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_m08_22.py.txt)
+
+[inputs/quest/quest6_nitrobenzene_m08_44.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_m08_44.py.txt)
+
+[inputs/quest/quest6_nitrobenzene_m08_66.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_m08_66.py.txt)
+
+[inputs/quest/quest6_nitrobenzene_m08_88.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_m08_88.py.txt)
+
+[inputs/quest/quest6_nitrobenzene_wb_22.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_wb_22.py.txt)
+
+[inputs/quest/quest6_nitrobenzene_wb_44.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_wb_44.py.txt)
+
+[inputs/quest/quest6_nitrobenzene_wb_66.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_wb_66.py.txt)
+
+[inputs/quest/quest6_nitrobenzene_wb_88.py](https://reksstudio.github.io/inputs/quest/quest6_nitrobenzene_wb_88.py.txt)

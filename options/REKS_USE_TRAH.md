@@ -2,13 +2,13 @@
 
 HTML: <https://reksstudio.github.io/manual/run-control/#reks_use_trah>
 
-Chapter: [13. SCF Convergence Engines](https://reksstudio.github.io/manual/run-control/index.md#scf-engines)
+Chapter: [12. SCF Convergence Engines](https://reksstudio.github.io/manual/run-control/index.md#scf-engines)
 
-Psi4 e95c2d234, 2026-10-19: the commit of every output on this site. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
+Psi4 d651cd634, 2026-12-22: the commit the manual describes; an output or number of another commit names it. Install: branch kk/reks.studio of <https://github.com/ConstLike/psi4>.
 
 Site index: <https://reksstudio.github.io/llms.txt>. Every page: `https://reksstudio.github.io/<page>/index.md` (markdown). Option cards: `https://reksstudio.github.io/options/<NAME>.md`. Raw files: file URL + `.txt` (text/plain), e.g. `https://reksstudio.github.io/inputs/<file>.txt`.
 
-Trust-region Newton (TRAH) step on the active–active rotations and FONs: warm-up before GVB-DIIS, or the whole SCF without it.
+Second-order orbital solver: trust-region Newton (TRAH) over all orbital rotations with relaxed FONs, in place of GVB-DIIS.
 
 Type: bool
 
@@ -18,7 +18,20 @@ Default: `false`
 "reks_use_trah": True,
 ```
 
-* Trust-region Newton solver (trace tag `TRAH/SHIFT`) for the stationary point of the SA energy in the active–active orbital rotations and the FONs: a box-constrained damped Newton step from the eigendecomposition of the analytic active–active Hessian, a bisection on the damping until the step norm matches the trust radius, and eigenvector following along the inter-pair modes ([Nocedal and Wright, Numerical Optimization 2006](https://reksstudio.github.io/manual/reference/index.md#nocedal2006-numerical-optimization), Ch. 4 and 11; [Baker, J. Comput. Chem. 1986, 7, 385](https://reksstudio.github.io/manual/reference/index.md#baker1986-eigenvector-following); [Cerjan and Miller, J. Chem. Phys. 1981, 75, 2800](https://reksstudio.github.io/manual/reference/index.md#cerjan1981-transition-states); [Helmich-Paris, J. Chem. Phys. 2021, 154, 164104](https://reksstudio.github.io/manual/reference/index.md#helmich-paris2021-trah-scf)).
-* The intra-geminal rotations and the FONs are minimized; their Hessian block enters the step with |λ| of its eigenvalues. When that block has a negative eigenvalue λ (eigenvector v) and ½ |λ| Δ<sup>2</sup> > `E_CONVERGENCE` (Δ the trust radius), the step s is extended along v to the trust radius, s → s + σ τ v with τ = (Δ<sup>2</sup> − ‖s‖<sup>2</sup>)<sup>½</sup> cut back to the variable bounds and σ = −sign(g · v); such a point is left, not reported as converged. After this step the trust radius follows the energy ratio ρ = ΔE / ΔE<sub>model</sub>.
-* TRAH steps move the FONs without reordering the orbitals of a geminal ([§12](https://reksstudio.github.io/manual/run-control/index.md#fons)).
-* Warm-up or whole SCF: [The three engines](https://reksstudio.github.io/manual/run-control/index.md#engines).
+* Second-order solver (trace tag `TRAH`) in place of GVB-DIIS, whatever `REKS_GVB_DIIS` says: a trust-region Newton step over all orbital rotations with the analytic orbital Hessian, the FONs relaxed at every point ([Conn et al., Trust-Region Methods 2000](https://reksstudio.github.io/manual/reference/index.md#conn2000-trust-region); TRAH for HF, Kohn–Sham and CASSCF: [Helmich-Paris, J. Chem. Phys. 2021, 154, 164104](https://reksstudio.github.io/manual/reference/index.md#helmich-paris2021-trah-scf), [Helmich-Paris, J. Chem. Phys. 2022, 156, 204104](https://reksstudio.github.io/manual/reference/index.md#helmich-paris2022-trah-casscf)).
+* The eigenpairs (w<sub>i</sub>, x<sub>i</sub>) are those of H̃ in a space grown from g̃ by preconditioned residuals of the step equations; h is the trust radius. σ<sub>i</sub> = −1 for a mode of negative curvature, +1 otherwise, so that at μ = 0 the step is the Newton step; a negative mode that the previous step followed downhill can keep σ<sub>i</sub> = +1.
+* A point with q ≥ 1 is rejected and the step repeated within h = |s|/4; ΔE is the energy change or, when it fails the test, ½ (g̃<sub>old</sub> + g̃<sub>new</sub>) · s. At an accepted point q > ¾ sets h = |s|/4, and q \< ¼ doubles h when h limited the step.
+* The SCF converges to the stationary point next to the starting orbitals: the guess has to hold the bonding and the antibonding orbital of every pair ([Seed orbitals](https://reksstudio.github.io/manual/first-calculation/index.md#seed-orbitals)). Stop test: [The three engines](https://reksstudio.github.io/manual/run-control/index.md#engines).
+* After the SCF the output gives `TRAH: N points evaluated, n of them rejected, m products of the orbital Hessian.`, stored as `REKS TRAH POINTS`, `REKS TRAH REJECTED POINTS`, `REKS TRAH PRODUCTS`.
+
+$$
+\tilde E(\mathbf C) = \min_{\mathbf n} E_{\mathrm{SA}}(\mathbf C, \mathbf n), \qquad \mathbf C \to \mathbf C\,e^{\mathbf K(\mathbf s)}, \qquad \tilde{\mathbf g} = \nabla\tilde E, \quad \tilde{\mathbf H} = \nabla^2\tilde E
+$$
+
+$$
+\tilde{\mathbf H}\,\mathbf x_i = w_i\,\mathbf x_i, \qquad \mathbf s = \sum_i y_i\,\mathbf x_i, \qquad y_i = -\sigma_i\,\frac{\mathbf x_i\cdot\tilde{\mathbf g}}{|w_i| + \mu}, \qquad \mu = \min\{\mu \ge 0 : |\mathbf s| \le h\}
+$$
+
+$$
+q = \frac{|\Delta E - \sum_i m_i|}{\sum_i |m_i|}, \qquad m_i = y_i\,\mathbf x_i\cdot\tilde{\mathbf g} + \tfrac12 w_i y_i^2
+$$
